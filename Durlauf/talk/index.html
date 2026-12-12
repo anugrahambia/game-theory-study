@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game theory and biology (Leimar 2010): presentation</title>
+<link rel="stylesheet" href="lib/katex.min.css">
+<link rel="preload" href="lib/fonts/KaTeX_Main-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="lib/fonts/KaTeX_Math-Italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="lib/fonts/KaTeX_Size1-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="lib/fonts/KaTeX_Size2-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="lib/fonts/KaTeX_Main-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="talk.css">
+<script defer src="lib/katex.min.js"></script>
+<script defer src="lib/contrib/auto-render.min.js"></script>
+<script defer src="talk.js"></script>
+<script>try{const t=localStorage.getItem("leimar-talk-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<div id="bar"></div><div id="help"></div><div id="notes"></div>
+<div id="deck">
+
+<!-- =========================== TITLE + WHERE =========================== -->
+<section class="slide" data-sec="book" data-nofoot>
+  <div class="center" style="align-items:flex-start;text-align:left;padding:0 40px">
+    <div class="kick">Durlauf &amp; Blume (eds.), <i>Game Theory</i> (2010) · pp. 119–126</div>
+    <h1>Game theory and biology</h1>
+    <p class="big" style="font-weight:400;margin:0 0 40px">Olof Leimar</p>
+    <p style="font-size:32px;max-width:1250px;margin:0 0 50px">What changes when the "players" are animals and the payoff is evolutionary success?</p>
+    <p class="xs mut" style="margin:0">Keys: → next · ← back · T light/dark · N speaker notes · L English/Indonesian · F full screen</p>
+  </div>
+  <aside class="notes">One encyclopedia entry: 6 pages of text (pp. 119–124) and 2 pages of references. We follow its six sections in order.</aside>
+</section>
+
+<section class="slide" data-sec="book" data-ref="Contents p. v · Leimar p. 124">
+  <div class="kick">Where this chapter is</div>
+  <h2>Entry 12 of 37 in the book</h2>
+  <div class="cols r7">
+    <div>
+      <div class="card" style="font-size:25px"><b>Game theory and biology</b> · Olof Leimar<br>pp. 119–124 text · pp. 125–126 references</div>
+      <div class="small"><b>Its six sections (our order today):</b></div>
+      <div class="f" style="font-size:24px;line-height:1.5">① Introduction · p. 119<br>② Payoffs, reproductive value, evolutionary dynamics · pp. 120–121<br>③ Are there mixed strategies in nature? · p. 122<br>④ Evolution of cooperation · pp. 122–123<br>⑤ Evolution of signalling · pp. 123–124<br>⑥ Learning · p. 124</div>
+    </div>
+    <div>
+      <div data-fig="toc"></div>
+      <p class="xs mut" style="margin:0"><span style="background:var(--acc);color:var(--slide);padding:0 6px;border-radius:4px;font-weight:800">orange</span> this entry · <span class="good"><b>green</b></span> entries Leimar points to ("See also", p. 124)<br><span class="badge ill">grey label</span> = our addition (example, demo, step), not from the article</p>
+    </div>
+  </div>
+  <aside class="notes">The book collects 37 entries from the New Palgrave Dictionary of Economics, A to Z. Leimar's is the only biology entry.</aside>
+</section>
+
+<!-- =========================== ① INTRODUCTION =========================== -->
+<section class="slide" data-sec="intro" data-ref="Leimar, p. 119">
+  <div class="kick">① Introduction · concept</div>
+  <h2>Game theory in biology</h2>
+  <div class="cols l6">
+    <div>
+      <div class="quote">"In biology, game theory is a branch of evolutionary theory that is particularly suited to the study of interactions between individual. Interaction between individuals are modelled in game where the payoffs represent Darwinian fitness."<cite>p. 119</cite></div>
+      <div class="def f"><b>Strategy</b> = a behaviour pattern or rule ("fight if bigger"), or a <b>life-history</b> choice: become male or female, grow wings or not.<br><b>Payoff</b> = Darwinian fitness: how many copies of your genes reach the future.</div>
+      <div class="rsn f">Animals don't think. But genes that cause better-paying behaviour spread, so the population ends up <b>as if</b> it chose the best strategy.</div>
+    </div>
+    <div>
+      <table class="t" style="font-size:25px">
+        <tr><th>economics</th><th>biology</th></tr>
+        <tr class="f"><td>player</td><td>individual (its genes)</td></tr>
+        <tr class="f with"><td>strategy</td><td>behaviour rule, life history</td></tr>
+        <tr class="f with"><td>payoff, utility</td><td>Darwinian fitness</td></tr>
+        <tr class="f with"><td>rational choice</td><td>natural selection (or learning, ⑥)</td></tr>
+      </table>
+      <div class="link f">Same three ingredients as a normal-form game: players, strategies, payoffs · <b>Tadelis §3.1</b> (Definition 3.2, p. 46).</div>
+    </div>
+  </div>
+  <aside class="notes">The translation table is our summary of the paragraph.</aside>
+</section>
+
+<section class="slide" data-sec="intro" data-ref="Leimar, p. 119">
+  <div class="kick">① Introduction · the key concept</div>
+  <h2>The evolutionarily stable strategy (ESS)</h2>
+  <div class="cols">
+    <div>
+      <div class="small">Maynard Smith &amp; Price (1973) built it to study <b>animal fighting</b>. Other big applications: <b>cooperation</b> (Trivers 1971) and <b>signalling</b> (Grafen 1991): see ④ and ⑤.</div>
+      <div class="def f">An <b>ESS</b> is a strategy that, once almost everyone in the population uses it, cannot be beaten by any rare <b>mutant</b> strategy: the mutant does worse and dies out. <span class="badge ill">our words · not from the article</span></div>
+      <div class="rsn f">Evolution keeps trying new variants (mutations). A strategy only lasts if it survives all of them.</div>
+    </div>
+    <div>
+      <div class="flow" style="flex-direction:column;align-items:stretch;gap:10px">
+        <div class="f">everyone plays \(x\)</div>
+        <div class="f with">a few mutants appear, playing \(x'\)</div>
+        <div class="f now">do they do better than \(x\)? <br>no, for every \(x'\) → \(x\) is an ESS</div>
+      </div>
+      <div class="link f"><b>Tadelis §5.1</b> Nash equilibrium (p. 80): no player gains by deviating alone. Here the "deviator" is a mutant. An ESS is a Nash equilibrium of the population game, plus stability.<br>Formal ESS: Durlauf p. 199 (Cressman).</div>
+    </div>
+  </div>
+  <aside class="notes">The article does not define the ESS formally; it sends the reader to Cressman's entry. We state it in words. Section ② does exactly this mutant test, with numbers.</aside>
+</section>
+
+<section class="slide short" data-sec="intro" data-ref="Leimar, p. 119">
+  <div class="kick">① Introduction · reason</div>
+  <h2>Why a game, and not just "find the best"?</h2>
+  <div class="cols">
+    <div>
+      <div class="quote" style="font-size:23px">"Game theory is needed for situations where payoffs to strategies depend on the state of a population, and this state in turn depends on the strategies that are present."<cite>p. 119</cite></div>
+      <div data-fig="loop"></div>
+      <div class="def f"><b>Random matching</b>: animals meet one random opponent at a time (fighting).<br><b>Playing the field</b>: my payoff depends on an <b>average</b> of the whole population (the sex ratio, next slide).</div>
+    </div>
+    <div>
+      <div data-fig="pop"></div>
+      <div class="demo f">Click the two buttons. <b>Random matching</b>: a line joins each animal to its one opponent. <b>Playing the field</b>: every animal is linked to the whole group. "redraw" makes a new population. <span class="badge ill">our illustration</span></div>
+      <div class="link f">Random matching = a 2-player matrix game (<b>Tadelis §3.2</b>). Playing the field ≈ <b>Tragedy of the Commons</b>, <b>Tadelis §5.2.2</b>: payoff depends on everyone's total use.</div>
+    </div>
+  </div>
+  <aside class="notes">Even in random matching my expected payoff depends on the population mix (whom I am likely to meet).</aside>
+</section>
+
+<section class="slide" data-sec="intro" data-ref="Leimar, pp. 119–120">
+  <div class="kick">① Introduction · first example</div>
+  <h2>The sex-ratio game: why 50 : 50?</h2>
+  <div class="cols">
+    <div>
+      <div class="game f"><b>Players</b>: mothers · <b>strategy</b>: share of sons \(x\) · <b>payoff</b>: number of grandchildren. Darwin (1874) could not solve it; <b>Düsing (1884)</b> did.</div>
+      <div class="steps">
+        <div class="step f"><span class="n">1</span><div class="eq">\(N_m\cdot(\text{babies per male})=N_f\cdot(\text{babies per female})\)</div><div class="why">every baby has one father and one mother: count all babies via fathers, then via mothers</div></div>
+        <div class="step f"><span class="n">2</span><div class="eq">\(\dfrac{\text{babies per male}}{\text{babies per female}}=\dfrac{N_f}{N_m}\)</div><div class="why">divide both sides by \(N_m\cdot\)(babies per female)</div></div>
+      </div>
+      <div class="simple f">Fewer males → each male has more babies → mothers who make sons gain → more sons are born. Too many males → the reverse. Only <b>50 : 50</b> stops the push.</div>
+    </div>
+    <div>
+      <div data-fig="sex"></div>
+      <div class="demo f">Drag "share of males": the bars compare grandchildren per <b>son</b> and per <b>daughter</b>. They are equal only at 50%. <span class="badge ill">our illustration</span></div>
+      <div class="link f">50 : 50 is where no mother gains by changing her mix: a Nash equilibrium (<b>Tadelis §5.1</b>). Section ② proves it with matrices.</div>
+    </div>
+  </div>
+  <aside class="notes">Leimar calls this "the first instance of game-theoretical reasoning in biology", before the ESS existed.</aside>
+</section>
+
+<!-- =========================== ② REPRODUCTIVE VALUE =========================== -->
+<section class="slide" data-sec="rv" data-ref="Leimar, p. 120">
+  <div class="kick">② Payoffs, reproductive value, dynamics · the tool</div>
+  <h2>A population as a vector, one generation as a matrix</h2>
+  <div class="cols">
+    <div>
+      <div class="eqbox">\[n(t+1)=A\,n(t)\]</div>
+      <div class="sym">\(n(t)=(n_f,n_m)\): number of females and males at time \(t\)<br>\(A\): <b>population projection matrix</b>; entry \(a_{ij}\) = how many class-\(i\) individuals one class-\(j\) individual produces (offspring or survival)</div>
+      <div class="small f"><b>Example</b> <span class="badge ill">our example numbers</span> \(A=\begin{pmatrix}0.4&0.8\\0.6&0.3\end{pmatrix}\), \(n(0)=(100,50)\):</div>
+      <div class="steps">
+        <div class="step f with"><span class="n">1</span><div class="eq">\(n_f(1)=0.4\cdot100+0.8\cdot50=80\)</div><div class="why">row 1 × vector: multiply pairs, add</div></div>
+        <div class="step f"><span class="n">2</span><div class="eq">\(n_m(1)=0.6\cdot100+0.3\cdot50=75\)</div><div class="why">row 2, same rule</div></div>
+      </div>
+    </div>
+    <div>
+      <div data-fig="cycle"></div>
+      <div class="link f">Matrix × vector, step by step: <b>Math primer §13</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">Leimar cites Caswell (2001) for these "class-structured" models. The diagram: four arrows = four entries of A.</aside>
+</section>
+
+<section class="slide" data-sec="rv" data-ref="Leimar, p. 120">
+  <div class="kick">② · what happens in the long run</div>
+  <h2>Repeat it: the shape settles, the growth settles</h2>
+  <div class="cols r6">
+    <div>
+      <div class="def f"><b>Eigenvector \(w\)</b>: the mix of classes that stops changing (here: share of females).<br><b>Leading eigenvalue \(\lambda\)</b>: the factor the total grows by each step.</div>
+      <div class="simple f">\(\lambda&gt;1\): grows · \(\lambda&lt;1\): shrinks · \(\lambda=1\): stationary. <b>A group of mutants spreads exactly when its \(\lambda&gt;1\).</b></div>
+      <div class="link f">How to compute \(\lambda\) and \(w\) by hand: <b>Math primer §15</b>.</div>
+      <div class="demo f">Press <b>▶ play</b> (or "one step"). After about 6 steps the female share is stuck at 0.554 (= \(w\)) and the total is multiplied by 1.045 every step (= \(\lambda\)). "reset" starts again. <span class="badge ill">our illustration</span></div>
+    </div>
+    <div>
+      <div data-fig="iter"></div>
+    </div>
+  </div>
+  <aside class="notes">No linear algebra needed to see the eigenvector and eigenvalue: they are what the iteration settles to.</aside>
+</section>
+
+<section class="slide" data-sec="rv" data-ref="Leimar, p. 120">
+  <div class="kick">② · the method</div>
+  <h2>The invasion test</h2>
+  <div class="quote" style="margin-bottom:22px">"… determine a stationary \(n\) for the case where all individuals use a strategy \(x\) and … examine whether rare mutants with strategy \(x'\) would increase in number in such a population."<cite>p. 120</cite></div>
+  <div class="flow" style="margin-bottom:22px">
+    <div class="f">① everyone plays \(x\)</div><span class="f with">→</span>
+    <div class="f">② find the steady population (\(\lambda=1\))</div><span class="f with">→</span>
+    <div class="f">③ add a few mutants \(x'\)</div><span class="f with">→</span>
+    <div class="f now">④ mutants <b>invade</b> if their \(\lambda(x',x)&gt;1\)</div>
+  </div>
+  <div class="cols" style="flex:0">
+    <div><div class="def f"><b>Invade</b>: the rare mutants increase in number. If no \(x'\) can invade, \(x\) is an evolutionary equilibrium (ESS).</div></div>
+    <div><div class="link f">This is the Nash check "can a deviator gain?" (<b>Tadelis §5.1</b>), with "gain" = "grow faster than 1".</div></div>
+  </div>
+  <aside class="notes">The next slides apply these four steps to the sex ratio.</aside>
+</section>
+
+<section class="slide" data-sec="rv" data-ref="Leimar, p. 120">
+  <div class="kick">② · the sex-ratio model · step ①</div>
+  <h2>Building the matrix</h2>
+  <div class="cols">
+    <div>
+      <div class="small">A mother has a son with probability \(x\), a daughter with \(1-x\). Generations do not overlap.</div>
+      <div class="eqbox">\[A=\begin{pmatrix}0.5(1-x)\,b & 0.5(1-x)\,bq\\ 0.5\,x\,b & 0.5\,x\,bq\end{pmatrix}\]</div>
+      <div class="sym">\(b\) babies per <span class="kf">female</span> · \(bq\) babies per <span class="km">male</span> · \(0.5\): each parent gives half of the baby's genes<br>column 1 = what one female produces (daughters on top, sons below) · column 2 = same for one male</div>
+    </div>
+    <div>
+      <div class="steps">
+        <div class="step f"><span class="n">1</span><div class="eq">\(n_m\,bq=n_f\,b\ \Rightarrow\ q=\dfrac{n_f}{n_m}\)</div><div class="why">all fathers' babies = all mothers' babies (Düsing again); divide by \(n_m b\)</div></div>
+        <div class="step f"><span class="n">2</span><div class="eq">\(\dfrac{n_m}{n_f}=\dfrac{x}{1-x}\ \Rightarrow\ q=\dfrac{1-x}{x}\)</div><div class="why">a share \(x\) of each generation is male; flip the fraction</div></div>
+        <div class="step f"><span class="n">3</span><div class="eq">\(n_f(t+1)=0.5(1-x)b\,(n_f+q\,n_m)=(1-x)\,b\,n_f\)</div><div class="why">row 1 × vector; then \(q\,n_m=n_f\) (step 1), so the bracket is \(2n_f\)</div></div>
+        <div class="step f"><span class="n">4</span><div class="eq">\(\text{stationary: }(1-x)\,b=1\Rightarrow b=\dfrac1{1-x}\)</div><div class="why">\(n_f\) stays the same only if the factor is 1</div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Step 4: each female is replaced by exactly one daughter. The book says this can come about because b depends on population size.</aside>
+</section>
+
+<section class="slide" data-sec="rv" data-ref="Leimar, p. 120">
+  <div class="kick">② · the sex-ratio model · step ②</div>
+  <h2>The matrix \(B(x,x)\) and its steady population</h2>
+  <div class="cols">
+    <div>
+      <div class="steps">
+        <div class="step f"><span class="n">1</span><div class="eq">\(B(x,x)=\tfrac12\begin{pmatrix}1 & \dfrac{1-x}{x}\\[8pt] \dfrac{x}{1-x} & 1\end{pmatrix}\)</div><div class="why">put \(b=\frac1{1-x}\), \(q=\frac{1-x}{x}\) into every entry of \(A\)</div></div>
+        <div class="step f"><span class="n">2</span><div class="eq">\(w=(1-x,\ x)\)</div><div class="why">the article's steady mix: share \(1-x\) female, \(x\) male</div></div>
+        <div class="step f"><span class="n">3</span><div class="eq">\(\text{row 1: }\tfrac12(1-x)+\tfrac12\tfrac{1-x}{x}\,x=1-x\ ✓\)</div><div class="why">row 1 × \(w\) gives back the first entry of \(w\)</div></div>
+        <div class="step f with"><span class="n">4</span><div class="eq">\(\text{row 2: }\tfrac12\tfrac{x}{1-x}(1-x)+\tfrac12x=x\ ✓\)</div><div class="why">so \(Bw=w\): \(\lambda=1\), the population stays put</div></div>
+      </div>
+    </div>
+    <div>
+      <div data-fig="model"></div>
+      <div class="demo f">Move \(x\). The check \(Bw=w\) holds for <b>every</b> \(x\): every sex ratio can be steady. The question is which one survives mutants (next).</div>
+    </div>
+  </div>
+  <aside class="notes">The article writes B(x′, x) in general; with x′ = x it is this matrix.</aside>
+</section>
+
+<section class="slide" data-sec="rv" data-ref="Leimar, pp. 120–121">
+  <div class="kick">② · the sex-ratio model · steps ③–④</div>
+  <h2>A mutant mother with a different sex ratio</h2>
+  <div class="cols">
+    <div>
+      <div class="eqbox">\[B(x',x)=\tfrac12\begin{pmatrix}\htmlClass{acc}{\dfrac{1-x'}{1-x}} & \dfrac{1-x}{x}\\[10pt] \htmlClass{acc}{\dfrac{x'}{1-x}} & 1\end{pmatrix}\]</div>
+      <div class="sym">\(x\): residents' share of sons · \(x'\): the mutant's share · only <b class="acc">column 1</b> changes: a mutant <span class="kf">female</span> uses \(x'\); a mutant <span class="km">male</span> mates a normal female, who still uses \(x\)</div>
+      <div class="quote f" style="font-size:24px">"The mutant can invade if \(\lambda(x',x)&gt;1\) … resulting in an evolutionary equilibrium at \(x=0.5\)."<cite>p. 121</cite></div>
+      <div class="demo f">Set residents \(x=0.3\) (too few sons) and move the mutant \(x'\): every \(x'&gt;0.3\) gives \(\lambda&gt;1\). Then press <b>▶ evolve</b>: invading mutants take over one after another and \(x\) walks to 0.5 and stays (green area = invading mutants).</div>
+    </div>
+    <div>
+      <div data-fig="inv"></div>
+    </div>
+  </div>
+  <aside class="notes">"Evolve" is a small adaptive-dynamics simulation (ours).</aside>
+</section>
+
+<section class="slide" data-sec="rv" data-ref="Leimar, p. 121 · steps ours">
+  <div class="kick">② · "direct computation" <span class="badge ill">steps not printed in the article</span></div>
+  <h2>When is \(\lambda(x',x)&gt;1\)?</h2>
+  <div class="cols">
+    <div>
+      <div class="sym">Write \(B(x',x)=\begin{pmatrix}a&c\\d&\tfrac12\end{pmatrix}\): \(a=\frac{1-x'}{2(1-x)}\), \(c=\frac{1-x}{2x}\), \(d=\frac{x'}{2(1-x)}\)</div>
+      <div class="steps">
+        <div class="step f"><span class="n">1</span><div class="eq">\(p(\lambda)=\lambda^2-(a+\tfrac12)\lambda+(\tfrac a2-cd)\)</div><div class="why">2×2 eigenvalues solve \(\lambda^2-\text{trace}\cdot\lambda+\det=0\) (primer §15)</div></div>
+        <div class="step f"><span class="n">2</span><div class="eq">\(p(1)=\tfrac12-\tfrac a2-cd,\qquad cd=\dfrac{x'}{4x}\)</div><div class="why">put \(\lambda=1\); in \(cd\) the \((1-x)\) cancels</div></div>
+        <div class="step f"><span class="n">3</span><div class="eq">\(p(1)=\tfrac12\big(1-V\big),\quad V=\tfrac12\tfrac{1-x'}{1-x}+\tfrac12\tfrac{x'}{x}\)</div><div class="why">take \(\tfrac12\) out; the bracket holds the article's payoff \(V(x',x)\)</div></div>
+        <div class="step f"><span class="n">4</span><div class="eq">\(\lambda&gt;1\iff p(1)&lt;0\iff V(x',x)&gt;1\)</div><div class="why">upward parabola below 0 at \(\lambda=1\) → its larger root is past 1</div></div>
+      </div>
+    </div>
+    <div>
+      <div data-fig="poly"></div>
+      <div class="demo f">Move \(x\) and \(x'\). The parabola is \(p(\lambda)\); its right root is \(\lambda\). When the curve is <b>below 0 at \(\lambda=1\)</b>, the root lies right of 1: the mutant invades.</div>
+    </div>
+  </div>
+  <aside class="notes">The article only says "direct computation shows". These four steps are that computation.</aside>
+</section>
+
+<section class="slide" data-sec="rv" data-ref="Leimar, p. 121 · steps ours">
+  <div class="kick">② · the result</div>
+  <h2>The equilibrium sex ratio is 0.5</h2>
+  <div class="cols">
+    <div>
+      <div class="steps">
+        <div class="step f"><span class="n">5</span><div class="eq">\(V-1=\tfrac12\tfrac{x-x'}{1-x}+\tfrac12\tfrac{x'-x}{x}\)</div><div class="why">subtract \(1=\tfrac12+\tfrac12\), one half from each term</div></div>
+        <div class="step f"><span class="n">6</span><div class="eq">\(V-1=\tfrac12\,(x'-x)\,\dfrac{1-2x}{x(1-x)}\)</div><div class="why">factor out \((x'-x)\); \(\tfrac1x-\tfrac1{1-x}=\tfrac{1-2x}{x(1-x)}\)</div></div>
+      </div>
+      <div class="eqbox res f">\[\text{mutant invades}\iff(x'-x)(1-2x)&gt;0\]</div>
+      <table class="t f" style="font-size:24px">
+        <tr><td>\(x&lt;0.5\)</td><td>too few sons → mutants with <b>more sons</b> invade</td></tr>
+        <tr><td>\(x&gt;0.5\)</td><td>too many sons → mutants with <b>fewer sons</b> invade</td></tr>
+        <tr class="hl"><td>\(x=0.5\)</td><td>\(1-2x=0\): nothing invades → <b>ESS</b></td></tr>
+      </table>
+      <div class="note f" style="font-size:21px"><span class="badge slip">misprint</span> p. 121 says "\(x'&lt;x\) can invade if \(x'&gt;0.5\)"; the algebra gives "if \(x&gt;0.5\)".</div>
+    </div>
+    <div>
+      <div data-fig="map"></div>
+      <div class="demo f">Each cell is a pair (residents \(x\), mutant \(x'\)). <b>Coloured</b> = the mutant invades. The only column with no invaders is \(x=0.5\).</div>
+    </div>
+  </div>
+  <aside class="notes">Check the misprint: x = 0.7, x′ = 0.4: (−0.3)(−0.4) = 0.12 &gt; 0, so the mutant invades although x′ &lt; 0.5.</aside>
+</section>
+
+<section class="slide" data-sec="rv" data-ref="Leimar, p. 121" data-w="rv">
+  <div class="kick">② · concept</div>
+  <h2>Reproductive value: what a son or a daughter is worth</h2>
+  <div class="cols">
+    <div>
+      <div class="def"><b>Reproductive value</b> \(v_i\): the \(i\)-th entry of the left eigenvector \(v\) of \(B(x,x)\) (\(vB=v\)), scaled so \(v\cdot w=1\). It is proportional to an individual's expected genetic contribution to future generations.</div>
+      <div class="eqbox" style="font-size:28px">\[v=\Big(\tfrac{1}{2(1-x)},\ \tfrac1{2x}\Big),\quad v\cdot w=\tfrac{1-x}{2(1-x)}+\tfrac{x}{2x}=1\ ✓\]</div>
+      <div class="steps">
+        <div class="step f" data-k="V"><span class="n">→</span><div class="eq">\(V(x',x)=\underbrace{(1-x')}_{\text{P(daughter)}}\htmlClass{kf}{v_f}+\underbrace{x'}_{\text{P(son)}}\htmlClass{km}{v_m}\)</div><div class="why">probability × value, added: an <b>expected value</b>. The mother acts as if she maximizes it.</div></div>
+      </div>
+      <div class="link f">Expected payoff: <b>Tadelis §6.1.4</b> · left eigenvector and \(\partial\lambda/\partial x'=\partial(vBw)/\partial x'\): <b>primer §15–16</b>.</div>
+    </div>
+    <div>
+      <div class="stage"></div>
+      <div class="demo f">Move \(x\): at 0.25 (few sons) a son is worth 2, a daughter 0.67. After the next step the picture shows \(V\): its slope points to the rarer sex and is flat only at 0.5.</div>
+    </div>
+  </div>
+  <aside class="notes">Shaw &amp; Mohler (1953) introduced payoffs of this form, "perhaps the first worked out game-theoretical argument in biology".</aside>
+</section>
+
+<section class="slide" data-sec="rv" data-ref="Leimar, p. 121">
+  <div class="kick">② · meaning and limits</div>
+  <h2>Reproductive value ≈ utility, but only in a steady world</h2>
+  <div class="cols">
+    <div>
+      <div class="quote">"Reproductive value can be regarded as a Darwinian representation of the concept of utility in economics."<cite>p. 121</cite></div>
+      <div class="rsn f">\(v\) was computed from a <b>stationary</b> population. With big environmental swings, cycles or chaos there is no single steady state, so the idea "has proven less useful".</div>
+      <div class="f small"><b>Then model the dynamics directly:</b> replicator dynamics (Durlauf p. 78), adaptive dynamics (our "evolve" button), population and quantitative genetics.</div>
+      <div class="link f">Utility as payoff: <b>Tadelis Ch. 1</b> (§1.1.2, payoff function).</div>
+    </div>
+    <div>
+      <div data-fig="fluct"></div>
+      <div class="demo f">Three buttons run a toy population model: <b>steady</b> settles to one size (reproductive value works), <b>cycle</b> jumps between two sizes, <b>chaos</b> never repeats.</div>
+    </div>
+  </div>
+  <aside class="notes">Reproductive value was introduced by Fisher (1930); it is central in sex-ratio theory (Charnov 1982).</aside>
+</section>
+
+<!-- =========================== ③ MIXED STRATEGIES =========================== -->
+<section class="slide" data-sec="mix" data-ref="Leimar, p. 122" data-w="fish" data-k="mix">
+  <div class="kick">③ Are there mixed strategies in nature?</div>
+  <h2>Two kinds of males: how does each one "choose"?</h2>
+  <div class="cols">
+    <div>
+      <div class="small"><b>Example:</b> coho salmon have small "jack" and big "hooknose" males; fig wasps have winged and wingless males.</div>
+      <table class="t" style="font-size:23px">
+        <tr><th>cause</th><th>game theory</th><th>evidence</th></tr>
+        <tr class="f" data-k="mix"><td>each one randomizes</td><td><b>mixed strategy</b></td><td class="bad">no confirmed case</td></tr>
+        <tr class="f" data-k="poly"><td>genes fix the type</td><td>polymorphism of pure strategies</td><td class="acc">some cases</td></tr>
+        <tr class="f hl" data-k="cond"><td>uses own information (e.g. its growth)</td><td><b>conditional strategy</b> in a Bayesian game</td><td class="good">common</td></tr>
+      </table>
+      <div class="rsn f">Maybe a good "dice" is hard for evolution to build; genetic types are easier; using information pays best.</div>
+      <div class="link f">Mixed strategy: <b>Tadelis §6.1</b> (p. 102) · Bayesian game: <b>Tadelis Ch. 12</b> · purification: Durlauf p. 279.</div>
+    </div>
+    <div>
+      <div class="stage"></div>
+      <div class="demo f">Each button shows the same population (blue hooknose, orange jack) made by a different cause: 🎲 dice, gene labels, or growth score. The mix looks alike; only the cause differs. ↻ redraws. <span class="badge ill">our illustration</span></div>
+    </div>
+  </div>
+  <aside class="notes">Purification (Harsanyi): a mixed equilibrium can be read as players with slightly different private information who each play a pure strategy. That is the "conditional" row.</aside>
+</section>
+
+<!-- =========================== ④ COOPERATION =========================== -->
+<section class="slide" data-sec="coop" data-ref="Leimar, pp. 122–123">
+  <div class="kick">④ Evolution of cooperation · concept</div>
+  <h2>Why do thousands of genes work together?</h2>
+  <div class="cols">
+    <div>
+      <div class="quote" style="font-size:25px">"… the evolution of cooperation is by far the most studied issue."<cite>p. 122</cite></div>
+      <div class="def f"><b>Kin selection</b> (Hamilton 1964): you gain, evolutionarily, by helping your genetic relatives.</div>
+      <div class="rsn f">Genes in one body are <b>not</b> close relatives, so kin selection can't be the main reason. The reason is <b>division of labour</b>: all genes travel together in one body, so no gene profits by abandoning its role.</div>
+      <div class="note f" style="font-size:21px">Exception: selfish genetic elements, a minority (Burt &amp; Trivers 2006).</div>
+    </div>
+    <div data-fig="levels"></div>
+  </div>
+  <aside class="notes">Cooperation matters at every level, from chromosomes to animal societies; genes inside one organism are the extreme case.</aside>
+</section>
+
+<section class="slide" data-sec="coop" data-ref="Leimar, p. 123 · payoffs: Axelrod">
+  <div class="kick">④ · the game behind reciprocity</div>
+  <h2>The Prisoner's Dilemma</h2>
+  <div class="cols">
+    <div>
+      <div class="game">Two players each choose <b>C</b> (cooperate) or <b>D</b> (defect). Payoffs (row, column) <span class="badge ill">standard numbers, not in the article</span>:</div>
+      <table class="pd">
+        <tr><th></th><th>C</th><th>D</th></tr>
+        <tr><th>C</th><td>3, 3</td><td>0, 5</td></tr>
+        <tr><th>D</th><td>5, 0</td><td class="ne">1, 1</td></tr>
+      </table>
+      <div class="steps">
+        <div class="step f"><span class="n">1</span><div class="eq">\(\text{other plays C: } 5&gt;3\)</div><div class="why">D pays more than C</div></div>
+        <div class="step f"><span class="n">2</span><div class="eq">\(\text{other plays D: } 1&gt;0\)</div><div class="why">D still pays more: D is a <b>dominant</b> strategy</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="simple f">Both play D and get 1, although (C, C) would give both 3. One-shot, cooperation fails.</div>
+      <div class="rsn f">Trivers (1971) and Axelrod &amp; Hamilton (1981): if the same two meet <b>again and again</b>, I can reward cooperation and punish defection ("direct reciprocity").</div>
+      <div class="link f">Prisoner's Dilemma: <b>Tadelis §3.1.1, §3.2.1</b> (pp. 48, 51) · dominance: <b>§4.1.1–4.1.2</b> · Nash (D, D): <b>§5.1</b> · repeated games: <b>Tadelis Ch. 10</b> · Durlauf p. 286.</div>
+    </div>
+  </div>
+  <aside class="notes">Shaded cell = the Nash equilibrium (and dominant-strategy equilibrium). Numbers 5/3/1/0 are Axelrod's.</aside>
+</section>
+
+<section class="slide" data-sec="coop" data-ref="Leimar, p. 123">
+  <div class="kick">④ · the repeated game</div>
+  <h2>Tit for tat</h2>
+  <div class="cols r6">
+    <div>
+      <div class="def"><b>Tit for tat (TFT)</b>: cooperate in round 1, then copy what the partner did last round.</div>
+      <div class="sym" style="font-size:21px"><b>ALLC</b> always C · <b>ALLD</b> always D · <b>GRIM</b> C until the partner defects once, then D forever · <b>RANDOM</b> coin flip</div>
+      <div class="simple f">TFT never scores more than its partner in a match, but earns a lot whenever it meets cooperators, and loses only one round against ALLD.</div>
+      <div class="demo f">Pick a strategy for A and B, press <b>▶ play</b>: 10 rounds appear (green C, red D) with totals. Try TFT vs ALLD (TFT loses only round 1), then TFT vs TFT (3 every round). The table plays every pair: TFT has a high row sum. <span class="badge ill">our illustration</span></div>
+    </div>
+    <div>
+      <div data-fig="ipd"></div>
+    </div>
+  </div>
+  <aside class="notes">This is why TFT became famous in Axelrod's tournaments.</aside>
+</section>
+
+<section class="slide" data-sec="coop" data-ref="Leimar, p. 123">
+  <div class="kick">④ · what the evidence says</div>
+  <h2>Elegant in theory, rarely found in nature</h2>
+  <div class="cols">
+    <div>
+      <div class="small"><b>Why tit for tat failed in the data</b> (Hammerstein 2003):</div>
+      <div class="card f">① Real interactions differ in important ways from a repeated game.</div>
+      <div class="card f">② TFT-like rules need unlikely behavioural mechanisms, so evolution probably doesn't reach them.</div>
+    </div>
+    <div>
+      <div class="small f"><b>What has support</b> (p. 123)</div>
+      <div class="f with">
+        <div class="pbar"><span>direct reciprocity (TFT)</span><div class="tr"><i style="width:18%;background:var(--red)"></i></div></div>
+        <div class="pbar"><span>kin selection</span><div class="tr"><i style="width:85%;background:var(--grn)"></i></div></div>
+        <div class="pbar"><span>direct fitness benefits</span><div class="tr"><i style="width:85%;background:var(--grn)"></i></div></div>
+        <div class="pbar"><span>division of labour, trade</span><div class="tr"><i style="width:70%;background:var(--acc)"></i></div></div>
+      </div>
+      <div class="simple f">Trading benefits works like a <b>market</b>: an idea shared by biology and economics (Noë &amp; Hammerstein 1994).</div>
+      <p class="xs mut">Bars = our reading of "failed to be supported" · "relatively strong empirical support" · "likely to be crucial ingredients".</p>
+    </div>
+  </div>
+  <aside class="notes">Tit for tat is famous in economics teaching but has weak support in animals.</aside>
+</section>
+
+<!-- =========================== ⑤ SIGNALLING =========================== -->
+<section class="slide" data-sec="sig" data-ref="Leimar, p. 123">
+  <div class="kick">⑤ Evolution of signalling · concept</div>
+  <h2>The handicap principle: honest signals must be costly</h2>
+  <div class="cols">
+    <div>
+      <div class="quote" style="font-size:25px">"… a signal can reliably indicate high quality of the signaller only if the signal is costly, to the extent that it does not pay low-quality individuals to display the signal."<cite>Zahavi (1975), p. 123</cite></div>
+      <div class="rsn f">If a signal were cheap, weak males would fake it and females would stop trusting it. A cost that only the strong can afford keeps it honest.</div>
+      <div class="simple f">Spence had the same logic in economics in 1973. Biologists didn't know it, so Zahavi's idea stayed controversial until <b>Grafen (1991)</b> proved it with game theory.</div>
+    </div>
+    <div>
+      <table class="t f" style="font-size:25px">
+        <tr><th></th><th>Spence 1973</th><th>Zahavi 1975</th></tr>
+        <tr><td>sender</td><td>worker</td><td>male</td></tr>
+        <tr><td>hidden quality</td><td>productivity</td><td>genetic quality</td></tr>
+        <tr><td>costly signal</td><td>education</td><td>ornament</td></tr>
+        <tr><td>receiver</td><td>employer</td><td>female</td></tr>
+      </table>
+      <div class="link f">Signalling games, Spence's job-market model: <b>Tadelis Ch. 16</b> · cheap (costless) talk: Durlauf p. 38.</div>
+    </div>
+  </div>
+  <aside class="notes">Signals also occur in aggression and parent–offspring interactions (Maynard Smith &amp; Harper 2003). The comparison table is ours.</aside>
+</section>
+
+<section class="slide" data-sec="sig" data-ref="Leimar, p. 123 · model ours">
+  <div class="kick">⑤ · the logic as one inequality <span class="badge ill">our illustration</span></div>
+  <h2>When does only the good male signal?</h2>
+  <div class="cols">
+    <div>
+      <div class="sym">\(B\): benefit of being chosen · \(s\): signal size · \(c_H s\), \(c_L s\): its cost to a <span class="good">high</span> / <span class="bad">low</span>-quality male, \(c_L&gt;c_H\)</div>
+      <div class="steps">
+        <div class="step f"><span class="n">1</span><div class="eq">\(\text{high pays: }B-c_H s&gt;0\iff s&lt;\dfrac{B}{c_H}\)</div><div class="why">add \(c_Hs\), divide by \(c_H&gt;0\)</div></div>
+        <div class="step f"><span class="n">2</span><div class="eq">\(\text{low doesn't: }B-c_L s&lt;0\iff s&gt;\dfrac{B}{c_L}\)</div><div class="why">same moves with \(c_L\)</div></div>
+        <div class="step f"><span class="n">3</span><div class="eq">\(\dfrac{B}{c_L}&lt;s&lt;\dfrac{B}{c_H}\)</div><div class="why">both at once; possible only if \(c_L&gt;c_H\). E.g. \(B=6,c_H=0.8,c_L=2\): \(3&lt;s&lt;7.5\)</div></div>
+      </div>
+      <div class="demo f">Shaded band: green (high quality) gains, red (low quality) loses → honest signal. Drag \(c_L\) down to \(c_H\): the band vanishes. <span class="badge ill">our illustration</span></div>
+    </div>
+    <div>
+      <div data-fig="hand"></div>
+    </div>
+  </div>
+  <aside class="notes">The key is that the signal hurts the weak more.</aside>
+</section>
+
+<section class="slide" data-sec="sig" data-ref="Leimar, pp. 123–124">
+  <div class="kick">⑤ · example</div>
+  <h2>Stalk-eyed flies</h2>
+  <div class="cols">
+    <div>
+      <div data-fig="fly"></div>
+      <div class="demo f">Drag "eye span": long stalks attract females but are a burden; short ones are cheap but ignored. <span class="badge ill">our illustration</span></div>
+      <div class="small f">Good food and good genes make stalks longer; females prefer males with eyes far apart (David et al. 2000).</div>
+    </div>
+    <div>
+      <div class="card f" style="font-size:26px"><b>Puzzle:</b> if females always pick the best males, all males soon carry the best genes and choosing is pointless.</div>
+      <div data-fig="varloop" class="f"></div>
+      <div class="simple f" style="font-size:25px">Many genes affect quality and new harmful mutations keep appearing, so differences never run out.</div>
+    </div>
+  </div>
+  <aside class="notes">This explains elaborate male ornaments together with the female preference for them.</aside>
+</section>
+
+<!-- =========================== ⑥ LEARNING =========================== -->
+<section class="slide" data-sec="learn" data-ref="Leimar, p. 124">
+  <div class="kick">⑥ Learning · the game</div>
+  <h2>The producer–scrounger game</h2>
+  <div class="cols">
+    <div>
+      <div class="rsn">Not every equilibrium comes from genes. Animals can also <b>learn</b> in their lifetime which option pays.</div>
+      <div class="game f">A group of birds feeds on the ground over many rounds. Each round a bird is a <b>producer</b> (searches for new food) or a <b>scrounger</b> (watches and joins food others found). It can't do both at once (Coolen et al. 2001). Payoff = expected food per round.</div>
+      <div data-fig="psPic"></div>
+    </div>
+    <div>
+      <div data-fig="ps"></div>
+      <div class="demo f">Blue = producer's food, orange = scrounger's, against the share of scroungers \(p\). Scrounging is great when few scrounge and worse as more do. Where the lines cross (\(p^*\)) both pay the same. Move \(a\) and \(G\) to shift it. <span class="badge ill">our illustration</span></div>
+    </div>
+  </div>
+  <aside class="notes">The article describes the game only in words; the curves come from a standard model (Vickery et al. 1991).</aside>
+</section>
+
+<section class="slide short" data-sec="learn" data-ref="Leimar, p. 124">
+  <div class="kick">⑥ Learning · the equilibrium <span class="badge ill">model not in the article</span></div>
+  <h2>Equal payoffs, and finches find it in days</h2>
+  <div class="cols">
+    <div>
+      <div class="sym">\(G\) birds · share \(p\) scrounge · the finder eats a share \(a\) first; the rest is split among the finder and the \(pG\) scroungers</div>
+      <div class="steps">
+        <div class="step f"><span class="n">1</span><div class="eq">\(a+\dfrac{1-a}{1+pG}=(1-p)G\,\dfrac{1-a}{1+pG}\)</div><div class="why">producer's food = scrounger's food (a scrounger joins all \((1-p)G\) producers' finds)</div></div>
+        <div class="step f"><span class="n">2</span><div class="eq">\(a(1+pG)+(1-a)=(1-p)G(1-a)\)</div><div class="why">multiply both sides by \((1+pG)\)</div></div>
+        <div class="step f"><span class="n">3</span><div class="eq">\(1+apG=G(1-a)-pG+apG\)</div><div class="why">expand both sides; \(a-a\) cancels on the left</div></div>
+      </div>
+      <div class="eqbox res f">\[p^*=1-a-\frac1G\qquad a=0.3,\ G=10:\ p^*=0.6\]</div>
+    </div>
+    <div>
+      <div data-fig="learn"></div>
+      <div class="demo f"><b>▶ run 30 days</b>: each of 10 birds leans toward the option that paid more that day; the share of scroungers moves to the green line \(p^*\). <span class="badge ill">our illustration</span></div>
+      <div class="link f">Equal payoffs at the mix = indifference rule of mixed Nash, <b>Tadelis §6.2</b> · learning rules: Durlauf p. 178.</div>
+    </div>
+  </div>
+  <aside class="notes">Step 3 → result: cancel apG on both sides, 1 = G(1−a) − pG, so p = 1 − a − 1/G. Spice finches converged within a few days (Mottley &amp; Giraldeau 2000). Which rule they use is unknown; the simulation uses one simple rule we chose.</aside>
+</section>
+
+<!-- =========================== WRAP-UP =========================== -->
+<section class="slide" data-sec="end" data-ref="Leimar, pp. 119–124">
+  <div class="kick">Wrap-up</div>
+  <h2>Six sections in one line each, and where to read more</h2>
+  <table class="t" style="font-size:23px">
+    <tr><th>section</th><th>main point</th><th>related</th></tr>
+    <tr class="f"><td>① Introduction</td><td>a game is needed when payoffs depend on the population; ESS; Düsing's 50 : 50</td><td>Tadelis §3.1, §5.1</td></tr>
+    <tr class="f"><td>② Reproductive value</td><td>mutant invades ⇔ \(\lambda&gt;1\) ⇔ \(V&gt;1\); result \(x^*=0.5\); \(v\) ≈ utility in a steady world</td><td>primer §13–16 · Tadelis §6.1.4</td></tr>
+    <tr class="f"><td>③ Mixed strategies?</td><td>mixes of types are conditional or genetic, no confirmed randomizing</td><td>Tadelis §6.1, Ch. 12 · Durlauf p. 279</td></tr>
+    <tr class="f"><td>④ Cooperation</td><td>kin, direct benefits, division of labour, markets; tit for tat has little support</td><td>Tadelis §3.2.1, Ch. 10 · Durlauf p. 286</td></tr>
+    <tr class="f"><td>⑤ Signalling</td><td>costly ⇒ honest; Zahavi ≈ Spence; Grafen's proof</td><td>Tadelis Ch. 16</td></tr>
+    <tr class="f"><td>⑥ Learning</td><td>finches learn the producer–scrounger mix where payoffs are equal</td><td>Tadelis §6.2 · Durlauf p. 178</td></tr>
+  </table>
+  <aside class="notes">Ideas flow both ways between biology and economics: signalling and markets into biology; ESS, evolutionary dynamics and learning rules into economics.</aside>
+</section>
+
+<section class="slide" data-sec="end" data-ref="Leimar, pp. 125–126">
+  <div class="kick">References</div>
+  <h2>Sources</h2>
+  <div class="cols">
+    <div class="xs" style="gap:6px;line-height:1.35">
+      <div><b>The entry:</b> Leimar, O. (2010). Game theory and biology. In S.N. Durlauf &amp; L.E. Blume (eds.), <i>Game Theory</i>, pp. 119–126. Palgrave Macmillan.</div>
+      <div>Tadelis, S. (2013). <i>Game Theory: An Introduction</i>. Princeton University Press.</div>
+      <div style="margin-top:10px"><b>Works named on the slides</b> (full list: pp. 125–126): Düsing 1884 · Fisher 1930 · Shaw &amp; Mohler 1953 · Hamilton 1964 · Trivers 1971 · Maynard Smith &amp; Price 1973 · Spence 1973 · Zahavi 1975 · Axelrod &amp; Hamilton 1981 · Grafen 1991 · Hammerstein 2003 · Mottley &amp; Giraldeau 2000.</div>
+    </div>
+    <div class="xs" style="gap:6px;line-height:1.35">
+      <div><b>Added for this talk</b> (not in the article): the step-by-step invasion algebra; the ESS wording; the Prisoner's Dilemma numbers (Axelrod); the handicap inequality; the producer–scrounger formula (Vickery, Giraldeau, Templeton, Kramer &amp; Chapman 1991, <i>American Naturalist</i> 137); all demos.</div>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

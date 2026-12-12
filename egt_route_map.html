@@ -1,0 +1,833 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"></head><body><title>Evolutionary Game Theory Route Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&family=Overpass+Mono:wght@400;600;700&display=swap">
+<style>
+/* Layout: a transit route map for a curriculum. Stages are stations on one line, each source is a colored line,
+   main entries are filled stops and supporting entries are hollow stops. Cross-source links are transfers.
+   Five views share one detail drawer. */
+:root{
+  --paper:#F1F4F2; --surface:#FFFFFF; --soft:#E5EBE7; --ink:#15212B; --muted:#5A6771; --line:#D1D9D4;
+  --b-T:#C2470F; --b-D:#7B3FA0; --b-H:#0C7383; --b-P:#1C7A51; --b-N:#8A5A1E; --b-S:#1A61AA;
+  --on-ink:#FFFFFF; --focus:#1A61AA;
+  --k-read:#6B46B0; --k-warm:#0E8584; --k-contrast:#B42D55; --k-bridge:#9C7106; --k-example:#3F55C6; --k-tool:#5E6B74;
+  --ph-home:#2F739A; --ph-camp:#B0306F; --ph-after:#5F7424; --ph-elective:#6B6F78;
+  --font-ui:"Overpass","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-mono:"Overpass Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1418; --surface:#151E24; --soft:#1C272E; --ink:#E3EAEC; --muted:#95A2AA; --line:#28343C;
+    --b-T:#FF8A50; --b-D:#C79AE6; --b-H:#4CC3D2; --b-P:#55C38F; --b-N:#E0AE6A; --b-S:#63A6EF;
+    --on-ink:#0E1418; --focus:#63A6EF;
+    --k-read:#B095EA; --k-warm:#4CC9C6; --k-contrast:#F07A9B; --k-bridge:#E3B44A; --k-example:#8C9DF5; --k-tool:#A3AFB7;
+    --ph-home:#6DB6DE; --ph-camp:#F07AB4; --ph-after:#A9C163; --ph-elective:#A7ADB6; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1418; --surface:#151E24; --soft:#1C272E; --ink:#E3EAEC; --muted:#95A2AA; --line:#28343C;
+  --b-T:#FF8A50; --b-D:#C79AE6; --b-H:#4CC3D2; --b-P:#55C38F; --b-N:#E0AE6A; --b-S:#63A6EF;
+  --on-ink:#0E1418; --focus:#63A6EF;
+  --k-read:#B095EA; --k-warm:#4CC9C6; --k-contrast:#F07A9B; --k-bridge:#E3B44A; --k-example:#8C9DF5; --k-tool:#A3AFB7;
+  --ph-home:#6DB6DE; --ph-camp:#F07AB4; --ph-after:#A9C163; --ph-elective:#A7ADB6; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-ui);font-size:15px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.c-T{color:var(--b-T)} .c-D{color:var(--b-D)} .c-H{color:var(--b-H)} .c-P{color:var(--b-P)} .c-N{color:var(--b-N)} .c-S{color:var(--b-S)}
+.bk-T{fill:var(--b-T)} .bk-D{fill:var(--b-D)} .bk-H{fill:var(--b-H)} .bk-P{fill:var(--b-P)} .bk-N{fill:var(--b-N)} .bk-S{fill:var(--b-S)}
+.sw-T{background:var(--b-T)} .sw-D{background:var(--b-D)} .sw-H{background:var(--b-H)} .sw-P{background:var(--b-P)} .sw-N{background:var(--b-N)} .sw-S{background:var(--b-S)}
+.mono{font-family:var(--font-mono)}
+.k-read{--k:var(--k-read)} .k-warm{--k:var(--k-warm)} .k-contrast{--k:var(--k-contrast)} .k-bridge{--k:var(--k-bridge)} .k-example{--k:var(--k-example)} .k-tool{--k:var(--k-tool)}
+.ph-home{--ph:var(--ph-home)} .ph-camp{--ph:var(--ph-camp)} .ph-after{--ph:var(--ph-after)} .ph-elective{--ph:var(--ph-elective)}
+
+/* header */
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.stripe{display:grid;grid-template-columns:repeat(6,1fr);height:6px}
+.top-in{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-end;padding-block:22px 16px}
+.brand{min-width:0;max-width:700px}
+.brand .kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+h1{font-weight:800;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.05;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.brand p.sub{margin:8px 0 0;color:var(--muted);max-width:66ch}
+.prog{display:grid;gap:6px;min-width:240px;flex:0 1 300px}
+.prog-row{display:flex;justify-content:space-between;font-size:13px;gap:12px}
+.prog-row .lbl{color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;font-weight:700}
+.prog-row .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-weight:600}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+.controls{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:center}
+.tabs{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+.tabs a{display:block;padding:10px 14px 9px;font-weight:700;font-size:14.5px;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs a:hover{color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:8px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
+.seg button[data-phase][aria-pressed="true"]:not([data-phase="all"]){background:var(--ph);color:var(--surface)}
+.bks{display:flex;flex-wrap:wrap;gap:6px}
+.bk{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600;cursor:pointer;background:transparent}
+.bk .sw{width:10px;height:10px;border-radius:50%}
+.bk[aria-pressed="false"]{opacity:.45}
+.bk[aria-pressed="false"] .sw{background:transparent!important;border:1.5px solid var(--muted)}
+.tog{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.tog input{accent-color:var(--ink);width:16px;height:16px}
+
+main{padding-block:26px 40px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--muted);margin-bottom:22px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.dot.main{background:var(--ink);border:2px solid var(--ink)}
+.dot.supp{background:transparent;border:2px solid var(--muted)}
+.swl{width:22px;height:5px;border-radius:3px;display:inline-block}
+
+/* path */
+.line{position:relative;padding-left:58px}
+.line::before{content:"";position:absolute;left:21px;top:10px;bottom:30px;width:6px;border-radius:3px;background:var(--ink)}
+.stage{position:relative;padding-bottom:44px}
+.station{position:absolute;left:-50px;top:0;width:34px;height:34px;border-radius:50%;background:var(--paper);border:5px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:13px;font-family:var(--font-mono);line-height:1}
+.station.full{background:var(--ink);color:var(--on-ink)}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:5px 0 2px;font-variant-numeric:tabular-nums}
+.stage h2{font-size:clamp(1.25rem,2.4vw,1.6rem);font-weight:800;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
+.trio{display:grid;grid-template-columns:1.15fr 1fr 1.25fr;gap:14px 22px;margin-bottom:16px}
+.trio > div{min-width:0}
+.trio h3{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;font-weight:700}
+.trio p{margin:0;font-size:14.5px}
+.analogy{background:var(--soft);border-radius:8px;padding:12px 14px}
+.items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line)}
+.row-main{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 6px}
+.row-main input{accent-color:var(--ink);width:18px;height:18px;margin:0;cursor:pointer}
+.row .dot{margin-left:-2px}
+.open{all:unset;cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;min-width:0;border-radius:4px}
+.open:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.open .code{font-family:var(--font-mono);font-weight:700;font-size:13px;min-width:54px;flex:none}
+.open .ttl{font-weight:600;min-width:0}
+.open .xc{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.open:hover .ttl{text-decoration:underline;text-underline-offset:3px}
+.row.done .ttl{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.pill{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.pill.main{background:var(--ink);color:var(--on-ink)}
+.pill.supp{border:1px solid var(--line);color:var(--muted)}
+.php{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ph);white-space:nowrap;background:var(--surface)}
+.php::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ph)}
+.note{margin:0;padding:0 6px 11px 100px;font-size:13.5px;color:var(--muted);max-width:95ch}
+body:not(.show-notes) .note{display:none}
+.empty{color:var(--muted);font-size:14px;padding:10px 6px;margin:0}
+
+/* shared */
+.view-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:flex-end;margin-bottom:12px}
+.view-head > div{min-width:0}
+.view-head h2{margin:0;font-size:1.35rem;font-weight:800}
+.view-head p{margin:2px 0 0;color:var(--muted);font-size:14px;max-width:78ch}
+.frame{overflow:auto;border:1px solid var(--line);background:var(--surface);border-radius:8px}
+.frame svg{display:block}
+.frame.mm{max-height:min(76vh,920px)}
+.frame.gr{max-height:min(80vh,1000px)}
+.infobar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+.infobar .txt{min-width:0}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--on-ink);border-radius:6px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.klegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.klegend span{display:inline-flex;align-items:center;gap:6px}
+.kline{width:24px;height:0;border-top:2.5px dashed var(--k)}
+.kline.solid{border-top-style:solid}
+.kline.dotted{border-top-style:dotted;border-top-width:3px}
+.ktag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--k)}
+.ktag::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--k)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-width:0;border:1px solid var(--line);border-radius:6px;padding:5px 10px;background:var(--paper);cursor:pointer;font-size:13.5px;text-align:left;max-width:100%}
+.chip .code{font-family:var(--font-mono);font-weight:700;font-size:12px;flex:none}
+.chip .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip .dot{width:9px;height:9px}
+.chip:hover{border-color:var(--ink)}
+.chip.isdone{opacity:.6}
+
+/* graph */
+.g-stage{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;fill:var(--muted);font-weight:700}
+.g-stitle{font-size:12.5px;font-weight:700;fill:var(--ink)}
+.nb{fill:var(--surface);stroke:var(--muted);stroke-width:1}
+.nb.main{stroke:var(--ink);stroke-width:1.8}
+.nb.supp{stroke-dasharray:3 2}
+.gnode{cursor:pointer}
+.gnode:focus{outline:none}
+.gnode:focus-visible .nb{stroke:var(--focus);stroke-width:2.6}
+.gnode .nt{font-size:11.5px;fill:var(--ink);font-weight:600}
+.gnode .nc{font-family:var(--font-mono);font-size:11px;font-weight:700}
+.ns{fill:var(--surface);stroke:var(--muted);stroke-width:1.4}
+.gnode.done .nb{fill:var(--soft)}
+.gnode.done .ns{fill:var(--ink);stroke:var(--ink)}
+.gnode.filtered{opacity:.16}
+.gnode.dim{opacity:.22}
+.gnode.sel .nb{stroke:var(--focus);stroke-width:3;stroke-dasharray:none}
+.gnode.anc .nb,.gnode.desc .nb,.gnode.xlk .nb{stroke-width:2.2;stroke-dasharray:none}
+.gnode.anc .nb{stroke:var(--b-T)}
+.gnode.desc .nb{stroke:var(--b-P)}
+.gnode.xlk .nb{stroke:var(--k-read)}
+.edge{fill:none;stroke:var(--muted);stroke-opacity:.38;stroke-width:1;marker-end:url(#arr)}
+.edge.dim{stroke-opacity:.06;marker-end:none}
+.edge.hl-a{stroke:var(--b-T);stroke-opacity:1;stroke-width:1.8;marker-end:url(#arrT)}
+.edge.hl-d{stroke:var(--b-P);stroke-opacity:1;stroke-width:1.8;marker-end:url(#arrP)}
+.arrow{fill:var(--muted)} .arrow-t{fill:var(--b-T)} .arrow-p{fill:var(--b-P)} .arrow-w{fill:var(--k-warm)}
+.xl{fill:none;stroke:var(--k);stroke-width:1.7;stroke-opacity:.5;stroke-dasharray:6 4}
+.xl.k-bridge{stroke-dasharray:none}
+.xl.k-example{stroke-dasharray:1.5 3.5;stroke-width:2.2}
+.xl.k-warm{stroke-dasharray:3 3}
+.xl.k-tool{stroke-dasharray:10 4}
+.xl.on{stroke-opacity:1;stroke-width:2.6}
+.xl.off{stroke-opacity:.04}
+.hide-links .xl{display:none}
+
+/* mind map */
+.mm-center{fill:var(--ink)}
+.mm-ctext{fill:var(--on-ink);font-weight:800;font-size:15px}
+.mm-link{fill:none;stroke:var(--line);stroke-width:1.6}
+.mm-link.b{stroke:var(--muted);stroke-width:2.5}
+.mm-link.l{stroke:var(--line);stroke-width:2}
+.mm-pill{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.mm-pill.bridge{fill:var(--ink)}
+.mm-ptext{font-weight:800;font-size:13.5px;fill:var(--ink)}
+.mm-ptext.bridge{fill:var(--on-ink)}
+.mm-leaf,.mm-sub{cursor:pointer}
+.mm-leaf:focus,.mm-sub:focus{outline:none}
+.mm-leaf text{font-size:13.5px;fill:var(--ink);font-weight:700}
+.mm-sub text{font-size:12.5px;fill:var(--ink);font-weight:400}
+.mm-sub .refs{font-family:var(--font-mono);font-size:10.5px;fill:var(--muted)}
+.mm-leaf .cnt{font-family:var(--font-mono);font-size:11px;fill:var(--muted);font-weight:400}
+.mm-leaf .ld,.mm-sub .ld{fill:var(--ink);stroke:var(--ink);stroke-width:1.6}
+.ldbg{fill:var(--surface);stroke:none}
+.mm-sub .xbadge{fill:var(--k-read)}
+.mm-leaf.sel text:not(.cnt),.mm-sub.sel text:not(.refs),.mm-leaf:focus-visible text:not(.cnt),.mm-sub:focus-visible text:not(.refs){fill:var(--focus);text-decoration:underline}
+.mm-leaf:hover text:not(.cnt),.mm-sub:hover text:not(.refs){text-decoration:underline}
+.mm-leaf.phase-off,.mm-sub.phase-off{opacity:.2}
+.concept{margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+.concept .eyebrow{margin-top:0}
+.concept h3{margin:0 0 10px;font-size:1.15rem;font-weight:800}
+.concept h4{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px;font-weight:700}
+.secrows{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.secrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.secrow .sec{font-family:var(--font-mono);font-size:12.5px;font-weight:700;min-width:84px}
+.subrow{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 14px;padding:6px 0;border-top:1px solid var(--line)}
+.subrow:first-child{border-top:0}
+.subrow .sl{font-weight:700;font-size:14px;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink)}
+.subrow .sl:hover{text-decoration:underline}
+
+/* links view */
+.kcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kcard{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 12px;cursor:pointer;display:grid;gap:3px;border-top:3px solid var(--k)}
+.kcard[aria-pressed="false"]{opacity:.45;border-top-color:var(--line)}
+.kcard .kh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.kcard .kn{font-weight:800;color:var(--k);font-size:14.5px}
+.kcard .kc{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.kcard .kd{font-size:13px;color:var(--muted)}
+.cfilters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.cfilters select{border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:4px 8px}
+.clist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.citem{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 18px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.citem .pair{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.citem .arrowtxt{font-family:var(--font-mono);color:var(--muted);font-weight:700}
+.citem .secs{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);margin:6px 0 2px}
+.citem p{margin:0;font-size:14.5px;max-width:80ch}
+.xlist{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.xitem{border-left:3px solid var(--k);padding:2px 0 2px 10px}
+.xitem .secs{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin:4px 0}
+.xitem p{font-size:13.5px}
+
+/* camp plan */
+.plan-why{margin:0 0 18px;padding-left:20px;display:grid;gap:4px;font-size:14px;max-width:100ch}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;align-items:start}
+.pcol{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--ph);border-radius:8px;padding:16px 16px 12px;min-width:0}
+.pcol h3{margin:0;font-size:1.15rem;font-weight:800}
+.pcol .lead{margin:4px 0 10px;color:var(--muted);font-size:13.5px}
+.pcol h4{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ph);margin:16px 0 6px;font-weight:800}
+.pcol h4 .hsum{color:var(--muted);font-family:var(--font-mono);letter-spacing:0;font-weight:600;margin-left:6px}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 0;border-top:1px solid var(--line)}
+.hrow .fx{font-size:12.5px;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.day h4{margin-top:4px}
+.blk{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:var(--paper)}
+.blk-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.blk-h b{font-size:14px}
+.blk-h .mono{font-size:12px;color:var(--muted);white-space:nowrap}
+.slot{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 8px;padding:7px 0;border-top:1px dashed var(--line)}
+.slot:first-of-type{border-top:0}
+.slot .pid{font-family:var(--font-mono);font-weight:700;color:var(--ph-camp);font-size:12.5px;padding-top:5px}
+.slot .fx{font-size:12.5px;color:var(--muted);margin:3px 0 0}
+.slot .chips{gap:5px}
+.slot .chip{padding:3px 8px;font-size:12.5px}
+.tmline{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);margin:6px 0 0}
+.prompt{margin:8px 0 0;font-size:13px;border-left:3px solid var(--ph-camp);padding-left:8px}
+.after{margin-top:18px}
+.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gcol{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--paper);min-width:0}
+.gcol h5{margin:0;font-size:14.5px;font-weight:800}
+.gcol .gd{margin:2px 0 6px;font-size:12.5px;color:var(--muted)}
+.sesh{padding:7px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.sesh > *,.slot > div,.hrow > *,.citem > *,.subrow > *,.secrow > *,.xitem > *{min-width:0}
+.sesh .sn{font-family:var(--font-mono);font-weight:700;font-size:12px;color:var(--ph-after)}
+.sesh .chips{gap:5px}
+.sesh .chip{padding:3px 8px;font-size:12.5px}
+.sesh .fx{font-size:12.5px;color:var(--muted);margin:0}
+.shared{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.elect{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.elect .chip{padding:3px 8px;font-size:12.5px}
+
+/* drawer */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--surface);border-left:1px solid var(--line);box-shadow:-12px 0 30px rgba(10,20,25,.14);z-index:30;overflow-y:auto;
+  padding-top:max(18px,env(safe-area-inset-top,0px));padding-bottom:max(24px,env(safe-area-inset-bottom,0px));padding-left:22px;padding-right:max(22px,env(safe-area-inset-right,0px))}
+.dr-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dr-code{font-family:var(--font-mono);font-weight:700;font-size:14px}
+.drawer h3{font-size:1.3rem;line-height:1.2;margin:8px 0 4px;font-weight:800;text-wrap:balance}
+.dr-book{margin:0 0 10px;color:var(--muted);font-size:13.5px}
+.dr-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:12px}
+.dr-done{display:flex;align-items:center;gap:9px;font-weight:700;background:var(--soft);border-radius:8px;padding:9px 12px;cursor:pointer;margin-bottom:6px}
+.dr-done input{accent-color:var(--ink);width:18px;height:18px;margin:0}
+.drawer h4{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px;font-weight:700}
+.drawer p{margin:0;font-size:14.5px}
+.drawer .chips{flex-direction:column;align-items:stretch}
+.drawer .xitem .chips{flex-direction:row}
+.drawer .none{color:var(--muted);font-size:13.5px}
+@media (max-width:700px){
+  .drawer{top:auto;left:0;width:100%;height:80vh;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -12px 30px rgba(10,20,25,.18);
+    padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+}
+
+/* scope */
+.scope{border-top:1px solid var(--line);padding-block:26px 40px;color:var(--muted);font-size:14px}
+.scope h2{color:var(--ink);font-size:1.05rem;margin:0 0 8px;font-weight:800}
+.scope ol{margin:0;padding-left:20px;display:grid;gap:6px;max-width:100ch}
+.scope-actions{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+@media (max-width:1100px){ .groups{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:980px){ .plan{grid-template-columns:1fr} .days{grid-template-columns:1fr} }
+@media (max-width:860px){ .trio{grid-template-columns:1fr} .kcards{grid-template-columns:repeat(2,minmax(0,1fr))} .citem{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:560px){
+  .line{padding-left:44px} .line::before{left:13px;width:5px}
+  .station{left:-42px;width:30px;height:30px;border-width:4px;font-size:12px}
+  .row-main{grid-template-columns:auto auto 1fr;gap:10px}
+  .row-main .pills{grid-column:3;justify-content:flex-start}
+  .open{flex-direction:column;gap:0}
+  .note{padding-left:56px}
+  .kcards,.groups,.shared{grid-template-columns:1fr}
+  .subrow{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion: reduce){ .bar i{transition:none} }
+</style>
+
+<header class="top">
+  <div class="stripe" aria-hidden="true" id="stripe"></div>
+  <div class="wrap top-in">
+    <div class="brand">
+      <p class="kicker">Urban and Transport Planning Lab · Study camp curriculum</p>
+      <h1>Evolutionary Game Theory Route Map</h1>
+      <p class="sub" id="subline"></p>
+    </div>
+    <div class="prog" aria-live="polite">
+      <div class="prog-row"><span class="lbl">All entries</span><span class="num" id="pAll"></span></div>
+      <div class="bar"><i id="bAll"></i></div>
+      <div class="prog-row"><span class="lbl">Main track</span><span class="num" id="pMain"></span></div>
+      <div class="bar"><i id="bMain"></i></div>
+    </div>
+  </div>
+  <div class="wrap controls">
+    <nav class="tabs" aria-label="Views">
+      <a href="#camp" data-view="camp">Camp plan</a>
+      <a href="#path" data-view="path">Learning path</a>
+      <a href="#mindmap" data-view="mindmap">Mind map</a>
+      <a href="#graph" data-view="graph">Prerequisite graph</a>
+      <a href="#links" data-view="links">Cross-source links</a>
+    </nav>
+    <div class="filters">
+      <div class="seg" role="group" aria-label="Entries shown">
+        <button type="button" id="fAll" aria-pressed="true">All</button>
+        <button type="button" id="fMain" aria-pressed="false">Main only</button>
+      </div>
+      <div class="seg" role="group" aria-label="Study phase" id="phaseSeg">
+        <button type="button" data-phase="all" aria-pressed="true">All phases</button>
+        <button type="button" class="ph-home" data-phase="home" aria-pressed="false">Home</button>
+        <button type="button" class="ph-camp" data-phase="camp" aria-pressed="false">Camp</button>
+        <button type="button" class="ph-after" data-phase="after" aria-pressed="false">After camp</button>
+        <button type="button" class="ph-elective" data-phase="elective" aria-pressed="false">Elective</button>
+      </div>
+      <div class="bks" id="bookBtns" role="group" aria-label="Sources"></div>
+      <label class="tog" for="fNotes"><input type="checkbox" id="fNotes" checked>EGT notes</label>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="legend" id="legend"></div>
+
+  <section id="view-camp" aria-label="Camp plan">
+    <div class="view-head">
+      <div>
+        <h2>Study camp plan</h2>
+        <p>Three days of 6 effective hours for 20 participants at upper basic to intermediate level. Nine 2-hour blocks, each with assigned presenters and a group discussion; 20 presenter slots, so every participant presents once. Intermediate and advanced material continues after the camp in four thematic groups.</p>
+      </div>
+    </div>
+    <ol class="plan-why">
+      <li>Home: Tadelis 1 to 6 for everyone. Shoham 3, Shoham Appendix A, Tadelis 19 and Osborne's Palgrave entry are optional, for anyone who needs a second pass.</li>
+      <li>Camp: Durlauf &amp; Blume entries (Sensei's five evolutionary entries plus three bridges) and Sandholm's Handbook chapter 13, sections 13.1 to 13.7 and 13.10.1 to 13.10.2.</li>
+      <li>After camp: the rest of chapter 13, other Handbook chapters, Sandholm's book and Newton's survey, split into four thematic groups, with optional Shoham chapters as companions. A shared kickoff and closing bring the groups together.</li>
+    </ol>
+    <div class="plan" id="planTop"></div>
+    <div class="after" id="planAfter"></div>
+  </section>
+
+  <section id="view-path" aria-label="Learning path" hidden>
+    <div class="line" id="pathList"></div>
+  </section>
+
+  <section id="view-mindmap" aria-label="Mind map" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Concept mind map</h2>
+        <p>Three levels: eight branches, their concepts, and sub-concepts tagged with the exact sections that teach them across the sources. Scroll in both directions. Select a concept or sub-concept to see its reading list and the cross-source links inside it.</p>
+      </div>
+    </div>
+    <div class="concept" id="conceptPanel"></div>
+    <div class="frame mm" id="mapFrame"><svg id="mapSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-level mind map of evolutionary game theory concepts"></svg></div>
+  </section>
+
+  <section id="view-graph" aria-label="Prerequisite graph" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Prerequisite graph</h2>
+        <p>Columns follow the ten stages; large stages wrap into several columns. Grey arrows run from a prerequisite to the entry that needs it. Colored arcs are cross-source links. Select an entry to trace what it needs (orange), what it unlocks (green) and its cross-source partners (violet outline).</p>
+      </div>
+      <label class="tog" for="gLinks"><input type="checkbox" id="gLinks" checked>Show cross-source links</label>
+    </div>
+    <div class="klegend" id="gLegend"></div>
+    <div class="infobar" id="infobar"></div>
+    <div class="frame gr"><svg id="graphSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prerequisite graph of all entries with cross-source links"></svg></div>
+  </section>
+
+  <section id="view-links" aria-label="Cross-source links" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Cross-source links</h2>
+        <p>Places where one source helps you read another. Each link names the sections on both sides and says what you gain from reading them together. Tap a kind to filter it.</p>
+      </div>
+    </div>
+    <div class="kcards" id="kCards"></div>
+    <div class="cfilters">
+      <label for="linkBook">Involving source</label>
+      <select id="linkBook"></select>
+      <span id="cCount" class="mono"></span>
+    </div>
+    <ol class="clist" id="cList"></ol>
+  </section>
+</main>
+
+<footer class="wrap scope">
+  <h2>Scope</h2>
+  <ol id="scopeList"></ol>
+  <div class="scope-actions"><button type="button" class="btn ghost" id="resetBtn">Reset my progress</button><span id="resetMsg"></span></div>
+</footer>
+
+<aside class="drawer" id="drawer" hidden aria-label="Entry details">
+  <div class="dr-head"><span class="dr-code" id="drCode"></span><button type="button" class="btn ghost" id="drClose">Close</button></div>
+  <h3 id="drTitle"></h3>
+  <p class="dr-book" id="drBook"></p>
+  <div class="dr-meta" id="drMeta"></div>
+  <label class="dr-done" for="drDone"><input type="checkbox" id="drDone">Mark as done</label>
+  <h4>Why it matters for EGT</h4><p id="drNote"></p>
+  <h4>Read first</h4><p id="drRead"></p>
+  <h4>Read across sources</h4><div class="xlist" id="drLinks"></div>
+  <h4>Prerequisites</h4><div class="chips" id="drPre"></div>
+  <h4>Unlocks</h4><div class="chips" id="drPost"></div>
+</aside>
+
+<script>
+const BOOKS={"T":{"no":1,"short":"Tadelis","full":"Tadelis, Game Theory: An Introduction","title":"Game Theory: An Introduction","author":"Steven Tadelis","pub":"Princeton University Press","year":"2013","kind":"Textbook","access":"Not verified; check before sharing","role":"Home preparation; selected chapters after camp"},"D":{"no":2,"short":"Durlauf & Blume","full":"Durlauf & Blume (eds.), Game Theory (The New Palgrave Economics Collection)","title":"Game Theory (The New Palgrave Economics Collection)","author":"Steven N. Durlauf; Lawrence E. Blume (eds.)","pub":"Palgrave Macmillan","year":"2010","kind":"Encyclopedia collection (37 entries)","access":"Not verified; check before sharing","role":"Camp core; companions after camp"},"H":{"no":3,"short":"Handbook vol. 4","full":"Young & Zamir (eds.), Handbook of Game Theory with Economic Applications, Vol. 4","title":"Handbook of Game Theory with Economic Applications, Volume 4","author":"H. Peyton Young; Shmuel Zamir (eds.)","pub":"Elsevier (North-Holland)","year":"2015","kind":"Handbook (18 chapters)","access":"Chapters listed at sciencedirect.com/handbook/handbook-of-game-theory-with-economic-applications/vol/4/suppl/C","role":"Chapter 13 (Sandholm) at camp; other chapters after camp"},"P":{"no":4,"short":"Sandholm","full":"Sandholm, Population Games and Evolutionary Dynamics","title":"Population Games and Evolutionary Dynamics","author":"William H. Sandholm","pub":"MIT Press","year":"2010","kind":"Monograph","access":"Not verified; check before sharing","role":"After camp, deep reading for the thematic groups"},"N":{"no":5,"short":"Newton","full":"Newton, Evolutionary Game Theory: A Renaissance (Games 9(2), 31)","title":"Evolutionary Game Theory: A Renaissance","author":"Jonathan Newton","pub":"MDPI, Games 9(2), article 31","year":"2018","kind":"Survey article (open access)","access":"Open access at mdpi.com/2073-4336/9/2/31","role":"After camp; frames the thematic groups"},"S":{"no":6,"short":"Shoham","full":"Shoham & Leyton-Brown, Multiagent Systems","title":"Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations","author":"Yoav Shoham; Kevin Leyton-Brown","pub":"Cambridge University Press","year":"2009","kind":"Textbook","access":"Free PDF for on-screen use at masfoundations.org","role":"Basic chapters optional at home; others optional in thematic groups"}};
+const BOOK_ORDER=["T","D","H","P","N","S"];
+const STAGES=[{"n":1,"title":"Choosing in games","lvl":"basic","analogy":"You pick a lunch spot by yourself: rank the places, guess the queues, go to the best bet. Then your coworkers start choosing too, and the queue at each place depends on them.","goal":"Preferences and payoffs, expected utility, normal-form games, dominance and best responses.","link":"Every evolutionary model starts from a game: who plays, what they can do, and what each choice earns given what others do."},{"n":2,"title":"Nash equilibrium and mixed strategies","lvl":"basic","analogy":"Everyone settles on a lunch spot once nobody wants to switch after seeing where the others went. That resting point is a Nash equilibrium. If half the office goes to each place and both queues are equal, the split itself is the equilibrium.","goal":"Pure and mixed Nash equilibrium, the indifference condition, existence, refinements and purification.","link":"Evolutionary game theory keeps Nash equilibrium as a candidate destination and asks whether people who adjust step by step arrive there. A mixed equilibrium reads as a split of the population."},{"n":3,"title":"Why learning and evolution","lvl":"upper basic","analogy":"Nobody computes the equilibrium of the morning commute. People try a route, notice how it went and adjust. Biologists saw the same pattern in animals that cannot reason at all.","goal":"What evolutionary game theory drops from the rationality assumptions, its biological roots, and a map of the field.","link":"This stage gives the reason for the rest of the curriculum: equilibrium as the outcome of repeated adjustment rather than of reasoning."},{"n":4,"title":"Population games","lvl":"upper basic","analogy":"Picture a crowded station at rush hour. Thousands of people pick a gate, and each gate's queue depends on how many others went there. Nobody tracks anyone by name; each person reacts to the crowd.","goal":"Populations, strategies and population states; payoffs as functions of the state; matching, congestion and externality examples; the geometry of the simplex.","link":"The population state, the share of people using each option, becomes the variable your model tracks. Route choice is the chapter's opening example."},{"n":5,"title":"Revision protocols and dynamics","lvl":"intermediate","analogy":"Each morning a few commuters reconsider. Some copy a colleague who arrived early, others compare routes and pick the fastest, sometimes with a mistake. Those small daily revisions add up to a flow across the whole city.","goal":"Revision protocols, information requirements, mean dynamics, deterministic approximation, and the main families: imitative, best response, perturbed best response, excess payoff and pairwise comparison.","link":"A revision protocol is a behavioral rule for the moment a person reconsiders. The mean dynamic turns that rule into a law of motion for population shares."},{"n":6,"title":"Classes of games and stability","lvl":"intermediate","analogy":"A marble in a bowl rolls to the bottom. A marble on a saddle slides off. A marble on a spinning plate circles without stopping. Convergence theory tells you which shape your game has.","goal":"Potential, contractive and supermodular games; evolutionarily stable states; global convergence and local stability; cycles, chaos and the survival of dominated strategies.","link":"These results tell you when an equilibrium prediction is safe, which equilibria resist small invasions, and when behavior never settles."},{"n":7,"title":"Learning and behavior","lvl":"intermediate","analogy":"One new student copies the seniors' lunch habits, another keeps a mental tally of which canteen had short queues, and a third returns wherever lunch went well last time. Each follows a learning rule with its own memory and its own destination.","goal":"Adaptive heuristics, belief learning, reinforcement learning, behavioral dynamics, behavioral game theory, experiments and evidence on which rules people use.","link":"Learning rules are the individual-level side of evolutionary dynamics. Experiments and field data tell you which rules to put in a model."},{"n":8,"title":"Noise and the long run","lvl":"intermediate to advanced","analogy":"A settled commute still gets shocks: a crash, a festival, a few drivers trying a new road. Over years, those shocks decide which habit the city keeps. Some habits are easy to leave and hard to return to.","goal":"Finite populations as Markov processes, stationary distributions, stochastic stability, equilibrium selection, and the evolution of conventions and culture.","link":"Noise selects among multiple equilibria. Stochastic stability gives a formal account of how conventions emerge and why some resist change."},{"n":9,"title":"Networks, groups and cooperation","lvl":"advanced","analogy":"Habits spread through the people you eat with. A lab table, a carpool or a household can move together, and groups that stick together can keep up cooperation that a crowd of strangers cannot.","goal":"Games on networks, collective agency, assortativity, cooperation, coalition formation, bargaining and the evolutionary Nash program.","link":"Who interacts with whom changes what evolves. This stage replaces random matching with networks, groups and households."},{"n":10,"title":"The wider toolkit","lvl":"elective","analogy":"A reference shelf in the lab. You will not read every book on it, but you know where each one sits when a project needs it.","goal":"Sequential and Bayesian games, repeated games, mechanism design, auctions, epistemic game theory, computation and other topics outside the evolutionary core.","link":"Electives. Pick entries when your own research question calls for them."}];
+const I=[{"id":"t1","b":"T","code":"T1","t":"The Single-Person Decision Problem","st":1,"m":1,"read":"1.1 preference relations and payoff functions; 1.2 the rational choice paradigm","note":"The rational benchmark: an agent ranks outcomes and picks the best one. You measure behavioral deviations against this baseline.","pre":[],"lvl":"basic"},{"id":"t2","b":"T","code":"T2","t":"Introducing Uncertainty and Time","st":1,"m":1,"read":"2.1 to 2.3 lotteries and expected payoff; 2.4 decisions over time","note":"Risk attitudes and discounting describe how people trade off uncertainty and delay. Section 2.6 sets the theory against observed behavior.","pre":["t1","sA"],"lvl":"basic"},{"id":"t3","b":"T","code":"T3","t":"Preliminaries: Normal-Form Games","st":1,"m":1,"read":"3.1 normal-form games; 3.2 matrix representation; 3.3 solution concepts","note":"Players, strategies and payoffs: the vocabulary for any interaction you model. Section 3.3 sets the criteria for judging a solution concept.","pre":["t1"],"lvl":"basic"},{"id":"t4","b":"T","code":"T4","t":"Rationality and Common Knowledge","st":1,"m":1,"read":"4.1 dominance; 4.2 iterated elimination; 4.3 best response and rationalizability, with 4.3.5 the p-beauty contest","note":"Dominance and rationalizability. Handbook §13.8.1 asks whether evolutionary dynamics also eliminate dominated strategies.","pre":["t3"],"lvl":"basic"},{"id":"t19","b":"T","code":"T19","t":"Mathematical Appendix","st":1,"m":0,"read":"19.3 calculus and optimization; 19.4 probability, random variables and Bayes' rule","note":"Reference for the calculus, optimization and probability used across Tadelis.","pre":[],"lvl":"basic"},{"id":"sA","b":"S","code":"S-A","t":"Appendix A: Probability Theory","st":1,"m":0,"read":"A.3 marginal probabilities; A.4 conditional probabilities","note":"Four short sections with the probability you need for mixed strategies and belief updating.","pre":[],"lvl":"basic"},{"id":"s3","b":"S","code":"S3","t":"Introduction to Noncooperative Game Theory: Games in Normal Form","st":1,"m":0,"read":"3.2 normal-form games; 3.3 Nash equilibrium; skim 3.4","note":"Optional second, more formal pass at normal-form games and Nash equilibrium. Read it if Tadelis 3 to 6 felt thin.","pre":["t4"],"lvl":"upper basic"},{"read":"Whole entry, pp. 333–354","id":"d35","b":"D","code":"DB35","t":"Strategic and Extensive Form Games","au":"Martin J. Osborne","pg":"333–354","st":1,"lvl":"basic","note":"An overview of the two game forms. Optional at home if you want a second pass on Tadelis 3 and 7.","pre":["t3"],"m":0},{"id":"t5","b":"T","code":"T5","t":"Pinning Down Beliefs: Nash Equilibrium","st":2,"m":1,"read":"5.1 pure-strategy Nash equilibrium; 5.2.1 two kinds of societies; 5.2.2 tragedy of the commons","note":"Nash equilibrium as a resting point. Two kinds of societies (5.2.1) shows the multiple equilibria that evolutionary selection later chooses between.","pre":["t4"],"lvl":"basic"},{"id":"t6","b":"T","code":"T6","t":"Mixed Strategies","st":2,"m":1,"read":"6.1 strategies, beliefs and expected payoffs; 6.2 mixed equilibrium, matching pennies, Rock-Paper-Scissors; 6.4 existence","note":"Core prerequisite for the camp. A mixed strategy reads as a population share, and Rock-Paper-Scissors returns in Handbook §13.5 and §13.9.","pre":["t5","sA"],"lvl":"basic"},{"read":"Whole entry, pp. 235–239","id":"d24","b":"D","code":"DB24","t":"Mixed Strategy Equilibrium","au":"Mark Walker; John Wooders","pg":"235–239","st":2,"lvl":"basic","note":"What mixed equilibria predict and how they hold up in data. A short bridge from Tadelis 6 to population shares.","pre":["t6"],"m":0},{"read":"Whole entry, pp. 263–271","id":"d27","b":"D","code":"DB27","t":"Non-cooperative Games (Equilibrium Existence)","au":"Philip J. Reny","pg":"263–271","st":2,"lvl":"advanced","note":"Existence theorems beyond Nash's. Elective.","pre":["t6"],"m":0},{"read":"Whole entry, pp. 240–255","id":"d25","b":"D","code":"DB25","t":"Nash Equilibrium, Refinements of","au":"Srihari Govindan; Robert B. Wilson","pg":"240–255","st":2,"lvl":"advanced","note":"Refinements that select among Nash equilibria. Elective; evolutionary stability is another way to refine.","pre":["t6","s3"],"m":0},{"read":"Whole entry, pp. 279–285","id":"d29","b":"D","code":"DB29","t":"Purification","au":"Stephen Morris","pg":"279–285","st":2,"lvl":"advanced","note":"Mixed equilibria as the limit of pure play with private payoff noise. The same idea underlies perturbed best responses.","pre":["t6"],"m":0},{"read":"Whole entry, pp. 184–190","id":"d19","b":"D","code":"DB19","t":"Learning and Evolution in Games: An Overview","au":"William H. Sandholm","pg":"184–190","st":3,"lvl":"upper basic","note":"The map of the field: learning versus evolution, small versus large populations, deterministic versus stochastic. Sensei's program covers this entry.","pre":["t6"],"m":1},{"read":"Whole entry, pp. 119–126","id":"d12","b":"D","code":"DB12","t":"Game Theory and Biology","au":"Olof Leimar","pg":"119–126","st":3,"lvl":"upper basic","note":"Where evolutionary game theory began: animal contests, ESS and fitness. Short entry by a co-author of Handbook chapter 11.","pre":["t6"],"m":0},{"read":"Whole section, with footnotes 1 to 3","id":"h13_1","b":"H","code":"H13.1","t":"Ch. 13 Population Games and Deterministic Evolutionary Dynamics, §13.1 Introduction","au":"William H. Sandholm","pg":"705–707","st":3,"lvl":"upper basic","note":"Opens with commuters choosing routes. States why equilibrium assumptions strain in large games and what the dynamic approach offers.","pre":["t6"],"m":1},{"read":"1.1 the shadow of Nash equilibrium; 1.2 renaissance and scope; 1.3 structure","id":"n1","b":"N","code":"N1","t":"Introduction","au":"Jonathan Newton","pg":"2","st":3,"lvl":"upper basic","note":"Why the field revived and how the survey is organized. Kickoff reading for all thematic groups.","pre":["d19"],"m":1},{"read":"13.2.1 definitions; 13.2.2 examples (matching, congestion, search); 13.2.3 geometry","id":"h13_2","b":"H","code":"H13.2","t":"Ch. 13, §13.2 Population Games","au":"William H. Sandholm","pg":"707–711","st":4,"lvl":"upper basic","note":"Defines population states and payoffs. Examples 13.1 to 13.5 cover matching, congestion, search externalities and Rock-Paper-Scissors.","pre":["h13_1","t6"],"m":1},{"id":"p1","b":"P","code":"P1","t":"Introduction","st":4,"m":0,"read":"1.1 population games; 1.2.1 knowledge, rationality and large games","note":"Why large anonymous populations need their own tools, and how knowledge and rationality assumptions change at that scale.","pre":["t5"],"lvl":"intermediate"},{"id":"p2","b":"P","code":"P2","t":"Population Games","st":4,"m":1,"read":"2.1 populations, strategies and states; 2.2 matching, congestion and externality models","note":"The population state is the distribution of behaviors. Matching, congestion and externality models cover most crowd settings.","pre":["p1","h13_2"],"lvl":"intermediate"},{"id":"p2a","b":"P","code":"P2.A","t":"Appendix: Affine Spaces, Tangent Spaces, and Projections","st":4,"m":0,"read":"2.A.1 affine spaces; 2.A.3 orthogonal projections","note":"Geometry for the simplex of population states. Needed for 2.3 and the projection dynamic.","pre":["t19"],"lvl":"intermediate"},{"read":"Whole entry, pp. 169–177","id":"d17","b":"D","code":"DB17","t":"Large Games (Structural Robustness)","au":"Ehud Kalai","pg":"169–177","st":4,"lvl":"intermediate","note":"Equilibrium in games with many players, from a different angle than population games. Sandholm's §13.1 footnote separates the two literatures.","pre":["h13_2"],"m":0},{"read":"13.3.1 revision protocols; 13.3.2 information requirements; 13.3.3 mean dynamics; 13.3.4 deterministic approximation","id":"h13_3","b":"H","code":"H13.3","t":"Ch. 13, §13.3 Revision Protocols and Mean Dynamics","au":"William H. Sandholm","pg":"712–717","st":5,"lvl":"intermediate","note":"The core modeling step: a rule for when and how people switch, turned into a differential equation for the population.","pre":["h13_2"],"m":1},{"read":"13.4.1 definition; 13.4.2 incentives and aggregate behavior","id":"h13_4","b":"H","code":"H13.4","t":"Ch. 13, §13.4 Deterministic Evolutionary Dynamics","au":"William H. Sandholm","pg":"718–719","st":5,"lvl":"intermediate","note":"Criteria that tie a dynamic's motion to payoffs, such as positive correlation.","pre":["h13_3"],"m":1},{"read":"Whole entry, pp. 78–86","id":"d07","b":"D","code":"DB07","t":"Deterministic Evolutionary Dynamics","au":"William H. Sandholm","pg":"78–86","st":5,"lvl":"upper basic","note":"Sandholm's nine-page version of Handbook chapter 13. The fastest way into revision protocols and the main dynamics.","pre":["h13_4"],"m":1},{"read":"13.5.1 imitative dynamics and the replicator; 13.5.2 best response and perturbed best response (logit); 13.5.3 excess payoff (BNN) and pairwise comparison (Smith)","id":"h13_5","b":"H","code":"H13.5","t":"Ch. 13, §13.5 Families of Evolutionary Dynamics","au":"William H. Sandholm","pg":"720–733","st":5,"lvl":"intermediate","note":"The main families compared side by side, including Figure 13.6 on Rock-Paper-Scissors. Logit choice (Example 13.12) links to discrete choice models.","pre":["h13_4"],"m":1},{"id":"p4a","b":"P","code":"P4.A","t":"Appendix: Ordinary Differential Equations","st":5,"m":0,"read":"4.A.1 basic definitions; 4.A.2 existence, uniqueness and continuity","note":"The ODE basics behind every deterministic dynamic in stages 6 and 7.","pre":["t19"],"lvl":"intermediate"},{"id":"p4","b":"P","code":"P4","t":"Revision Protocols and Evolutionary Dynamics","st":5,"m":1,"read":"4.1 inertia, myopia and revision protocols; 4.2 mean dynamics; 4.3 imitative and direct protocols","note":"Revision protocols separate when agents revise from how they revise. The mean dynamic turns a protocol into aggregate behavior.","pre":["p2","p4a","h13_3"],"lvl":"advanced"},{"id":"p5","b":"P","code":"P5","t":"Deterministic Dynamics: Families and Properties","st":5,"m":1,"read":"5.1 information requirements; 5.4 imitative dynamics and the replicator; 5.6 pairwise comparison dynamics","note":"Families of adjustment rules and the information each one needs. Imitative dynamics, the replicator included, model social learning by copying successful others.","pre":["p4","h13_5"],"lvl":"advanced"},{"id":"p6","b":"P","code":"P6","t":"Best Response and Projection Dynamics","st":5,"m":1,"read":"6.1 the best response dynamic; 6.2.3 logit choice and the logit dynamic","note":"Best response with and without noise. The logit dynamic models agents who usually choose well but sometimes err, a standard description of bounded rationality.","pre":["p4","h13_5"],"lvl":"advanced"},{"id":"p6a","b":"P","code":"P6.A","t":"Appendix: Differential Inclusions","st":5,"m":0,"read":"6.A.1 basic theory","note":"Needed because the exact best response dynamic can jump between actions.","pre":["p4a"],"lvl":"advanced"},{"id":"p6b","b":"P","code":"P6.B","t":"Appendix: The Legendre Transform","st":5,"m":0,"read":"6.B.2 Legendre transforms on multidimensional domains","note":"The duality tool behind perturbed best responses.","pre":["t19"],"lvl":"advanced"},{"id":"p6c","b":"P","code":"P6.C","t":"Appendix: Perturbed Optimization","st":5,"m":0,"read":"6.C.1 proof of the representation theorem","note":"Shows that random payoff shocks and deterministic perturbations produce the same noisy behavior, the formal basis of noisy best response rules.","pre":["p6b","p6"],"lvl":"advanced"},{"read":"13.6.2 definition; 13.6.3 examples (congestion, common interests, pricing); 13.6.5 global convergence and local stability","id":"h13_6","b":"H","code":"H13.6","t":"Ch. 13, §13.6 Potential Games","au":"William H. Sandholm","pg":"734–741","st":6,"lvl":"intermediate","note":"Potential games, congestion games among them, converge under most dynamics. The cleanest convergence results in the chapter.","pre":["h13_5"],"m":1},{"read":"Whole entry, pp. 199–206","id":"d21","b":"D","code":"DB21","t":"Learning and Evolution in Games: ESS","au":"Ross Cressman","pg":"199–206","st":6,"lvl":"intermediate","note":"The evolutionarily stable strategy and its link to the replicator dynamic. Sensei's program covers this entry.","pre":["d07"],"m":1},{"read":"13.7.1 evolutionarily stable states; 13.7.2 contractive games; 13.7.5 global convergence and local stability","id":"h13_7","b":"H","code":"H13.7","t":"Ch. 13, §13.7 ESS and Contractive Games","au":"William H. Sandholm","pg":"742–750","st":6,"lvl":"intermediate","note":"Links the ESS to local stability. Contractive games (the black book's stable games, footnote 32) admit global convergence.","pre":["h13_6","d21"],"m":1},{"read":"Whole entry, pp. 361–371","id":"d37","b":"D","code":"DB37","t":"Supermodularity and Supermodular Games","au":"Xavier Vives","pg":"361–371","st":6,"lvl":"intermediate","note":"Games of strategic complements. Companion for Handbook §13.8.2.","pre":["t5"],"m":0},{"read":"13.8.1 iterated strict dominance; 13.8.2 supermodular games and perturbed best responses; 13.8.3 iterated p-dominance","id":"h13_8","b":"H","code":"H13.8","t":"Ch. 13, §13.8 Iterative Solution Concepts, Supermodular Games, and Equilibrium Selection","au":"William H. Sandholm","pg":"751–756","st":6,"lvl":"advanced","note":"When dynamics eliminate dominated strategies, converge in games of complements, and select an equilibrium without noise.","pre":["h13_6","t4"],"m":1},{"read":"13.9.1 examples of cycling and chaos; 13.9.2 survival of strictly dominated strategies","id":"h13_9","b":"H","code":"H13.9","t":"Ch. 13, §13.9 Nonconvergence of Evolutionary Dynamics","au":"William H. Sandholm","pg":"757–763","st":6,"lvl":"advanced","note":"Where the equilibrium story breaks: cycles, chaos and dominated strategies that survive.","pre":["h13_7"],"m":1},{"id":"p3a","b":"P","code":"P3.A","t":"Appendix: Multivariate Calculus","st":6,"m":0,"read":"3.A.2 the derivative as a linear map; 3.A.9 potential functions and integrability","note":"Calculus for potential functions and for the dynamics chapters.","pre":["t19"],"lvl":"intermediate"},{"id":"p3b","b":"P","code":"P3.B","t":"Appendix: Affine Calculus","st":6,"m":0,"read":"3.B.3 derivatives of functions on affine spaces; 3.B.4 affine integrability","note":"Derivatives restricted to the simplex of population states.","pre":["p3a","p2a"],"lvl":"advanced"},{"id":"p3","b":"P","code":"P3","t":"Potential Games, Stable Games, and Supermodular Games","st":6,"m":1,"read":"3.1 full potential games; 3.3 stable games; 3.4 supermodular games","note":"Three classes of games with clean predictions. Supermodular games capture conformity and strategic complements, where others doing something makes it more attractive to you.","pre":["p2","p3a","h13_6"],"lvl":"advanced"},{"id":"p7a","b":"P","code":"P7.A","t":"Appendix: Limit and Stability Notions for Deterministic Dynamics","st":6,"m":0,"read":"7.A.1 ω-limits and recurrence; 7.A.2 stability of sets","note":"Definitions you need before any convergence result.","pre":["p4a"],"lvl":"advanced"},{"id":"p7b","b":"P","code":"P7.B","t":"Appendix: Stability Analysis via Lyapunov Functions","st":6,"m":0,"read":"7.B.3 asymptotically stable sets","note":"The Lyapunov method, the main proof tool of Sandholm 7.","pre":["p7a"],"lvl":"advanced"},{"id":"p7c","b":"P","code":"P7.C","t":"Appendix: Cooperative Differential Equations","st":6,"m":0,"read":"The whole appendix","note":"Monotone dynamics behind the supermodular results in 7.3.","pre":["p4a"],"lvl":"advanced"},{"id":"p7","b":"P","code":"P7","t":"Global Convergence of Evolutionary Dynamics","st":6,"m":1,"read":"7.1 potential games; 7.2 stable games; 7.3 supermodular games; 7.4 dominance solvable games","note":"When behavior converges in each class of games from stage 5. This tells you when an equilibrium prediction is safe.","pre":["p6","p7b"],"lvl":"advanced"},{"id":"p8a","b":"P","code":"P8.A","t":"Appendix: Matrix Analysis","st":6,"m":0,"read":"8.A.2 eigenvectors and eigenvalues; 8.A.4 symmetric matrices","note":"Eigenvalues for the linearization arguments in Sandholm 8.","pre":[],"lvl":"intermediate"},{"id":"p8b","b":"P","code":"P8.B","t":"Appendix: Linear Differential Equations","st":6,"m":0,"read":"8.B.3 stability and hyperbolicity","note":"Solutions and stability of linear systems.","pre":["p8a","p4a"],"lvl":"advanced"},{"id":"p8c","b":"P","code":"P8.C","t":"Appendix: Linearization of Nonlinear Differential Equations","st":6,"m":0,"read":"The whole appendix","note":"Lets you judge local stability from the Jacobian at a rest point.","pre":["p8b"],"lvl":"advanced"},{"id":"p8","b":"P","code":"P8","t":"Local Stability under Evolutionary Dynamics","st":6,"m":1,"read":"8.3 evolutionarily stable states; 8.5 linearization of imitative dynamics","note":"Evolutionarily stable states: behaviors that resist invasion by a small group playing something else.","pre":["p7","p8c"],"lvl":"advanced"},{"id":"p9","b":"P","code":"P9","t":"Nonconvergence of Evolutionary Dynamics","st":6,"m":1,"read":"9.2 games with nonconvergent dynamics; 9.3 chaos; 9.4 survival of dominated strategies","note":"Cycles, chaos and the survival of dominated strategies mark the limits of equilibrium prediction.","pre":["p7"],"lvl":"advanced"},{"id":"p9a","b":"P","code":"P9.A","t":"Appendix: Three Classical Theorems on Nonconvergent Dynamics","st":6,"m":0,"read":"9.A.2 the Poincaré-Bendixson and Bendixson-Dulac theorems","note":"Classical results on cycles in the plane.","pre":["p4a"],"lvl":"advanced"},{"id":"p9b","b":"P","code":"P9.B","t":"Appendix: Attractors and Continuation","st":6,"m":0,"read":"9.B.2 continuation of attractors","note":"How attractors persist when you change the game's parameters.","pre":["p7a"],"lvl":"advanced"},{"read":"Perturbed dynamics; further stability and convergence results; distributed control; software and simulations","id":"n8","b":"N","code":"N8","t":"General Methodology","au":"Jonathan Newton","pg":"44–49","st":6,"lvl":"advanced","note":"Methods and tools, including simulation software. Closes the dynamics group.","pre":["h13_9","n1"],"m":1},{"read":"Whole entry, pp. 178–183","id":"d18","b":"D","code":"DB18","t":"Learning and Evolution in Games: Adaptive Heuristics","au":"H. Peyton Young","pg":"178–183","st":7,"lvl":"upper basic","note":"Simple rules of thumb that people use to adjust, and where they lead. Sensei's program covers this entry.","pre":["d19"],"m":1},{"read":"Whole entry, pp. 191–198","id":"d20","b":"D","code":"DB20","t":"Learning and Evolution in Games: Belief Learning","au":"John Nachbar","pg":"191–198","st":7,"lvl":"intermediate","note":"Players who forecast opponents from past play, such as fictitious play. The belief-based counterpart to adaptive heuristics.","pre":["d19","t6"],"m":1},{"read":"13.10.1 stochastic stability; 13.10.2 heuristic learning; then 13.10.3 to 13.10.5 after camp","id":"h13_10","b":"H","code":"H13.10","t":"Ch. 13, §13.10 Connections and Further Developments","au":"William H. Sandholm","pg":"764–769","st":7,"lvl":"intermediate","note":"Bridges to stochastic stability and heuristic learning, then continuous strategies, extensive forms and applications.","pre":["h13_5"],"m":1},{"read":"Whole entry, pp. 29–37","id":"d03","b":"D","code":"DB03","t":"Behavioural Game Theory","au":"Colin F. Camerer","pg":"29–37","st":7,"lvl":"intermediate","note":"Short entry by the lead author of Handbook chapter 10; read it first.","pre":["t6"],"m":0},{"read":"Whole entry, pp. 20–28","id":"d02","b":"D","code":"DB02","t":"Behavioural Economics and Game Theory","au":"Faruk Gul","pg":"20–28","st":7,"lvl":"intermediate","note":"How behavioral departures from rationality enter game theory; context for the behavioral rules in stage 7.","pre":["t6"],"m":0},{"read":"Whole entry, pp. 272–278","id":"d28","b":"D","code":"DB28","t":"Psychological Games","au":"Martin Dufwenberg","pg":"272–278","st":7,"lvl":"intermediate","note":"Payoffs that depend on beliefs, such as guilt or reciprocity. Optional companion for the learning and behavior group.","pre":["t6"],"m":0},{"id":"sC","b":"S","code":"S-C","t":"Appendix C: Markov Decision Problems (MDPs)","st":7,"m":0,"read":"C.1 the model; C.2 value iteration","note":"Markov decision problems; the base for reinforcement learning in Shoham 7 and Newton §7.","pre":["t2"],"lvl":"intermediate"},{"id":"s7","b":"S","code":"S7","t":"Learning and Teaching","st":7,"m":0,"read":"7.2 fictitious play; 7.4 reinforcement learning; 7.7 replicator, ESS, emergent conventions","note":"Optional Shoham chapter for the learning group: fictitious play, reinforcement learning and a short replicator and ESS section.","pre":["s3","sC"],"lvl":"intermediate"},{"read":"Reinforcement learning; imitation; best experienced payoff; best and better response; continuous strategy sets; completely uncoupled dynamics","id":"n7","b":"N","code":"N7","t":"Behavioral Dynamics","au":"Jonathan Newton","pg":"36–43","st":7,"lvl":"intermediate","note":"A catalog of behavioral rules beyond the handbook's families. The learning and behavior group's survey reading.","pre":["n1","d18"],"m":1},{"read":"Best and better response; imitation; completely uncoupled dynamics; errors in perturbed dynamics","id":"n9","b":"N","code":"N9","t":"Empirics","au":"Jonathan Newton","pg":"50–53","st":7,"lvl":"intermediate","note":"What lab and field data say about which rules people use.","pre":["n7"],"m":1},{"read":"Whole chapter, pp. 517–573","id":"h10","b":"H","code":"H10","t":"Behavioral Game Theory Experiments and Modeling","au":"Colin F. Camerer; Teck-Hua Ho","pg":"517–573","st":7,"lvl":"advanced","note":"Experimental evidence and models of how people learn in games. Main chapter for the learning and behavior group.","pre":["d03"],"m":1},{"read":"Whole chapter, pp. 861–899","id":"h16","b":"H","code":"H16","t":"Game Theory and Distributed Control","au":"Jason R. Marden; Jeff S. Shamma","pg":"861–899","st":7,"lvl":"advanced","note":"Learning rules used to steer engineered systems. Shows the same dynamics from a design angle.","pre":["d18","h13_6"],"m":1},{"read":"Whole entry, pp. 325–332","id":"d34","b":"D","code":"DB34","t":"Stochastic Adaptive Dynamics","au":"H. Peyton Young","pg":"325–332","st":8,"lvl":"intermediate","note":"Noise, the long run and stochastically stable conventions in a few pages. Sensei's program covers this entry.","pre":["d18"],"m":1},{"read":"Whole chapter, pp. 327–380","id":"h6","b":"H","code":"H6","t":"Stochastic Evolutionary Game Dynamics","au":"Chris Wallace; H. Peyton Young","pg":"327–380","st":8,"lvl":"advanced","note":"The Handbook's stochastic companion to chapter 13. Sandholm points to it in §13.1 footnote 2 and §13.10.1.","pre":["d34"],"m":1},{"id":"p10a","b":"P","code":"P10.A","t":"Appendix: The Exponential and Poisson Distributions","st":8,"m":0,"read":"10.A.1 basic properties","note":"Revision opportunities arrive on Poisson clocks.","pre":["sA"],"lvl":"intermediate"},{"id":"p10b","b":"P","code":"P10.B","t":"Appendix: Probability Models and Their Interpretation","st":8,"m":0,"read":"10.B.3 distributional and sample path properties","note":"Measure-theoretic footing for the stochastic chapters.","pre":["sA"],"lvl":"advanced"},{"id":"p10c","b":"P","code":"P10.C","t":"Appendix: Countable State Markov Chains and Processes","st":8,"m":0,"read":"10.C.1 Markov chains; 10.C.2 Markov processes","note":"Markov chain basics for Sandholm 10 to 12.","pre":["p10a","p10b"],"lvl":"intermediate"},{"id":"p10","b":"P","code":"P10","t":"Stochastic Evolution and Deterministic Approximation","st":8,"m":1,"read":"10.1 the stochastic evolutionary process; 10.2.2 deterministic approximation; 10.3.2 finite-population adjustments","note":"Links individual random decisions in a finite population to aggregate dynamics: the micro-to-macro step of any agent-based model.","pre":["p4","p10c"],"lvl":"advanced"},{"id":"p11a","b":"P","code":"P11.A","t":"Appendix: Long-Run Behavior of Markov Chains and Processes","st":8,"m":0,"read":"11.A.5 stationary distributions; 11.A.6 reversible Markov chains","note":"Stationarity and reversibility results used in Sandholm 11.","pre":["p10c"],"lvl":"advanced"},{"id":"p11","b":"P","code":"P11","t":"Stationary Distributions and Infinite-Horizon Behavior","st":8,"m":1,"read":"11.2 two-strategy games; 11.3 waiting times; 11.5 potential games and exponential protocols","note":"Long-run frequencies of each population state under noise, with closed forms for logit behavior in potential games. Section 11.3 shows how long a population can sit in one state before moving.","pre":["p10","p11a"],"lvl":"advanced"},{"id":"p12a","b":"P","code":"P12.A","t":"Appendix: Trees, Escape Paths, and Stochastic Stability","st":8,"m":0,"read":"12.A.1 the Markov chain tree theorem","note":"Tree arguments behind the small-noise results.","pre":["p11a"],"lvl":"advanced"},{"id":"p12","b":"P","code":"P12","t":"Limiting Stationary Distributions and Stochastic Stability","st":8,"m":1,"read":"12.3 noisy best response in two-strategy games; 12.3.6 risk dominance; 12.4 imitative protocols","note":"Which convention or norm a population settles on when agents err now and then. Risk dominance serves as the selection rule in many cases.","pre":["p11","p12a"],"lvl":"advanced"},{"id":"p12b","b":"P","code":"P12.B","t":"Appendix: Stochastic Approximation Theory","st":8,"m":0,"read":"12.B.1 convergence to the Birkhoff center","note":"Links stochastic learning to its deterministic mean dynamic in large-population limits.","pre":["p10"],"lvl":"advanced"},{"read":"4.1 evolution of traits (self-confirming beliefs, level-k, foresight, biases); 4.2 conventions (perturbed dynamics, coordination, language, minimum effort, Cournot); culture","id":"n4","b":"N","code":"N4","t":"Evolution of Behavior","au":"Jonathan Newton","pg":"17–28","st":8,"lvl":"intermediate","note":"How traits, conventions and culture evolve. The stochastic stability group's survey reading.","pre":["n1","d34"],"m":1},{"read":"Macroeconomics, market selection and finance; industrial organization","id":"n5","b":"N","code":"N5","t":"Economic Applications","au":"Jonathan Newton","pg":"29","st":8,"lvl":"intermediate","note":"Short tour of applications. Shared closing reading.","pre":["n4"],"m":0},{"read":"Whole entry, pp. 144–152","id":"d14","b":"D","code":"DB14","t":"Global Games","au":"Stephen Morris","pg":"144–152","st":8,"lvl":"advanced","note":"A rival theory of equilibrium selection, based on private noisy signals instead of noisy revision.","pre":["t6"],"m":0},{"read":"Whole entry, pp. 153–157","id":"d15","b":"D","code":"DB15","t":"Graphical Games","au":"Michael Kearns","pg":"153–157","st":9,"lvl":"intermediate","note":"Games whose payoffs depend only on network neighbors. A short entry before Handbook chapter 3.","pre":["t6"],"m":0},{"read":"Whole chapter, pp. 95–163","id":"h3","b":"H","code":"H3","t":"Games on Networks","au":"Matthew O. Jackson; Yves Zenou","pg":"95–163","st":9,"lvl":"advanced","note":"Strategic interaction on a network: who influences whom, complements and substitutes, diffusion. The network group's main chapter.","pre":["d15","h13_2"],"m":1},{"id":"s6","b":"S","code":"S6","t":"Richer Representations: Beyond the Normal and Extensive Forms","st":9,"m":0,"read":"6.4 congestion and potential games; 6.5.2 graphical games","note":"Optional Shoham chapter for the network group: graphical games, plus a finite-player view of congestion and potential games.","pre":["s3"],"lvl":"intermediate"},{"read":"Whole entry, pp. 127–143","id":"d13","b":"D","code":"DB13","t":"Games in Coalitional Form","au":"Ehud Kalai","pg":"127–143","st":9,"lvl":"intermediate","note":"Cooperative games, the core and related solutions; background for coalition formation and collective agency.","pre":["t3"],"m":0},{"read":"Whole entry, pp. 319–324","id":"d33","b":"D","code":"DB33","t":"Shapley Value","au":"Sergiu Hart","pg":"319–324","st":9,"lvl":"intermediate","note":"A fair division of a group's gains. Companion for the coalitions session.","pre":["d13"],"m":0},{"id":"s12","b":"S","code":"S12","t":"Teams of Selfish Agents: An Introduction to Coalitional Game Theory","st":9,"m":0,"read":"12.1 coalitional games; 12.2.1 the Shapley value; 12.2.2 the core","note":"Optional Shoham chapter for the coalitions session: Shapley value and core.","pre":["s3"],"lvl":"intermediate"},{"read":"Whole chapter, pp. 239–326","id":"h5","b":"H","code":"H5","t":"Coalition Formation","au":"Debraj Ray; Rajiv Vohra","pg":"239–326","st":9,"lvl":"advanced","note":"How groups form and split gains. Main chapter for the coalitions session.","pre":["d13"],"m":1},{"read":"Whole entry, pp. 66–77","id":"d06","b":"D","code":"DB06","t":"Cooperation","au":"Samuel Bowles; Herbert Gintis","pg":"66–77","st":9,"lvl":"intermediate","note":"Why cooperation survives among self-interested people; the social-science side of assortativity and group selection.","pre":["d12"],"m":0},{"read":"Whole chapter, pp. 575–617","id":"h11","b":"H","code":"H11","t":"Evolutionary Game Theory in Biology","au":"Peter Hammerstein; Olof Leimar","pg":"575–617","st":9,"lvl":"advanced","note":"The biological side of the field: ESS, kin selection and cooperation in animals. Companion for the assortativity session.","pre":["d12","d21"],"m":0},{"read":"3.1 assortativity and preferences; 3.2 evolution of assortativity; 3.3 matching protocols; 3.4 conditional dissociation; 3.5 network formation","id":"n3","b":"N","code":"N3","t":"Assortativity: With Whom Does Interaction Occur?","au":"Jonathan Newton","pg":"10–16","st":9,"lvl":"advanced","note":"Non-random matching changes which behaviors evolve, including cooperation.","pre":["n1","d12"],"m":1},{"read":"2.1 coalitional stochastic stability and coalitional logit choice; 2.2 coordination on networks, matching, social choice; 2.3 to 2.4 collective agency","id":"n2","b":"N","code":"N2","t":"Agency: Who Makes Decisions?","au":"Jonathan Newton","pg":"3–9","st":9,"lvl":"advanced","note":"Groups, not only individuals, can revise behavior together. Relevant whenever households or teams decide jointly.","pre":["n4","h6"],"m":1},{"id":"t11","b":"T","code":"T11","t":"Strategic Bargaining","st":9,"m":0,"read":"11.1 the ultimatum game; 11.3 the infinite-horizon game","note":"Strategic bargaining. Companion for Newton §6; it uses subgame perfection from Tadelis 8.","pre":["t6"],"lvl":"intermediate"},{"read":"Whole entry, pp. 1–19","id":"d01","b":"D","code":"DB01","t":"Bargaining","au":"Roberto Serrano","pg":"1–19","st":9,"lvl":"intermediate","note":"Axiomatic and strategic bargaining. The benchmark the evolutionary Nash program (Newton §6) tries to derive from adjustment.","pre":["t6"],"m":0},{"read":"Whole entry, pp. 256–262","id":"d26","b":"D","code":"DB26","t":"Nash Programme","au":"Roberto Serrano","pg":"256–262","st":9,"lvl":"intermediate","note":"Deriving cooperative solutions from noncooperative play. Newton §6 extends the program to evolutionary play.","pre":["d01"],"m":0},{"read":"Recontracting and Nash demand games; TU matching; NTU matching; bargaining solutions and coordination games","id":"n6","b":"N","code":"N6","t":"The Evolutionary Nash Program","au":"Jonathan Newton","pg":"30–35","st":9,"lvl":"advanced","note":"Which bargaining and matching outcomes adjustment processes select.","pre":["n4","t11"],"m":1},{"read":"Whole section","id":"n10","b":"N","code":"N10","t":"Conclusions","au":"Jonathan Newton","pg":"54 onward","st":9,"lvl":"intermediate","note":"Open questions. Shared closing reading for all groups.","pre":["n1"],"m":1},{"id":"t7","b":"T","code":"T7","t":"Preliminaries: Extensive-Form Games","st":10,"m":0,"read":"7.1 game trees, perfect and imperfect information; 7.2 strategies and the normal-form representation","note":"Game trees record who moves when and what each agent knows at each move.","pre":["t5"],"lvl":"basic"},{"id":"t8","b":"T","code":"T8","t":"Credibility and Sequential Rationality","st":10,"m":0,"read":"8.1 backward induction; 8.2 subgame-perfect equilibrium; 8.3.1 the centipede game; 8.3.4 time-inconsistent preferences","note":"Credible threats, commitment and time-inconsistent preferences, a staple of behavioral economics. The centipede game marks where backward induction and observed play part ways.","pre":["t7","t2"],"lvl":"basic"},{"id":"t9","b":"T","code":"T9","t":"Multistage Games","st":10,"m":0,"read":"9.4 subgame-perfect equilibria; 9.5 the one-stage deviation principle","note":"The one-stage deviation principle keeps repeated-game analysis short. Read it before Tadelis 10.","pre":["t8"],"lvl":"intermediate"},{"id":"t10","b":"T","code":"T10","t":"Repeated Games","st":10,"m":0,"read":"10.2 infinitely repeated games; 10.5 sequential interaction and reputation; 10.6 the folk theorem","note":"Cooperation through repeated interaction, punishment and forgiveness. The folk theorem explains why so many patterns of behavior can persist.","pre":["t9"],"lvl":"intermediate"},{"id":"t12","b":"T","code":"T12","t":"Bayesian Games","st":10,"m":0,"read":"12.1 strategic representation and Bayesian Nash equilibrium; 12.2.1 teenagers and the game of chicken; 12.5 Harsanyi's interpretation of mixed strategies","note":"Agents with private information about preferences or abilities. Harsanyi's interpretation explains apparent randomness as hidden variation across people.","pre":["t6","sA"],"lvl":"intermediate"},{"id":"t13","b":"T","code":"T13","t":"Auctions and Competitive Bidding","st":10,"m":0,"read":"13.1 independent private values; 13.2 common values and the winner's curse","note":"Bidding behavior and the winner's curse, a well-studied behavioral anomaly.","pre":["t12"],"lvl":"intermediate"},{"id":"t14","b":"T","code":"T14","t":"Mechanism Design","st":10,"m":0,"read":"14.2 the revelation principle; 14.3.2 Vickrey-Clarke-Groves mechanisms","note":"Designing rules so self-interested agents behave as intended.","pre":["t12"],"lvl":"intermediate"},{"id":"t15","b":"T","code":"T15","t":"Sequential Rationality with Incomplete Information","st":10,"m":0,"read":"15.2 perfect Bayesian equilibrium; 15.3 sequential equilibrium","note":"Equilibrium concepts that keep beliefs consistent with observed actions. You need them for signaling and reputation.","pre":["t12","t8"],"lvl":"intermediate"},{"id":"t16","b":"T","code":"T16","t":"Signaling Games","st":10,"m":0,"read":"16.1 the MBA game; 16.2 limit pricing; 16.3 refinements","note":"Costly signals such as credentials reveal a hidden type. Separating and pooling equilibria explain when actions carry information.","pre":["t15"],"lvl":"intermediate"},{"id":"t17","b":"T","code":"T17","t":"Building a Reputation","st":10,"m":0,"read":"17.1 cooperation in a finitely repeated prisoner's dilemma; 17.3 a reputation for being nice","note":"A reputation for toughness or kindness sustains cooperation even in a finite relationship.","pre":["t10","t15"],"lvl":"intermediate"},{"id":"t18","b":"T","code":"T18","t":"Information Transmission and Cheap Talk","st":10,"m":0,"read":"18.1 a finite example; 18.2 the continuous case","note":"Talk without commitment: when costless messages transmit information, and how much.","pre":["t15"],"lvl":"intermediate"},{"id":"s1","b":"S","code":"S1","t":"Distributed Constraint Satisfaction","st":10,"m":0,"read":"1.1 problem definition; 1.3.1 asynchronous backtracking","note":"Distributed agents satisfying shared constraints. Useful if you build systems of artificial agents.","pre":[],"lvl":"intermediate"},{"id":"s2","b":"S","code":"S2","t":"Distributed Optimization","st":10,"m":0,"read":"2.3 negotiation, auctions and optimization; 2.4 social laws and conventions","note":"Coordination among cooperative agents. Section 2.4 treats social laws and conventions as rules a designer imposes on an agent society.","pre":["sB","sC"],"lvl":"intermediate"},{"id":"s4","b":"S","code":"S4","t":"Computing Solution Concepts of Normal-Form Games","st":10,"m":0,"read":"4.1 zero-sum games by LP; 4.2.2 Lemke-Howson; 4.6 correlated equilibria","note":"Algorithms for Nash and correlated equilibria and their complexity. You need them when you compute predictions to fit a model to data.","pre":["s3","sB"],"lvl":"advanced"},{"id":"s5","b":"S","code":"S5","t":"Games with Sequential Actions: Reasoning and Computing with the Extensive Form","st":10,"m":0,"read":"5.1 perfect information and backward induction; 5.2 imperfect information; 5.2.4 sequential equilibrium","note":"Algorithms for extensive-form games. Read 5.1 alongside Tadelis 8.","pre":["t8","s3"],"lvl":"intermediate"},{"id":"s8","b":"S","code":"S8","t":"Communication","st":10,"m":0,"read":"8.1 cheap talk; 8.2 signaling games; 8.3 speech-act theory","note":"Cheap talk, signaling and speech acts in one chapter. A wider lens on communication between agents, human or artificial.","pre":["t12","s3"],"lvl":"intermediate"},{"id":"s9","b":"S","code":"S9","t":"Aggregating Preferences: Social Choice","st":10,"m":0,"read":"9.3 voting methods and paradoxes; 9.4 existence of social functions (Arrow)","note":"Voting methods, paradoxes and Arrow's theorem: how individual preferences combine into a group choice.","pre":["s3"],"lvl":"intermediate"},{"id":"s10","b":"S","code":"S10","t":"Protocols for Strategic Agents: Mechanism Design","st":10,"m":0,"read":"10.2.2 the revelation principle; 10.4.2 the VCG mechanism; 10.6.4 two-sided matching; 10.7.2 bribes","note":"A formal second pass, with two-sided matching and constrained settings such as bribes and mediators.","pre":["t14","s9"],"lvl":"advanced"},{"id":"s11","b":"S","code":"S11","t":"Protocols for Multiagent Resource Allocation: Auctions","st":10,"m":0,"read":"11.1 single-good auctions, alongside Tadelis 13; 11.1.9 collusion; 11.4.2 prediction markets","note":"Auction formats from single goods to combinatorial bundles, plus collusion and prediction markets as collective behavior.","pre":["t13","s10"],"lvl":"advanced"},{"id":"s13","b":"S","code":"S13","t":"Logics of Knowledge and Belief","st":10,"m":0,"read":"13.1.1 muddy children and warring generals; 13.4 common knowledge","note":"Formalizes knowledge and common knowledge, the assumptions behind every equilibrium concept in stages 2 to 4.","pre":["sD"],"lvl":"advanced"},{"id":"s14","b":"S","code":"S14","t":"Beyond Belief: Probability, Dynamics and Intention","st":10,"m":0,"read":"14.2 belief revision; 14.4 towards a logic of intention","note":"Belief revision and a formal theory of intention. Relevant when you model agents with beliefs, desires and intentions.","pre":["s13","sA"],"lvl":"advanced"},{"id":"sB","b":"S","code":"S-B","t":"Appendix B: Linear and Integer Programming","st":10,"m":0,"read":"B.1 linear programs and duality; B.2 integer programs","note":"LP duality behind the zero-sum and correlated equilibrium formulations in Shoham 4.","pre":["t19"],"lvl":"intermediate"},{"id":"sD","b":"S","code":"S-D","t":"Appendix D: Classical Logic","st":10,"m":0,"read":"D.1 propositional calculus; D.2 first-order logic","note":"The logic background for Shoham 13 and 14. Skip it if you skip those chapters.","pre":[],"lvl":"intermediate"},{"read":"Whole entry, pp. 38–47","id":"d04","b":"D","code":"DB04","t":"Cheap Talk","au":"Vijay Krishna; John Morgan","pg":"38–47","st":10,"lvl":"intermediate","note":"Costless communication. Elective; pairs with Tadelis 18.","pre":["t12"],"m":0},{"read":"Whole entry, pp. 48–65","id":"d05","b":"D","code":"DB05","t":"Computer Science and Game Theory","au":"Joseph Y. Halpern","pg":"48–65","st":10,"lvl":"intermediate","note":"Survey of computational themes in game theory. Elective; pairs with Shoham.","pre":["s3"],"m":0},{"read":"Whole entry, pp. 87–88","id":"d08","b":"D","code":"DB08","t":"Epistemic Game Theory: An Overview","au":"Adam Brandenburger","pg":"87–88","st":10,"lvl":"intermediate","note":"Two-page overview of what players must know for equilibrium. Elective.","pre":["t4"],"m":0},{"read":"Whole entry, pp. 89–96","id":"d09","b":"D","code":"DB09","t":"Epistemic Game Theory: Beliefs and Types","au":"Marciano Siniscalchi","pg":"89–96","st":10,"lvl":"advanced","note":"Belief hierarchies and type spaces. Elective.","pre":["d08"],"m":0},{"read":"Whole entry, pp. 97–113","id":"d10","b":"D","code":"DB10","t":"Epistemic Game Theory: Complete Information","au":"Adam Brandenburger","pg":"97–113","st":10,"lvl":"advanced","note":"Epistemic conditions for rationalizability and equilibrium. Elective.","pre":["d09"],"m":0},{"read":"Whole entry, pp. 114–118","id":"d11","b":"D","code":"DB11","t":"Epistemic Game Theory: Incomplete Information","au":"Aviad Heifetz","pg":"114–118","st":10,"lvl":"advanced","note":"Epistemics with private information. Elective.","pre":["d09","t12"],"m":0},{"read":"Whole entry, pp. 158–168","id":"d16","b":"D","code":"DB16","t":"Incentive Compatibility","au":"John O. Ledyard","pg":"158–168","st":10,"lvl":"intermediate","note":"When truthful reporting is optimal. Elective.","pre":["t14"],"m":0},{"read":"Whole entry, pp. 207–222","id":"d22","b":"D","code":"DB22","t":"Mechanism Design","au":"Roger B. Myerson","pg":"207–222","st":10,"lvl":"intermediate","note":"Designing rules for self-interested agents. Elective.","pre":["t14"],"m":0},{"read":"Whole entry, pp. 223–234","id":"d23","b":"D","code":"DB23","t":"Mechanism Design (New Developments)","au":"Sandeep Baliga; Tomas Sjöström","pg":"223–234","st":10,"lvl":"advanced","note":"Recent mechanism design. Elective.","pre":["d22"],"m":0},{"read":"Whole entry, pp. 286–299","id":"d30","b":"D","code":"DB30","t":"Repeated Games","au":"Michihiro Kandori","pg":"286–299","st":10,"lvl":"intermediate","note":"Cooperation through repetition and the folk theorem. Elective; pairs with Tadelis 10.","pre":["t10"],"m":0},{"read":"Whole entry, pp. 300–311","id":"d31","b":"D","code":"DB31","t":"Reputation","au":"Martin W. Cripps","pg":"300–311","st":10,"lvl":"intermediate","note":"Reputation effects in long relationships. Elective; read before Handbook chapter 4.","pre":["t17"],"m":0},{"read":"Whole entry, pp. 312–318","id":"d32","b":"D","code":"DB32","t":"Revelation Principle","au":"Roger B. Myerson","pg":"312–318","st":10,"lvl":"intermediate","note":"Elective; pairs with Tadelis 14.2.","pre":["d22"],"m":0},{"read":"Whole entry, pp. 355–360","id":"d36","b":"D","code":"DB36","t":"Strategy-proof Allocation Mechanisms","au":"Mark A. Satterthwaite","pg":"355–360","st":10,"lvl":"advanced","note":"Elective.","pre":["d22"],"m":0},{"read":"Whole chapter, pp. 1–26","id":"h1","b":"H","code":"H1","t":"Rationality","au":"Ken Binmore","pg":"1–26","st":10,"lvl":"intermediate","note":"What rationality means in game theory. Elective; a philosophical counterpoint to adaptive behavior.","pre":["t1"],"m":0},{"read":"Whole chapter, pp. 27–93","id":"h2","b":"H","code":"H2","t":"Advances in Zero-Sum Dynamic Games","au":"Rida Laraki; Sylvain Sorin","pg":"27–93","st":10,"lvl":"advanced","note":"Elective.","pre":["t10"],"m":0},{"read":"Whole chapter, pp. 165–238","id":"h4","b":"H","code":"H4","t":"Reputations in Repeated Games","au":"George J. Mailath; Larry Samuelson","pg":"165–238","st":10,"lvl":"advanced","note":"Elective.","pre":["t17"],"m":0},{"read":"Whole chapter, pp. 381–453","id":"h7","b":"H","code":"H7","t":"Advances in Auctions","au":"Todd R. Kaplan; Shmuel Zamir","pg":"381–453","st":10,"lvl":"advanced","note":"Elective.","pre":["t13"],"m":0},{"read":"Whole chapter, pp. 455–476","id":"h8","b":"H","code":"H8","t":"Combinatorial Auctions","au":"Rakesh V. Vohra","pg":"455–476","st":10,"lvl":"advanced","note":"Elective.","pre":["h7"],"m":0},{"read":"Whole chapter, pp. 477–515","id":"h9","b":"H","code":"H9","t":"Algorithmic Mechanism Design: Through the Lens of Multiunit Auctions","au":"Noam Nisan","pg":"477–515","st":10,"lvl":"advanced","note":"Elective.","pre":["t14"],"m":0},{"read":"Whole chapter, pp. 619–702","id":"h12","b":"H","code":"H12","t":"Epistemic Game Theory","au":"Eddie Dekel; Marciano Siniscalchi","pg":"619–702","st":10,"lvl":"advanced","note":"Elective; read the Durlauf & Blume epistemic entries first.","pre":["d08"],"m":0},{"read":"Whole chapter, pp. 779–810","id":"h14","b":"H","code":"H14","t":"The Complexity of Computing Equilibria","au":"Christos Papadimitriou","pg":"779–810","st":10,"lvl":"advanced","note":"Why equilibria can be hard to find, one argument for studying dynamics. Elective.","pre":["s4"],"m":0},{"read":"Whole chapter, pp. 811–859","id":"h15","b":"H","code":"H15","t":"Theory of Combinatorial Games","au":"Aviezri S. Fraenkel; Robert A. Hearn; Aaron N. Siegel","pg":"811–859","st":10,"lvl":"advanced","note":"Elective; outside the evolutionary core.","pre":["t7"],"m":0},{"read":"Whole chapter, pp. 901–947","id":"h17","b":"H","code":"H17","t":"Ambiguity and Nonexpected Utility","au":"Edi Karni; Fabio Maccheroni; Massimo Marinacci","pg":"901–947","st":10,"lvl":"advanced","note":"Decision making beyond expected utility. Elective.","pre":["t2"],"m":0},{"read":"Whole chapter, pp. 949–984","id":"h18","b":"H","code":"H18","t":"Calibration and Expert Testing","au":"Wojciech Olszewski","pg":"949–984","st":10,"lvl":"advanced","note":"Elective; links to calibrated forecasting and learning.","pre":["d20"],"m":0}];
+const PH={"t1":{"ph":"home","slot":"Home"},"t2":{"ph":"home","slot":"Home"},"t3":{"ph":"home","slot":"Home"},"t4":{"ph":"home","slot":"Home"},"t5":{"ph":"home","slot":"Home"},"t6":{"ph":"home","slot":"Home"},"s3":{"ph":"home","slot":"Home (optional)"},"sA":{"ph":"home","slot":"Home (optional)"},"t19":{"ph":"home","slot":"Home (optional)"},"d35":{"ph":"home","slot":"Home (optional)"},"d24":{"ph":"camp","slot":"Camp · Day 1 B1"},"d19":{"ph":"camp","slot":"Camp · Day 1 B2"},"d12":{"ph":"camp","slot":"Camp · Day 1 B2"},"h13_1":{"ph":"camp","slot":"Camp · Day 1 B3"},"h13_2":{"ph":"camp","slot":"Camp · Day 1 B3"},"h13_3":{"ph":"camp","slot":"Camp · Day 2 B4"},"h13_4":{"ph":"camp","slot":"Camp · Day 2 B4"},"d07":{"ph":"camp","slot":"Camp · Day 2 B4"},"h13_5":{"ph":"camp","slot":"Camp · Day 2 B5"},"h13_6":{"ph":"camp","slot":"Camp · Day 2 B6"},"d21":{"ph":"camp","slot":"Camp · Day 3 B7"},"h13_7":{"ph":"camp","slot":"Camp · Day 3 B7"},"d18":{"ph":"camp","slot":"Camp · Day 3 B8"},"h13_10":{"ph":"camp","slot":"Camp · Day 3 B8"},"d20":{"ph":"camp","slot":"Camp · Day 3 B8"},"d34":{"ph":"camp","slot":"Camp · Day 3 B9"},"n1":{"ph":"after","slot":"After · Kickoff","grp":"ALL"},"n10":{"ph":"after","slot":"After · Closing","grp":"ALL"},"n5":{"ph":"after","slot":"After · Closing companion","grp":"ALL"},"h13_8":{"ph":"after","slot":"After · G1-1","grp":"G1"},"d37":{"ph":"after","slot":"After · G1-1 companion","grp":"G1"},"h13_9":{"ph":"after","slot":"After · G1-2","grp":"G1"},"p2":{"ph":"after","slot":"After · G1-3","grp":"G1"},"p3":{"ph":"after","slot":"After · G1-3","grp":"G1"},"p1":{"ph":"after","slot":"After · G1-3 companion","grp":"G1"},"p2a":{"ph":"after","slot":"After · G1-3 companion","grp":"G1"},"p3a":{"ph":"after","slot":"After · G1-3 companion","grp":"G1"},"p3b":{"ph":"after","slot":"After · G1-3 companion","grp":"G1"},"d17":{"ph":"after","slot":"After · G1-3 companion","grp":"G1"},"p4":{"ph":"after","slot":"After · G1-4","grp":"G1"},"p5":{"ph":"after","slot":"After · G1-4","grp":"G1"},"p4a":{"ph":"after","slot":"After · G1-4 companion","grp":"G1"},"p6":{"ph":"after","slot":"After · G1-5","grp":"G1"},"p7":{"ph":"after","slot":"After · G1-5","grp":"G1"},"p6a":{"ph":"after","slot":"After · G1-5 companion","grp":"G1"},"p6b":{"ph":"after","slot":"After · G1-5 companion","grp":"G1"},"p6c":{"ph":"after","slot":"After · G1-5 companion","grp":"G1"},"p7a":{"ph":"after","slot":"After · G1-5 companion","grp":"G1"},"p7b":{"ph":"after","slot":"After · G1-5 companion","grp":"G1"},"p7c":{"ph":"after","slot":"After · G1-5 companion","grp":"G1"},"p8":{"ph":"after","slot":"After · G1-6","grp":"G1"},"p9":{"ph":"after","slot":"After · G1-6","grp":"G1"},"p8a":{"ph":"after","slot":"After · G1-6 companion","grp":"G1"},"p8b":{"ph":"after","slot":"After · G1-6 companion","grp":"G1"},"p8c":{"ph":"after","slot":"After · G1-6 companion","grp":"G1"},"p9a":{"ph":"after","slot":"After · G1-6 companion","grp":"G1"},"p9b":{"ph":"after","slot":"After · G1-6 companion","grp":"G1"},"n8":{"ph":"after","slot":"After · G1-7","grp":"G1"},"h6":{"ph":"after","slot":"After · G2-1","grp":"G2"},"p10":{"ph":"after","slot":"After · G2-2","grp":"G2"},"p10a":{"ph":"after","slot":"After · G2-2 companion","grp":"G2"},"p10b":{"ph":"after","slot":"After · G2-2 companion","grp":"G2"},"p10c":{"ph":"after","slot":"After · G2-2 companion","grp":"G2"},"p11":{"ph":"after","slot":"After · G2-3","grp":"G2"},"p11a":{"ph":"after","slot":"After · G2-3 companion","grp":"G2"},"p12":{"ph":"after","slot":"After · G2-4","grp":"G2"},"p12a":{"ph":"after","slot":"After · G2-4 companion","grp":"G2"},"p12b":{"ph":"after","slot":"After · G2-4 companion","grp":"G2"},"n4":{"ph":"after","slot":"After · G2-5","grp":"G2"},"d14":{"ph":"after","slot":"After · G2-5 companion","grp":"G2"},"n7":{"ph":"after","slot":"After · G3-1","grp":"G3"},"s7":{"ph":"after","slot":"After · G3-1 companion","grp":"G3"},"sC":{"ph":"after","slot":"After · G3-1 companion","grp":"G3"},"h10":{"ph":"after","slot":"After · G3-2","grp":"G3"},"d03":{"ph":"after","slot":"After · G3-2 companion","grp":"G3"},"d02":{"ph":"after","slot":"After · G3-2 companion","grp":"G3"},"d28":{"ph":"after","slot":"After · G3-2 companion","grp":"G3"},"n9":{"ph":"after","slot":"After · G3-3","grp":"G3"},"h16":{"ph":"after","slot":"After · G3-4","grp":"G3"},"h3":{"ph":"after","slot":"After · G4-1","grp":"G4"},"d15":{"ph":"after","slot":"After · G4-1 companion","grp":"G4"},"s6":{"ph":"after","slot":"After · G4-1 companion","grp":"G4"},"n2":{"ph":"after","slot":"After · G4-2","grp":"G4"},"d13":{"ph":"after","slot":"After · G4-2 companion","grp":"G4"},"d33":{"ph":"after","slot":"After · G4-2 companion","grp":"G4"},"n3":{"ph":"after","slot":"After · G4-3","grp":"G4"},"d06":{"ph":"after","slot":"After · G4-3 companion","grp":"G4"},"h11":{"ph":"after","slot":"After · G4-3 companion","grp":"G4"},"h5":{"ph":"after","slot":"After · G4-4","grp":"G4"},"s12":{"ph":"after","slot":"After · G4-4 companion","grp":"G4"},"n6":{"ph":"after","slot":"After · G4-5","grp":"G4"},"t11":{"ph":"after","slot":"After · G4-5 companion","grp":"G4"},"d01":{"ph":"after","slot":"After · G4-5 companion","grp":"G4"},"d26":{"ph":"after","slot":"After · G4-5 companion","grp":"G4"},"d27":{"ph":"elective","slot":"Elective"},"d25":{"ph":"elective","slot":"Elective"},"d29":{"ph":"elective","slot":"Elective"},"t7":{"ph":"elective","slot":"Elective"},"t8":{"ph":"elective","slot":"Elective"},"t9":{"ph":"elective","slot":"Elective"},"t10":{"ph":"elective","slot":"Elective"},"t12":{"ph":"elective","slot":"Elective"},"t13":{"ph":"elective","slot":"Elective"},"t14":{"ph":"elective","slot":"Elective"},"t15":{"ph":"elective","slot":"Elective"},"t16":{"ph":"elective","slot":"Elective"},"t17":{"ph":"elective","slot":"Elective"},"t18":{"ph":"elective","slot":"Elective"},"s1":{"ph":"elective","slot":"Elective"},"s2":{"ph":"elective","slot":"Elective"},"s4":{"ph":"elective","slot":"Elective"},"s5":{"ph":"elective","slot":"Elective"},"s8":{"ph":"elective","slot":"Elective"},"s9":{"ph":"elective","slot":"Elective"},"s10":{"ph":"elective","slot":"Elective"},"s11":{"ph":"elective","slot":"Elective"},"s13":{"ph":"elective","slot":"Elective"},"s14":{"ph":"elective","slot":"Elective"},"sB":{"ph":"elective","slot":"Elective"},"sD":{"ph":"elective","slot":"Elective"},"d04":{"ph":"elective","slot":"Elective"},"d05":{"ph":"elective","slot":"Elective"},"d08":{"ph":"elective","slot":"Elective"},"d09":{"ph":"elective","slot":"Elective"},"d10":{"ph":"elective","slot":"Elective"},"d11":{"ph":"elective","slot":"Elective"},"d16":{"ph":"elective","slot":"Elective"},"d22":{"ph":"elective","slot":"Elective"},"d23":{"ph":"elective","slot":"Elective"},"d30":{"ph":"elective","slot":"Elective"},"d31":{"ph":"elective","slot":"Elective"},"d32":{"ph":"elective","slot":"Elective"},"d36":{"ph":"elective","slot":"Elective"},"h1":{"ph":"elective","slot":"Elective"},"h2":{"ph":"elective","slot":"Elective"},"h4":{"ph":"elective","slot":"Elective"},"h7":{"ph":"elective","slot":"Elective"},"h8":{"ph":"elective","slot":"Elective"},"h9":{"ph":"elective","slot":"Elective"},"h12":{"ph":"elective","slot":"Elective"},"h14":{"ph":"elective","slot":"Elective"},"h15":{"ph":"elective","slot":"Elective"},"h17":{"ph":"elective","slot":"Elective"},"h18":{"ph":"elective","slot":"Elective"}};
+const HOME=[{"id":"t1","req":1,"focus":"Whole chapter"},{"id":"t2","req":1,"focus":"2.1 to 2.3; 2.4 if time allows"},{"id":"t3","req":1,"focus":"Whole chapter"},{"id":"t4","req":1,"focus":"Whole chapter"},{"id":"t5","req":1,"focus":"5.1 and 5.2, especially 5.2.1"},{"id":"t6","req":1,"focus":"6.1, 6.2 and 6.4"},{"id":"s3","req":0,"focus":"If needed: a formal second pass at Nash equilibrium"},{"id":"sA","req":0,"focus":"If needed: probability refresher"},{"id":"t19","req":0,"focus":"If needed: calculus and probability reference"},{"id":"d35","req":0,"focus":"If needed: overview of game forms"}];
+const CAMP=[{"day":1,"title":"From Nash equilibrium to populations","blocks":[{"b":"B1","h":2,"title":"Warm-up: Nash equilibrium and mixed strategies","opening":15,"disc":45,"slots":[{"p":"P01","min":30,"refs":[["t6","T5–T6 recap"]],"focus":"Recap the home reading: best responses, mixed equilibria, multiple equilibria (6.2.3)."},{"p":"P02","min":30,"refs":[["d24","DB24 pp. 235–239"]],"focus":"What mixed equilibria predict and how they fare in data."}],"prompt":"In a population, what does a mixed equilibrium of Rock-Paper-Scissors mean: each person randomizing, or a split of people each playing one strategy?"},{"b":"B2","h":2,"title":"Why learning and evolution?","disc":50,"slots":[{"p":"P03","min":35,"refs":[["d19","DB19 pp. 184–190"]],"focus":"The map of the field: learning and evolution, deterministic and stochastic, small and large populations."},{"p":"P04","min":35,"refs":[["d12","DB12 pp. 119–126"]],"focus":"Biological roots: animal contests, fitness and the ESS."}],"prompt":"Which assumptions behind Nash equilibrium does evolutionary game theory drop, and what does it put in their place? Give one example from travel or household behavior."},{"b":"B3","h":2,"title":"Population games","disc":50,"slots":[{"p":"P05","min":35,"refs":[["h13_1","H13.1"],["h13_2","H13.2.1–13.2.2"]],"focus":"Introduction, definitions and Examples 13.1 to 13.3 (matching, congestion, search)."},{"p":"P06","min":35,"refs":[["h13_2","H13.2.3"]],"focus":"Geometry: payoff vectors on the simplex, Examples 13.4 and 13.5."}],"prompt":"Draw the simplex for a three-route congestion game. Where is the equilibrium, and what do the payoff vectors look like there?"}]},{"day":2,"title":"Revision protocols and evolutionary dynamics","blocks":[{"b":"B4","h":2,"title":"From revision protocols to mean dynamics","disc":50,"slots":[{"p":"P07","min":35,"refs":[["h13_3","H13.3"]],"focus":"Revision protocols, information requirements, mean dynamics and deterministic approximation."},{"p":"P08","min":35,"refs":[["h13_4","H13.4"],["d07","DB07 pp. 78–86"]],"focus":"Deterministic evolutionary dynamics and their incentive properties, with Sandholm's short Palgrave entry as a summary."}],"prompt":"Write a revision protocol for commuters who copy a colleague who arrived earlier. What information does it need, and which dynamic does it produce?"},{"b":"B5","h":2,"title":"Families of evolutionary dynamics","disc":45,"slots":[{"p":"P09","min":25,"refs":[["h13_5","H13.5.1"]],"focus":"Imitative dynamics and the replicator dynamic."},{"p":"P10","min":25,"refs":[["h13_5","H13.5.2"]],"focus":"Best response and perturbed best response dynamics, logit choice (Example 13.12)."},{"p":"P11","min":25,"refs":[["h13_5","H13.5.3"]],"focus":"Excess payoff (BNN) and pairwise comparison (Smith) dynamics; Figure 13.6 on Rock-Paper-Scissors."}],"prompt":"Compare the five dynamics in Figure 13.6. Which ones need people to know every option's payoff, and which work with only their own experience?"},{"b":"B6","h":2,"title":"Potential games","disc":50,"slots":[{"p":"P12","min":35,"refs":[["h13_6","H13.6.1–13.6.3"]],"focus":"Definition and examples: common interests, congestion (Example 13.16), variable pricing."},{"p":"P13","min":35,"refs":[["h13_6","H13.6.4–13.6.6"]],"focus":"Equilibrium as a maximizer of potential; global convergence and local stability."}],"prompt":"Why does a potential function guarantee convergence? Check that a two-route congestion game has one, and say what the potential measures."}]},{"day":3,"title":"Stability, learning and noise","blocks":[{"b":"B7","h":2,"title":"ESS and contractive games","disc":45,"slots":[{"p":"P14","min":25,"refs":[["d21","DB21 pp. 199–206"]],"focus":"The ESS and the replicator dynamic."},{"p":"P15","min":25,"refs":[["h13_7","H13.7.1–13.7.4"]],"focus":"Evolutionarily stable states and contractive games."},{"p":"P16","min":25,"refs":[["h13_7","H13.7.5"]],"focus":"Global convergence in contractive games; local stability of regular ESS."}],"prompt":"Is every ESS a Nash equilibrium? Is every Nash equilibrium stable under the dynamics from day 2? Use Rock-Paper-Scissors to test your answer."},{"b":"B8","h":2,"title":"Heuristic and belief learning","disc":50,"slots":[{"p":"P17","min":35,"refs":[["d18","DB18 pp. 178–183"],["h13_10","H13.10.2"]],"focus":"Adaptive heuristics, and how heuristic learning connects to evolutionary dynamics."},{"p":"P18","min":35,"refs":[["d20","DB20 pp. 191–198"]],"focus":"Belief learning and fictitious play."}],"prompt":"Belief learning versus adaptive heuristics: what does each agent remember about past play, and where does each lead the group?"},{"b":"B9","h":2,"title":"Noise and the long run, then wrap-up","disc":40,"wrap":20,"slots":[{"p":"P19","min":30,"refs":[["d34","DB34 pp. 325–332"]],"focus":"Stochastic adaptive dynamics and stochastically stable conventions."},{"p":"P20","min":30,"refs":[["h13_10","H13.10.1"]],"focus":"How deterministic dynamics connect to stochastic stability; preview of the thematic groups."}],"prompt":"Take the two kinds of societies from Tadelis 5.2.1. Which convention would a noisy population pick in the long run, and why?","wrapText":"Form the four thematic groups, pick a coordinator for each, and set the date of the shared kickoff."}]}];
+const GROUPS=[{"g":"ALL","name":"All groups","desc":"Shared sessions that open and close the after-camp program.","sessions":[{"n":1,"label":"Kickoff","main":["n1"],"with":[],"focus":"Newton §1 together; each group presents its reading plan."},{"n":2,"label":"Closing","main":["n10"],"with":["n5"],"focus":"Newton §5 and §10; each group reports what it learned."}]},{"g":"G1","name":"Dynamics and stability","desc":"Deterministic dynamics in depth: convergence, local stability and cycles.","sessions":[{"n":1,"main":["h13_8"],"with":["d37"],"focus":"Iterated dominance, supermodular games and iterated p-dominance."},{"n":2,"main":["h13_9"],"with":["h13_10"],"focus":"Cycling, chaos and survival of dominated strategies; finish §13.10.3 to §13.10.5."},{"n":3,"main":["p2","p3"],"with":["p1","p2a","p3a","p3b","d17"],"focus":"Black book chapters 1 to 3: the full treatment of population, potential, stable and supermodular games."},{"n":4,"main":["p4","p5"],"with":["p4a"],"focus":"Revision protocols and families of dynamics in full."},{"n":5,"main":["p6","p7"],"with":["p6a","p6b","p6c","p7a","p7b","p7c"],"focus":"Best response and perturbed dynamics; global convergence."},{"n":6,"main":["p8","p9"],"with":["p8a","p8b","p8c","p9a","p9b"],"focus":"Local stability and nonconvergence."},{"n":7,"main":["n8"],"with":[],"focus":"Newton §8: methods, distributed control, software and simulations."}]},{"g":"G2","name":"Stochastic stability","desc":"Noise, finite populations, equilibrium selection and conventions.","sessions":[{"n":1,"main":["h6"],"with":[],"focus":"Wallace and Young: stochastic evolutionary game dynamics."},{"n":2,"main":["p10"],"with":["p10a","p10b","p10c"],"focus":"Finite populations and deterministic approximation."},{"n":3,"main":["p11"],"with":["p11a"],"focus":"Stationary distributions and long-run behavior."},{"n":4,"main":["p12"],"with":["p12a","p12b"],"focus":"Small-noise limits, stochastic stability and risk dominance."},{"n":5,"main":["n4"],"with":["d14"],"focus":"Newton §4: evolution of traits and conventions; global games as a rival selection theory."}]},{"g":"G3","name":"Learning and behavior","desc":"Behavioral rules, experiments and evidence.","sessions":[{"n":1,"main":["n7"],"with":["s7","sC"],"focus":"Newton §7 behavioral dynamics; Shoham 7 as an optional companion."},{"n":2,"main":["h10"],"with":["d03","d02","d28"],"focus":"Camerer and Ho: experiments and models of learning."},{"n":3,"main":["n9"],"with":[],"focus":"Newton §9: empirical tests of behavioral rules."},{"n":4,"main":["h16"],"with":[],"focus":"Marden and Shamma: learning rules as distributed control."}]},{"g":"G4","name":"Networks and groups","desc":"Networks, collective agency, assortativity, coalitions and bargaining.","sessions":[{"n":1,"main":["h3"],"with":["d15","s6"],"focus":"Games on networks; graphical games; Shoham 6.5 as an optional companion."},{"n":2,"main":["n2"],"with":["d13","d33"],"focus":"Newton §2: collective agency."},{"n":3,"main":["n3"],"with":["d06","h11"],"focus":"Newton §3: assortativity and cooperation, with the biology chapter."},{"n":4,"main":["h5"],"with":["s12"],"focus":"Coalition formation; Shoham 12 as an optional companion."},{"n":5,"main":["n6"],"with":["t11","d01","d26"],"focus":"Newton §6: the evolutionary Nash program, with bargaining background."}]}];
+const KINDS={"read":{"label":"Read together","desc":"Both books teach the same idea. Read the two sections side by side."},"warm":{"label":"Warm-up","desc":"Read the shorter treatment first; it prepares you for the deeper one. The arrow points to the deeper source."},"contrast":{"label":"Contrast","desc":"Same question, different assumptions or answers. Comparing them shows what each approach takes for granted."},"bridge":{"label":"Bridge","desc":"A result that carries one source's model into another's, so you can move a tool across."},"example":{"label":"Shared example","desc":"The same game appears in both sources, analyzed from different angles."},"tool":{"label":"Shared toolkit","desc":"The same mathematics or software sits under both."}};
+const CONN=[{"a":"d07","b":"h13_3","k":"warm","sa":"DB07","sb":"H13.3–13.5","why":"Sandholm wrote both. The nine-page entry previews the chapter's protocols and families of dynamics."},{"a":"d19","b":"h13_1","k":"warm","sa":"DB19","sb":"H13.1","why":"The overview maps learning and evolution as a whole; the chapter introduction then narrows to deterministic dynamics in large populations."},{"a":"d21","b":"h13_7","k":"warm","sa":"DB21","sb":"H13.7.1","why":"Cressman introduces the ESS and its link to the replicator dynamic; the chapter ties the ESS to contractive games and other dynamics."},{"a":"d34","b":"h6","k":"warm","sa":"DB34","sb":"H6","why":"Young's short entry previews the chapter he co-wrote on stochastic evolutionary dynamics."},{"a":"d12","b":"h11","k":"warm","sa":"DB12","sb":"H11","why":"Leimar's entry previews the biology chapter he co-wrote."},{"a":"d03","b":"h10","k":"warm","sa":"DB03","sb":"H10","why":"Camerer's entry previews the Handbook chapter he co-wrote on experiments and models."},{"a":"d08","b":"h12","k":"warm","sa":"DB08","sb":"H12","why":"A two-page overview before the long epistemic game theory chapter."},{"a":"d31","b":"h4","k":"warm","sa":"DB31","sb":"H4","why":"Short entry on reputation before the Handbook chapter."},{"a":"d15","b":"h3","k":"warm","sa":"DB15","sb":"H3","why":"Graphical games are the simplest network games; read Kearns before Jackson and Zenou."},{"a":"d13","b":"h5","k":"warm","sa":"DB13","sb":"H5","why":"Coalitional form and the core come first; coalition formation builds on them."},{"a":"h13_2","b":"p2","k":"warm","sa":"H13.2","sb":"P2","why":"The Handbook section is a compact version of the black book chapter, with multiple populations dropped."},{"a":"h13_3","b":"p4","k":"warm","sa":"H13.3","sb":"P4","why":"Revision protocols and mean dynamics in summary, then in full."},{"a":"h13_5","b":"p5","k":"warm","sa":"H13.5.1, H13.5.3","sb":"P5","why":"Imitative, excess payoff and pairwise comparison dynamics in summary, then in full."},{"a":"h13_5","b":"p6","k":"warm","sa":"H13.5.2","sb":"P6","why":"Best response and perturbed best response dynamics in summary, then in full."},{"a":"h13_6","b":"p3","k":"warm","sa":"H13.6","sb":"P3.1","why":"Potential games in summary, then in full."},{"a":"h13_6","b":"p7","k":"read","sa":"H13.6.5","sb":"P7.1","why":"Global convergence in potential games, proved with the potential as a Lyapunov function."},{"a":"h13_7","b":"p3","k":"read","sa":"H13.7.2","sb":"P3.3","why":"The Handbook's contractive games are the black book's stable games (footnote 32). Compare the two definitions."},{"a":"h13_7","b":"p8","k":"read","sa":"H13.7.1, H13.7.5.3","sb":"P8.3","why":"Evolutionarily stable states and their local stability."},{"a":"h13_8","b":"p7","k":"read","sa":"H13.8.1–13.8.2","sb":"P7.3–7.4","why":"Convergence in supermodular and dominance-solvable games."},{"a":"h13_9","b":"p9","k":"warm","sa":"H13.9","sb":"P9","why":"Cycling, chaos and survival of dominated strategies in summary, then in full."},{"a":"h13_10","b":"p12","k":"read","sa":"H13.10.1","sb":"P11–12","why":"Sandholm sends readers to his book chapters 11 and 12 for the full stochastic stability treatment."},{"a":"h13_3","b":"p10","k":"bridge","sa":"H13.3.4","sb":"P10.2","why":"Finite horizon deterministic approximation: when a large random population follows its mean dynamic."},{"a":"p4a","b":"h13_3","k":"tool","sa":"P4.A","sb":"H13.3.3","why":"Mean dynamics are ordinary differential equations; the black book's appendix covers the basics the chapter assumes."},{"a":"t6","b":"h13_2","k":"contrast","sa":"T6.1","sb":"H13.2.1","why":"A mixed strategy is one player randomizing; a population state is many players each choosing one action. Same simplex, two readings."},{"a":"t4","b":"h13_8","k":"bridge","sa":"T4.2","sb":"H13.8.1","why":"Iterated strict dominance by rational players versus elimination of dominated strategies by evolutionary dynamics."},{"a":"t5","b":"d34","k":"example","sa":"T5.2.1","sb":"DB34","why":"Two kinds of societies has two equilibria. Stochastic adaptive dynamics predict which convention a noisy population keeps."},{"a":"t6","b":"h13_5","k":"example","sa":"T6.2.2","sb":"H13.5, Figure 13.6","why":"Tadelis solves Rock-Paper-Scissors for its mixed equilibrium; Sandholm shows five dynamics behaving differently around it."},{"a":"t6","b":"p9","k":"example","sa":"T6.2.1–6.2.2","sb":"P9.2.1, P9.2.3","why":"Games with only mixed equilibria, where some dynamics circle the equilibrium without arriving."},{"a":"d24","b":"t6","k":"read","sa":"DB24","sb":"T6.2","why":"Walker and Wooders add evidence on whether people play mixed equilibria."},{"a":"d35","b":"t3","k":"read","sa":"DB35","sb":"T3, T7","why":"Osborne's entry summarizes both game forms that Tadelis builds over several chapters."},{"a":"d27","b":"t6","k":"read","sa":"DB27","sb":"T6.4","why":"Nash's existence theorem and its extensions."},{"a":"d25","b":"s3","k":"read","sa":"DB25","sb":"S3.4.6","why":"Trembling-hand perfection and other refinements."},{"a":"d29","b":"h13_5","k":"bridge","sa":"DB29","sb":"H13.5.2.3","why":"Purification and perturbed best responses both turn private payoff noise into choice probabilities."},{"a":"d29","b":"t12","k":"read","sa":"DB29","sb":"T12.5","why":"Harsanyi's interpretation of mixed strategies, in textbook and survey form."},{"a":"d20","b":"s7","k":"read","sa":"DB20","sb":"S7.2–7.3","why":"Fictitious play and rational learning."},{"a":"d18","b":"n7","k":"read","sa":"DB18","sb":"N7","why":"Young's adaptive heuristics and Newton's catalog of behavioral dynamics."},{"a":"s7","b":"h13_5","k":"warm","sa":"S7.7.1","sb":"H13.5.1","why":"Shoham's few pages on the replicator dynamic prepare the imitative family."},{"a":"s7","b":"d21","k":"read","sa":"S7.7.2","sb":"DB21","why":"Evolutionarily stable strategies in two short treatments."},{"a":"s7","b":"n7","k":"read","sa":"S7.4","sb":"N7","why":"Reinforcement learning from the multiagent and the evolutionary side."},{"a":"s7","b":"d34","k":"contrast","sa":"S7.7.3","sb":"DB34","why":"Shoham simulates conventions as they emerge; Young proves which convention survives in the long run."},{"a":"s6","b":"h13_6","k":"warm","sa":"S6.4.3","sb":"H13.6","why":"Potential games for a finite set of players before the population version."},{"a":"s6","b":"h3","k":"bridge","sa":"S6.5.2","sb":"H3","why":"Graphical games put a network into payoffs, the starting point of games on networks."},{"a":"n4","b":"h6","k":"read","sa":"N4.2.1","sb":"H6","why":"Perturbed dynamics and stochastic stability in survey and handbook form."},{"a":"n2","b":"h6","k":"bridge","sa":"N2.1.1","sb":"H6","why":"Coalitional stochastic stability lets groups, not only individuals, make the mistakes that drive selection."},{"a":"n2","b":"h13_5","k":"bridge","sa":"N2.1.2","sb":"H13.5.2.3","why":"Coalitional logit choice extends the logit rule from individuals to groups."},{"a":"n3","b":"h11","k":"bridge","sa":"N3.2","sb":"H11","why":"Assortative interaction is how biologists explain cooperation among relatives; Newton carries it to social settings."},{"a":"n3","b":"d06","k":"read","sa":"N3","sb":"DB06","why":"Assortativity and the evolution of cooperation."},{"a":"n8","b":"h13_1","k":"tool","sa":"N8 (software and simulations)","sb":"H13.1, footnote 3","why":"Sandholm drew the chapter's phase diagrams with the Dynamo software suite; Newton surveys simulation tools."},{"a":"n8","b":"h16","k":"read","sa":"N8 (distributed control)","sb":"H16","why":"Learning dynamics used to control engineered systems."},{"a":"n9","b":"h10","k":"read","sa":"N9","sb":"H10","why":"Evidence on which learning rules people follow."},{"a":"n5","b":"h13_10","k":"read","sa":"N5","sb":"H13.10.5","why":"Applications of evolutionary dynamics in economics and social science."},{"a":"n7","b":"h13_10","k":"read","sa":"N7 (continuous strategy sets)","sb":"H13.10.3","why":"Dynamics when people choose from a continuum, such as departure times."},{"a":"n6","b":"d26","k":"contrast","sa":"N6","sb":"DB26","why":"The Nash program derives cooperative solutions from rational play; the evolutionary Nash program derives them from adjustment."},{"a":"t11","b":"n6","k":"bridge","sa":"T11.3","sb":"N6","why":"Alternating-offer bargaining is the rational benchmark that evolutionary bargaining models compare against."},{"a":"n6","b":"h5","k":"contrast","sa":"N6 (TU and NTU matching)","sb":"H5","why":"Evolutionary matching versus coalition formation by farsighted groups."},{"a":"d14","b":"h6","k":"contrast","sa":"DB14","sb":"H6","why":"Two theories of equilibrium selection: private noisy signals versus noisy revision."},{"a":"d17","b":"h13_2","k":"contrast","sa":"DB17","sb":"H13.2, footnote 1","why":"Kalai's large games and Sandholm's population games both model many players; Sandholm explains how they differ."},{"a":"d37","b":"h13_8","k":"read","sa":"DB37","sb":"H13.8.2","why":"Supermodular games, then their behavior under perturbed best response dynamics."},{"a":"h13_8","b":"d34","k":"contrast","sa":"H13.8.3","sb":"DB34","why":"Equilibrium selection without noise (iterated p-dominance) versus selection by noise (stochastic stability)."},{"a":"d33","b":"s12","k":"read","sa":"DB33","sb":"S12.2.1","why":"The Shapley value in two treatments."},{"a":"d13","b":"s12","k":"read","sa":"DB13","sb":"S12.1","why":"Coalitional games with transferable utility."},{"a":"d01","b":"t11","k":"read","sa":"DB01","sb":"T11","why":"Bargaining theory in survey and textbook form."},{"a":"d30","b":"t10","k":"read","sa":"DB30","sb":"T10","why":"Repeated games and the folk theorem."},{"a":"d04","b":"t18","k":"read","sa":"DB04","sb":"T18","why":"Cheap talk in survey and textbook form."},{"a":"d22","b":"t14","k":"read","sa":"DB22","sb":"T14","why":"Mechanism design in survey and textbook form."},{"a":"d32","b":"t14","k":"read","sa":"DB32","sb":"T14.2","why":"The revelation principle."},{"a":"h14","b":"s4","k":"read","sa":"H14","sb":"S4.2.1","why":"The complexity of computing Nash equilibria."},{"a":"t13","b":"h7","k":"warm","sa":"T13","sb":"H7","why":"Textbook auctions before recent advances."},{"a":"t1","b":"h1","k":"contrast","sa":"T1.2","sb":"H1","why":"The rational choice paradigm against Binmore's critique of what rationality can mean."},{"a":"h12","b":"s13","k":"read","sa":"H12","sb":"S13","why":"Knowledge and belief from the economics and the logic side."},{"a":"h9","b":"s10","k":"read","sa":"H9","sb":"S10","why":"Algorithmic mechanism design."},{"a":"h8","b":"s11","k":"read","sa":"H8","sb":"S11.3","why":"Combinatorial auctions."},{"a":"h2","b":"s6","k":"read","sa":"H2","sb":"S6.2","why":"Stochastic and dynamic zero-sum games."},{"a":"t2","b":"h17","k":"contrast","sa":"T2.2","sb":"H17","why":"Expected utility and the models that relax it."},{"a":"n1","b":"d19","k":"read","sa":"N1.1","sb":"DB19","why":"Two framings of why the field moved beyond Nash equilibrium."}];
+const MAP=[{"name":"Game-theory foundations","side":"L","leaves":[["Games and payoffs",[["Normal form",[["t3","T3.1"],["s3","S3.2.2"],["d35","DB35"]]],["Expected payoffs",[["t2","T2.2"],["sA","S A.1–A.4"]]]]],["Nash equilibrium",[["Best response",[["t4","T4.3.1"],["s3","S3.3.2"]]],["Existence",[["t6","T6.4"],["d27","DB27"],["h13_2","H13.2.1"]]],["Refinements",[["d25","DB25"],["s3","S3.4.6"]]]]],["Mixed strategies",[["Indifference condition",[["t6","T6.2"],["d24","DB24"]]],["Mixed strategy as population share",[["t6","T6.1"],["h13_2","H13.2.1"]]],["Purification",[["d29","DB29"],["t12","T12.5"]]]]],["Dominance and rationality",[["Iterated dominance",[["t4","T4.2"],["h13_8","H13.8.1"]]],["Rationality versus adaptation",[["t4","T4.2.1"],["d19","DB19"],["h1","H1"]]]]]]},{"name":"Population games","side":"L","leaves":[["Populations and states",[["Definitions",[["h13_2","H13.2.1"],["p2","P2.1"]]],["Examples",[["h13_2","H13.2.2"],["p2","P2.2"]]],["Geometry of the simplex",[["h13_2","H13.2.3"],["p2a","P2.A"]]]]],["Potential games",[["Definition and examples",[["h13_6","H13.6.2–13.6.3"],["p3","P3.1"]]],["Equilibrium as optimum",[["h13_6","H13.6.4"]]],["Finite-player potential games",[["s6","S6.4.3"]]]]],["Contractive (stable) games",[["Definition",[["h13_7","H13.7.2"],["p3","P3.3"]]],["Equilibrium",[["h13_7","H13.7.4"]]]]],["Supermodular games",[["Strategic complements",[["h13_8","H13.8.2"],["d37","DB37"],["p3","P3.4"]]]]],["Many players",[["Large games",[["d17","DB17"]]],["Congestion",[["h13_2","H13.2.2"],["s6","S6.4"],["p2","P2.2.2"]]]]]]},{"name":"Evolutionary dynamics","side":"L","leaves":[["Revision protocols",[["Protocols",[["h13_3","H13.3.1"],["p4","P4.1"]]],["Information requirements",[["h13_3","H13.3.2"],["p5","P5.1"]]],["Mean dynamics",[["h13_3","H13.3.3"],["p4","P4.2"],["p4a","P4.A"]]],["Deterministic approximation",[["h13_3","H13.3.4"],["p10","P10.2"]]]]],["Imitative dynamics",[["Replicator dynamic",[["h13_5","H13.5.1"],["d07","DB07"],["s7","S7.7.1"],["p5","P5.4"]]],["Inflow-outflow symmetry",[["h13_5","H13.5.1.4"]]]]],["Best response dynamics",[["Best response dynamic",[["h13_5","H13.5.2.2"],["p6","P6.1"],["p6a","P6.A"]]],["Perturbed best response (logit)",[["h13_5","H13.5.2.3"],["p6","P6.2"],["p6c","P6.C"]]]]],["Comparison dynamics",[["Excess payoff (BNN)",[["h13_5","H13.5.3.1"],["p5","P5"]]],["Pairwise comparison (Smith)",[["h13_5","H13.5.3.2"],["p5","P5.6"]]]]],["Short overviews",[["Deterministic dynamics in brief",[["d07","DB07"]]],["Learning and evolution overview",[["d19","DB19"],["n1","N1"]]]]]]},{"name":"Stability and convergence","side":"L","leaves":[["Evolutionary stability",[["ESS",[["d21","DB21"],["h13_7","H13.7.1"],["s7","S7.7.2"],["p8","P8.3"]]],["ESS in biology",[["d12","DB12"],["h11","H11"]]]]],["Global convergence",[["In potential games",[["h13_6","H13.6.5"],["p7","P7.1"],["p7b","P7.B"]]],["In contractive games",[["h13_7","H13.7.5"],["p7","P7.2"]]],["In supermodular games",[["h13_8","H13.8.2"],["p7","P7.3"],["p7c","P7.C"]]]]],["Local stability",[["Strict equilibria",[["h13_6","H13.6.6"]]],["Linearization",[["p8","P8"],["p8c","P8.C"],["p8a","P8.A"]]]]],["Nonconvergence",[["Cycles and chaos",[["h13_9","H13.9.1"],["p9","P9.2–9.3"],["p9a","P9.A"]]],["Survival of dominated strategies",[["h13_9","H13.9.2"],["p9","P9.4"]]]]],["Deterministic selection",[["Iterated p-dominance",[["h13_8","H13.8.3"]]],["Global games",[["d14","DB14"]]]]]]},{"name":"Learning and behavior","side":"R","leaves":[["Heuristic learning",[["Adaptive heuristics",[["d18","DB18"],["h13_10","H13.10.2"]]],["Belief learning",[["d20","DB20"],["s7","S7.2"]]],["Reinforcement learning",[["s7","S7.4"],["n7","N7"],["sC","S C.2"]]]]],["Behavioral dynamics",[["Imitation",[["n7","N7"],["h13_5","H13.5.1"]]],["Best experienced payoff",[["n7","N7"]]],["Completely uncoupled",[["n7","N7"],["n9","N9"]]]]],["Behavioral game theory",[["Experiments and models",[["h10","H10"],["d03","DB03"]]],["Behavioral economics",[["d02","DB02"]]],["Psychological games",[["d28","DB28"]]]]],["Evidence",[["Empirics of dynamics",[["n9","N9"]]],["Errors in perturbed dynamics",[["n9","N9"],["h13_5","H13.5.2.3"]]]]],["Engineered learning",[["Distributed control",[["h16","H16"],["n8","N8"]]],["Calibration",[["h18","H18"]]]]]]},{"name":"Noise and conventions","side":"R","leaves":[["Stochastic stability",[["Perturbed dynamics",[["d34","DB34"],["h6","H6"],["n4","N4.2.1"]]],["Stationary distributions",[["p11","P11"],["p11a","P11.A"]]],["Small-noise limits",[["p12","P12"],["p12a","P12.A"]]]]],["Finite populations",[["Markov process",[["p10","P10.1"],["p10c","P10.C"]]],["Stochastic approximation",[["p12b","P12.B"],["h13_3","H13.3.4"]]]]],["Conventions",[["Coordination games",[["n4","N4.2.2"],["t5","T5.2.1"]]],["Risk dominance",[["p12","P12.3.6"],["d34","DB34"]]],["Communication and language",[["n4","N4.2.3"]]]]],["Evolution of traits",[["Level-k and foresight",[["n4","N4.1.2–4.1.3"],["t4","T4.3.5"]]],["Biases",[["n4","N4.1.5"]]],["Culture",[["n4","N4"]]]]],["Link to deterministic theory",[["From dynamics to stochastic stability",[["h13_10","H13.10.1"],["h6","H6"]]]]]]},{"name":"Networks and groups","side":"R","leaves":[["Games on networks",[["Network games",[["h3","H3"]]],["Graphical games",[["d15","DB15"],["s6","S6.5.2"]]],["Network formation",[["n3","N3.5"]]]]],["Collective agency",[["Coalitional stochastic stability",[["n2","N2.1.1"],["h6","H6"]]],["Coalitional logit choice",[["n2","N2.1.2"],["h13_5","H13.5.2.3"]]],["Coordination on networks",[["n2","N2.2.1"],["h3","H3"]]]]],["Assortativity",[["Assortativity and preferences",[["n3","N3.1"]]],["Evolution of assortativity",[["n3","N3.2"],["h11","H11"]]],["Cooperation",[["d06","DB06"],["n3","N3"]]]]],["Coalitions",[["Coalition formation",[["h5","H5"]]],["Coalitional form",[["d13","DB13"],["s12","S12.1"]]],["Shapley value",[["d33","DB33"],["s12","S12.2.1"]]]]],["Evolutionary Nash program",[["Bargaining",[["t11","T11"],["d01","DB01"]]],["Nash programme",[["d26","DB26"],["n6","N6"]]],["Matching",[["n6","N6"],["n2","N2.2.2"]]]]]]},{"name":"Bridges to behavior modeling","side":"R","bridge":true,"leaves":[["Logit choice and noise",[["Logit dynamic",[["h13_5","H13.5.2.3"],["p6","P6.2.3"]]],["Coalitional logit",[["n2","N2.1.2"]]]]],["Social learning",[["Imitating others",[["h13_5","H13.5.1"],["n7","N7"]]],["Learning from experience",[["d18","DB18"],["n7","N7"]]]]],["Norms and conventions",[["Emergent conventions",[["d34","DB34"],["s7","S7.7.3"]]],["Culture",[["n4","N4"]]]]],["Who interacts with whom",[["Networks",[["h3","H3"]]],["Assortative matching",[["n3","N3.3"]]]]],["Applications and evidence",[["Economic applications",[["n5","N5"],["h13_10","H13.10.5"]]],["Empirics",[["n9","N9"],["h10","H10"]]]]],["Methods",[["Software and simulation",[["n8","N8"],["h13_1","H13.1"]]],["From agents to equations",[["h13_3","H13.3.4"],["s7","S7.7.3"]]]]]]}];
+
+
+const byId={}; I.forEach(x=>byId[x.id]=x);
+const post={}; I.forEach(x=>post[x.id]=[]); I.forEach(x=>x.pre.forEach(p=>post[p].push(x.id)));
+const stageOf=n=>STAGES[n-1];
+const linksOf=id=>CONN.filter(c=>c.a===id||c.b===id);
+const KORDER=Object.keys(KINDS);
+const PHASES={home:"Home",camp:"Camp",after:"After camp",elective:"Elective"};
+const phaseOf=id=>PH[id].ph;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NS="http://www.w3.org/2000/svg";
+function sv(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+const $=id=>document.getElementById(id);
+const shortT=t=>t.replace(/^Ch\. 13(?: Population Games and Deterministic Evolutionary Dynamics)?, /,"").replace(/^Appendix [A-D]?:?\s*/,"");
+
+/* ---------- state ---------- */
+const STORE="gt-egt-route-map-v1";
+let state={done:[],mainOnly:false,books:Object.fromEntries(BOOK_ORDER.map(b=>[b,true])),notes:true,links:true,phase:"all"};
+try{const s=JSON.parse(localStorage.getItem(STORE)||"null");if(s&&typeof s==="object"){state=Object.assign(state,s);state.books=Object.assign(Object.fromEntries(BOOK_ORDER.map(b=>[b,true])),s.books||{})}}catch(e){}
+const done=new Set((state.done||[]).filter(id=>byId[id]));
+function save(){state.done=[...done];try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
+const visible=it=>state.books[it.b]&&(!state.mainOnly||it.m===1)&&(state.phase==="all"||phaseOf(it.id)===state.phase);
+let kindOn=Object.fromEntries(KORDER.map(k=>[k,true])),linkBook="all";
+
+function chip(id,extra){const it=byId[id];
+  return `<button type="button" class="chip${done.has(id)?" isdone":""}" data-open="${id}"><span class="dot ${it.m?"main":"supp"}"></span><span class="code c-${it.b}">${esc(it.code)}</span><span class="t">${esc(extra||shortT(it.t))}</span>${done.has(id)?'<span class="mono" aria-label="done">✓</span>':""}</button>`}
+const ktag=k=>`<span class="ktag k-${k}">${esc(KINDS[k].label)}</span>`;
+const phasePill=id=>{const p=PH[id];return `<span class="php ph-${p.ph}">${esc(p.slot)}</span>`};
+
+/* ---------- static header bits ---------- */
+function renderStatic(){
+  $("stripe").innerHTML=BOOK_ORDER.map(b=>`<i class="sw-${b}"></i>`).join("");
+  $("subline").textContent=`${BOOK_ORDER.length} sources merged by concept into ${STAGES.length} stages toward evolutionary game theory, with ${CONN.length} cross-source links. ${I.length} entries in total.`;
+  $("bookBtns").innerHTML=BOOK_ORDER.map(b=>`<button type="button" class="bk" data-book="${b}" aria-pressed="true"><span class="sw sw-${b}"></span>${esc(BOOKS[b].short)}</button>`).join("");
+  $("legend").innerHTML=BOOK_ORDER.map(b=>`<span><i class="swl sw-${b}"></i>${({T:"T",D:"DB",H:"H",P:"P",N:"N",S:"S"})[b]} · ${esc(BOOKS[b].full)}</span>`).join("")+
+    `<span><i class="dot main"></i>Main</span><span><i class="dot supp"></i>Supporting</span>`+Object.keys(PHASES).map(p=>`<span class="php ph-${p}">${PHASES[p]}</span>`).join("");
+  $("linkBook").innerHTML=`<option value="all">All sources</option>`+BOOK_ORDER.map(b=>`<option value="${b}">${esc(BOOKS[b].short)}</option>`).join("");
+  const n=k=>I.filter(x=>phaseOf(x.id)===k).length;
+  const sc=[
+   `Covers six sources and ${I.length} entries: Tadelis (19 chapters), Durlauf &amp; Blume (all 37 entries), Handbook vol. 4 (17 chapters, with chapter 13 split into its 10 sections), Sandholm's book (12 chapters and 21 appendices), Newton's survey (10 sections) and Shoham &amp; Leyton-Brown (14 chapters and 4 appendices).`,
+   `Phases: ${n("home")} entries at home (6 required, 4 optional), ${n("camp")} at the camp, ${n("after")} in the after-camp program (4 thematic groups plus a shared kickoff and closing), and ${n("elective")} electives.`,
+   `Main marks the ${I.filter(x=>x.m).length}-entry core track toward evolutionary game theory: the required home chapters, the camp's core readings and each after-camp session's main reading. Supporting marks companions, optional readings and electives.`,
+   `Levels (basic, upper basic, intermediate, advanced) are a planning estimate for a lab of PhD students new to game theory.`,
+   `The camp runs 18 effective hours: 3 days of 6 hours, nine 2-hour blocks, 20 presenter slots. Presenter names, dates and clock times stay blank for the organizers to fill in the master sheet.`,
+   `Cross-source links come from comparing tables of contents and section titles, plus the text of Handbook chapter 13. Each link connects entries from two different sources. Prerequisite arrows show dependencies only.`,
+   `Excludes: exercises, reading-time estimates, the Handbook's other volumes, Nisan et al.'s Algorithmic Game Theory, and the reference lists of each source. Subsection numbers for Newton §5 to §10 are not given because the survey's table of contents does not number them.`,
+   `Progress saves in your own browser, separately from the earlier route maps. Each lab member keeps a separate record; the master sheet's progress tab supports a shared one.`];
+  $("scopeList").innerHTML=sc.map(x=>`<li>${x}</li>`).join("");
+}
+
+/* ---------- learning path ---------- */
+function renderPath(){
+  $("pathList").innerHTML=STAGES.map(s=>{
+    const items=I.filter(x=>x.st===s.n);
+    const rows=items.map(it=>{const n=linksOf(it.id).length;return `
+      <li class="row" data-row="${it.id}">
+        <div class="row-main">
+          <input type="checkbox" id="cb-${it.id}" data-done="${it.id}" aria-label="Mark ${esc(it.code)} done">
+          <span class="dot ${it.m?"main":"supp"}" aria-hidden="true"></span>
+          <button type="button" class="open" data-open="${it.id}"><span class="code c-${it.b}">${esc(it.code)}</span><span class="ttl">${esc(it.t)}</span><span class="xc">${esc(it.lvl)}${n?` · ${n} ${n===1?"link":"links"}`:""}</span></button>
+          <span class="pills">${phasePill(it.id)}<span class="pill ${it.m?"main":"supp"}">${it.m?"Main":"Supporting"}</span></span>
+        </div>
+        <p class="note">${esc(it.note)}</p>
+      </li>`}).join("");
+    return `<section class="stage" id="stage-${s.n}">
+      <span class="station" data-station="${s.n}">${s.n}</span>
+      <p class="eyebrow" data-count="${s.n}">Stage ${s.n}</p>
+      <h2>${esc(s.title)}</h2>
+      <div class="trio">
+        <div class="analogy"><h3>Analogy</h3><p>${esc(s.analogy)}</p></div>
+        <div><h3>What you learn</h3><p>${esc(s.goal)}</p></div>
+        <div><h3>Link to EGT and behavior modeling</h3><p>${esc(s.link)}</p></div>
+      </div>
+      <ul class="items">${rows}<li class="empty" data-empty="${s.n}" hidden>No entries match the current filters in this stage.</li></ul>
+    </section>`}).join("");
+}
+
+/* ---------- camp plan ---------- */
+function renderPlan(){
+  const req=HOME.filter(h=>h.req),opt=HOME.filter(h=>!h.req);
+  const hrow=h=>`<div class="hrow">${chip(h.id)}<span class="fx">${esc(h.focus)}</span></div>`;
+  const home=`<div class="pcol ph-home"><h3>Before the camp</h3><p class="lead">Everyone reads at home. Required chapters build the game theory the camp assumes.</p>
+    <h4>Required<span class="hsum">${req.length}</span></h4>${req.map(hrow).join("")}
+    <h4>Optional, if needed<span class="hsum">${opt.length}</span></h4>${opt.map(hrow).join("")}</div>`;
+  let total=0,slots=0;
+  const days=CAMP.map(d=>{const hs=d.blocks.reduce((a,b)=>a+b.h,0);total+=hs;
+    return `<div class="day"><h4>Day ${d.day} · ${esc(d.title)}<span class="hsum">${hs} h</span></h4>`+d.blocks.map(b=>{
+      slots+=b.slots.length;
+      const tl=[b.opening?`${b.opening} min opening`:"",...b.slots.map(s=>`${s.p} ${s.min} min`),`${b.disc} min discussion`,b.wrap?`${b.wrap} min wrap-up`:""].filter(Boolean).join(" · ");
+      return `<div class="blk"><div class="blk-h"><b>${esc(b.b)} · ${esc(b.title)}</b><span class="mono">${b.h} h</span></div>`+
+        b.slots.map(s=>`<div class="slot"><span class="pid">${esc(s.p)}</span><div><div class="chips">${s.refs.map(([id,sec])=>chip(id,sec)).join("")}</div><p class="fx">${esc(s.focus)}</p></div></div>`).join("")+
+        `<p class="tmline">${esc(tl)}</p><p class="prompt"><b>Discuss:</b> ${esc(b.prompt)}</p>${b.wrapText?`<p class="prompt"><b>Wrap-up:</b> ${esc(b.wrapText)}</p>`:""}</div>`}).join("")+`</div>`}).join("");
+  const camp=`<div class="pcol ph-camp"><h3>At the camp</h3><p class="lead">${total} effective hours, ${CAMP.reduce((a,d)=>a+d.blocks.length,0)} blocks, ${slots} presenter slots (P01 to P${String(slots).padStart(2,"0")}). Each presenter covers the listed sections; the discussion prompt closes the block.</p><div class="days">${days}</div></div>`;
+  $("planTop").innerHTML=home+camp;
+  const sess=(g,se)=>`<div class="sesh"><span class="sn">${g.g==="ALL"?esc(se.label):`${esc(g.g)}-${se.n}`}</span><div class="chips">${se.main.map(id=>chip(id)).join("")}</div>${se.with.length?`<div class="chips">${se.with.map(id=>chip(id)).join("")}</div>`:""}<p class="fx">${esc(se.focus)}</p></div>`;
+  const shared=GROUPS.find(g=>g.g==="ALL"),grs=GROUPS.filter(g=>g.g!=="ALL");
+  const el=I.filter(x=>phaseOf(x.id)==="elective");
+  $("planAfter").innerHTML=`<div class="pcol ph-after"><h3>After the camp</h3><p class="lead">Sporadic 2 to 3 hour sessions. Each group runs its sessions in order; the first chip in a session is the main reading, the second row lists companions.</p>
+    <div class="shared">${shared.sessions.map(se=>`<div class="gcol"><h5>${esc(se.label)} · all groups</h5>${sess(shared,se)}</div>`).join("")}</div>
+    <div class="groups">${grs.map(g=>`<div class="gcol"><h5>${esc(g.g)} · ${esc(g.name)}</h5><p class="gd">${esc(g.desc)} ${g.sessions.length} sessions.</p>${g.sessions.map(se=>sess(g,se)).join("")}</div>`).join("")}</div>
+    <h4>Electives<span class="hsum">${el.length}</span></h4><div class="elect">${el.map(x=>chip(x.id)).join("")}</div></div>`;
+}
+
+/* ---------- prerequisite graph ---------- */
+const gpos={},gnodes={},gedges=[],glinks=[];let selected=null;
+const KLINE={read:"",warm:"",contrast:"",bridge:"solid",example:"dotted",tool:""};
+function buildGraph(){
+  const svg=$("graphSvg");
+  const colW=196,nodeW=172,nodeH=30,gap=10,top=70,left=14,CH=16;
+  let ci=0;const heads=[];
+  STAGES.forEach(s=>{const items=I.filter(x=>x.st===s.n);const ncol=Math.max(1,Math.ceil(items.length/CH));
+    heads.push({s,c:ci,n:ncol});items.forEach((it,k)=>{const c=ci+Math.floor(k/CH),r=k%CH;gpos[it.id]={x:left+c*colW,y:top+r*(nodeH+gap),c}});ci+=ncol});
+  const W=left+(ci-1)*colW+nodeW+40,H=top+CH*(nodeH+gap)+14;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("width",W);svg.setAttribute("height",H);
+  const defs=sv("defs",{},svg);
+  [["arr","arrow"],["arrT","arrow-t"],["arrP","arrow-p"],["arrW","arrow-w"]].forEach(([id,cls])=>{
+    const m=sv("marker",{id,viewBox:"0 0 8 8",refX:"7",refY:"4",markerWidth:"6",markerHeight:"6",orient:"auto-start-reverse"},defs);
+    sv("path",{d:"M0,0 L8,4 L0,8 z",class:cls},m)});
+  heads.forEach(h=>{const x=left+h.c*colW;
+    const t1=sv("text",{x,y:22,class:"g-stage"},svg);t1.textContent="STAGE "+h.s.n;
+    const lim=Math.floor((h.n*colW-20)/7);
+    const t2=sv("text",{x,y:40,class:"g-stitle"},svg);t2.textContent=h.s.title.length>lim?h.s.title.slice(0,lim-1)+"…":h.s.title;});
+  const eg=sv("g",{},svg),xg=sv("g",{},svg),ng=sv("g",{},svg);
+  I.forEach(b=>b.pre.forEach(a=>{
+    const A=gpos[a],B=gpos[b.id];let d;
+    const y1=A.y+nodeH/2,y2=B.y+nodeH/2;
+    if(A.c<B.c){const x1=A.x+nodeW,x2=B.x-1,dx=Math.max(26,(x2-x1)/2);d=`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`}
+    else if(A.c===B.c){const x1=A.x+nodeW,x2=B.x+nodeW+1,bu=12+Math.abs(y2-y1)*.06;d=`M${x1},${y1} C${x1+bu},${y1} ${x2+bu},${y2} ${x2},${y2}`}
+    else{const x1=A.x,x2=B.x+nodeW+1,bu=20;d=`M${x1},${y1} C${x1-bu},${y1} ${x2+bu},${y2} ${x2},${y2}`}
+    gedges.push({a,b:b.id,el:sv("path",{d,class:"edge"},eg)});
+  }));
+  CONN.forEach(c=>{
+    const A=gpos[c.a],B=gpos[c.b];let d,rev=false;
+    if(A.c===B.c){const ya=A.y+nodeH/2,yb=B.y+nodeH/2,bu=16+Math.abs(yb-ya)*.08;d=`M${A.x},${ya} C${A.x-bu},${ya} ${B.x-bu},${yb} ${B.x},${yb}`}
+    else{let L=A,R=B;if(A.c>B.c){L=B;R=A;rev=true}
+      const x1=L.x+nodeW,y1=L.y+nodeH/2,x2=R.x,y2=R.y+nodeH/2,bow=24+(x2-x1)*.04;
+      const cy=Math.max(50,Math.min(y1,y2)-bow);d=`M${x1},${y1} Q${(x1+x2)/2},${cy} ${x2},${y2}`}
+    const attrs={d,class:`xl k-${c.k}`};
+    if(c.k==="warm"){if(rev)attrs["marker-start"]="url(#arrW)";else attrs["marker-end"]="url(#arrW)"}
+    const el=sv("path",attrs,xg);
+    const tt=sv("title",{},el);tt.textContent=`${KINDS[c.k].label}: ${byId[c.a].code} ${c.sa} ${c.k==="warm"?"→":"↔"} ${byId[c.b].code} ${c.sb}`;
+    glinks.push({c,el});
+  });
+  I.forEach(it=>{
+    const p=gpos[it.id];
+    const g=sv("g",{transform:`translate(${p.x},${p.y})`,class:"gnode",tabindex:"0",role:"button","aria-label":`${it.code} ${it.t}`},ng);
+    sv("rect",{width:nodeW,height:nodeH,rx:"4",class:"nb "+(it.m?"main":"supp")},g);
+    const cw=it.code.length*7.1+8;
+    const c=sv("text",{x:"8",y:"19.5",class:"nc bk-"+it.b},g);c.textContent=it.code;
+    const maxc=Math.floor((nodeW-cw-30)/6.1);
+    const short=shortT(it.t).replace(/^§[\d.]+ /,"");
+    const t=sv("text",{x:8+cw,y:"19.5",class:"nt"},g);t.textContent=short.length>maxc?short.slice(0,maxc-1)+"…":short;
+    sv("circle",{cx:nodeW-11,cy:nodeH/2,r:"4.5",class:"ns"},g);
+    const tt=sv("title",{},g);tt.textContent=`${it.code} · ${it.t}`;
+    g.addEventListener("click",()=>selectNode(it.id));
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectNode(it.id)}});
+    gnodes[it.id]=g;
+  });
+  $("gLegend").innerHTML=KORDER.map(k=>`<span class="k-${k}"><i class="kline ${KLINE[k]}"></i>${esc(KINDS[k].label)}</span>`).join("")+`<span><i class="kline" style="--k:var(--muted);border-top-style:solid"></i>Prerequisite</span>`;
+}
+function closure(id,map){const out=new Set,st=[...map(id)];while(st.length){const x=st.pop();if(!out.has(x)){out.add(x);st.push(...map(x))}}return out}
+function selectNode(id){
+  selected=id;
+  const anc=id?closure(id,x=>byId[x].pre):new Set,desc=id?closure(id,x=>post[x]):new Set;
+  const partners=new Set(id?linksOf(id).map(c=>c.a===id?c.b:c.a):[]);
+  I.forEach(it=>{const g=gnodes[it.id];
+    g.classList.toggle("sel",it.id===id);g.classList.toggle("anc",anc.has(it.id));g.classList.toggle("desc",desc.has(it.id));
+    g.classList.toggle("xlk",partners.has(it.id)&&!anc.has(it.id)&&!desc.has(it.id));
+    g.classList.toggle("dim",!!id&&it.id!==id&&!anc.has(it.id)&&!desc.has(it.id)&&!partners.has(it.id))});
+  gedges.forEach(e=>{
+    const ha=id&&(e.b===id||anc.has(e.b))&&anc.has(e.a);
+    const hd=id&&(e.a===id||desc.has(e.a))&&desc.has(e.b);
+    e.el.classList.toggle("hl-a",!!ha);e.el.classList.toggle("hl-d",!!hd&&!ha);e.el.classList.toggle("dim",!!id&&!ha&&!hd)});
+  glinks.forEach(({c,el})=>{const on=!!id&&(c.a===id||c.b===id);el.classList.toggle("on",on);el.classList.toggle("off",!!id&&!on)});
+  const bar=$("infobar");
+  if(!id){bar.innerHTML=`<span class="txt">Select any entry to trace its prerequisites, what it unlocks and its cross-source partners.</span>`;return}
+  const it=byId[id];
+  const ancDone=[...anc].filter(x=>done.has(x)).length;
+  bar.innerHTML=`<span class="txt"><b class="mono c-${it.b}">${esc(it.code)}</b> ${esc(shortT(it.t))} · needs ${anc.size} earlier ${anc.size===1?"entry":"entries"} (${ancDone} done) · unlocks ${desc.size} · ${partners.size} cross-source ${partners.size===1?"partner":"partners"}</span>
+    <span class="btns"><button type="button" class="btn" data-open="${id}">Details</button><button type="button" class="btn ghost" id="clearSel">Clear</button></span>`;
+  $("clearSel").onclick=()=>selectNode(null);
+}
+
+/* ---------- mind map ---------- */
+const leaves=[],subs=[];let selMap=null,mapCentered=false;
+function buildMap(){
+  const svg=$("mapSvg");
+  const subH=25,leafGap=12,brGap=30,pad=34;
+  const L=MAP.filter(b=>b.side==="L"),R=MAP.filter(b=>b.side==="R");
+  function layout(list){let y=pad;list.forEach(br=>{
+      br._lv=br.leaves.map(([label,sl])=>{const ys=sl.map((_,i)=>y+i*subH+subH/2);y+=sl.length*subH+leafGap;return {label,sl,ys,y:(ys[0]+ys[ys.length-1])/2}});
+      y+=brGap-leafGap;br._y=(br._lv[0].y+br._lv[br._lv.length-1].y)/2});return y-brGap+pad}
+  const hL=layout(L),hR=layout(R),H=Math.max(hL,hR);
+  [[L,hL],[R,hR]].forEach(([list,h])=>{const off=(H-h)/2;list.forEach(br=>{br._y+=off;br._lv.forEach(lf=>{lf.y+=off;lf.ys=lf.ys.map(v=>v+off)})})});
+  const W=2360,cx=W/2,cy=H/2;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("width",W);svg.setAttribute("height",H);
+  const lg=sv("g",{},svg),pg=sv("g",{},svg),fg=sv("g",{},svg);
+  const BX=250,LX=420,SX=740;
+  function side(list,dir){
+    const anchor=dir>0?"start":"end";
+    list.forEach(br=>{
+      const pw=br.name.length*7.6+30,bx=cx+dir*BX,by=br._y;
+      const x0=cx+dir*74,x1=bx-dir*pw/2;
+      sv("path",{d:`M${x0},${cy} C${(x0+x1)/2},${cy} ${(x0+x1)/2},${by} ${x1},${by}`,class:"mm-link b"},lg);
+      sv("rect",{x:bx-pw/2,y:by-16,width:pw,height:32,rx:"16",class:"mm-pill"+(br.bridge?" bridge":"")},pg);
+      const pt=sv("text",{x:bx,y:by+5,"text-anchor":"middle",class:"mm-ptext"+(br.bridge?" bridge":"")},pg);pt.textContent=br.name;
+      br._lv.forEach(lf=>{
+        const lx=cx+dir*LX,sx0=bx+dir*pw/2;
+        sv("path",{d:`M${sx0},${by} C${(sx0+lx)/2},${by} ${(sx0+lx)/2},${lf.y} ${lx-dir*7},${lf.y}`,class:"mm-link l"},lg);
+        const ids=[...new Set(lf.sl.flatMap(s=>s[1].map(r=>r[0])))];
+        const g=sv("g",{class:"mm-leaf",tabindex:"0",role:"button","aria-label":`${lf.label}, ${ids.length} entries`},fg);
+        sv("circle",{cx:lx,cy:lf.y,r:"7",class:"ldbg"},g);
+        const dot=sv("circle",{cx:lx,cy:lf.y,r:"7",class:"ld","fill-opacity":"0"},g);
+        const tx=sv("text",{x:lx+dir*14,y:lf.y+4.5,"text-anchor":anchor},g);
+        const a=sv("tspan",{},tx);a.textContent=lf.label+"  ";
+        const cnt=sv("tspan",{class:"cnt"},tx);
+        const leaf={type:"leaf",label:lf.label,branch:br.name,ids,sl:lf.sl,g,dot,cnt};leaves.push(leaf);
+        g.addEventListener("click",()=>showConcept(leaf));
+        g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showConcept(leaf)}});
+        const tw=(lf.label.length+5)*7.4+14,lx2=lx+dir*(14+tw);
+        lf.sl.forEach(([slabel,refs],i)=>{
+          const sy=lf.ys[i],sx=cx+dir*SX;
+          sv("path",{d:`M${lx2},${lf.y} C${(lx2+sx)/2},${lf.y} ${(lx2+sx)/2},${sy} ${sx-dir*6},${sy}`,class:"mm-link"},lg);
+          const sids=[...new Set(refs.map(r=>r[0]))];
+          const xl=CONN.filter(c=>sids.includes(c.a)&&sids.includes(c.b)).length;
+          const sg=sv("g",{class:"mm-sub",tabindex:"0",role:"button","aria-label":`${slabel}: ${refs.map(r=>r[1]).join(", ")}`},fg);
+          sv("circle",{cx:sx,cy:sy,r:"5",class:"ldbg"},sg);
+          const sd=sv("circle",{cx:sx,cy:sy,r:"5",class:"ld","fill-opacity":"0"},sg);
+          const st=sv("text",{x:sx+dir*11,y:sy+4,"text-anchor":anchor},sg);
+          const t1=sv("tspan",{},st);t1.textContent=slabel+"   ";
+          const t2=sv("tspan",{class:"refs"},st);t2.textContent=refs.map(r=>r[1]).join(" · ");
+          if(xl){const ts=sv("tspan",{class:"refs xbadge"},st);ts.textContent=`  ⇄${xl}`}
+          const sub={type:"sub",label:slabel,leaf:lf.label,branch:br.name,refs,ids:sids,g:sg,dot:sd};subs.push(sub);
+          sg.addEventListener("click",()=>showConcept(sub));
+          sg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showConcept(sub)}});
+        });
+      });
+    });
+  }
+  side(L,-1);side(R,1);
+  sv("circle",{cx,cy,r:"74",class:"mm-center"},pg);
+  ["Evolutionary","game theory"].forEach((w,i)=>{const t=sv("text",{x:cx,y:cy-4+i*19,"text-anchor":"middle",class:"mm-ctext"},pg);t.textContent=w});
+}
+function linksInside(ids){return CONN.filter(c=>ids.includes(c.a)&&ids.includes(c.b))}
+function linkItems(list){return list.map(c=>`<div class="xitem k-${c.k}">${ktag(c.k)}<div class="secs">${esc(c.sa)} ${c.k==="warm"?"→":"↔"} ${esc(c.sb)}</div><p>${esc(c.why)}</p></div>`).join("")}
+function showConcept(node){
+  selMap=node;[...leaves,...subs].forEach(n=>n.g.classList.toggle("sel",n===node));
+  const n=node.ids.filter(x=>done.has(x)).length;
+  let html;
+  if(node.type==="leaf"){
+    html=`<p class="eyebrow">${esc(node.branch)} · ${n} of ${node.ids.length} entries done</p><h3>${esc(node.label)}</h3>
+      <div>${node.sl.map(([sl,refs],i)=>`<div class="subrow"><button type="button" class="sl" data-sub="${esc(node.label)}|${i}">${esc(sl)}</button><div class="chips">${refs.map(([id,sec])=>chip(id,sec)).join("")}</div></div>`).join("")}</div>`;
+  }else{
+    html=`<p class="eyebrow">${esc(node.branch)} › ${esc(node.leaf)} · ${n} of ${node.ids.length} entries done</p><h3>${esc(node.label)}</h3>
+      <div class="secrows">${node.refs.map(([id,sec])=>`<div class="secrow"><span class="sec c-${byId[id].b}">${esc(sec)}</span>${chip(id)}</div>`).join("")}</div>`;
+  }
+  const xl=linksInside(node.ids);
+  if(xl.length)html+=`<h4>Cross-source links inside this ${node.type==="leaf"?"concept":"sub-concept"}</h4><div class="xlist">${linkItems(xl)}</div>`;
+  $("conceptPanel").innerHTML=html;
+}
+
+/* ---------- links view ---------- */
+function renderConnections(){
+  $("kCards").innerHTML=KORDER.map(k=>{const n=CONN.filter(c=>c.k===k).length;
+    return `<button type="button" class="kcard k-${k}" data-kind="${k}" aria-pressed="${kindOn[k]}"><span class="kh"><span class="kn">${esc(KINDS[k].label)}</span><span class="kc">${n}</span></span><span class="kd">${esc(KINDS[k].desc)}</span></button>`}).join("");
+  const list=CONN.filter(c=>kindOn[c.k]&&(linkBook==="all"||byId[c.a].b===linkBook||byId[c.b].b===linkBook)&&(state.phase==="all"||phaseOf(c.a)===state.phase||phaseOf(c.b)===state.phase))
+    .sort((x,y)=>KORDER.indexOf(x.k)-KORDER.indexOf(y.k)||byId[x.a].st-byId[y.a].st);
+  $("cCount").textContent=`${list.length} shown`;
+  $("cList").innerHTML=list.length?list.map(c=>`<li class="citem k-${c.k}"><div>${ktag(c.k)}</div><div>
+    <div class="pair">${chip(c.a)}<span class="arrowtxt" aria-label="${c.k==="warm"?"then":"with"}">${c.k==="warm"?"→":"↔"}</span>${chip(c.b)}</div>
+    <div class="secs">${esc(c.sa)} ${c.k==="warm"?"→":"↔"} ${esc(c.sb)}</div><p>${esc(c.why)}</p></div></li>`).join("")
+    :`<li class="empty">No links match. Turn on another kind or source.</li>`;
+}
+
+/* ---------- drawer ---------- */
+let drawerId=null,lastFocus=null;
+function openDrawer(id){
+  const it=byId[id];if(!it)return;drawerId=id;
+  if(!$("drawer").contains(document.activeElement))lastFocus=document.activeElement;
+  const s=stageOf(it.st);
+  $("drCode").innerHTML=`<span class="c-${it.b}">${esc(it.code)}</span>`;
+  $("drTitle").textContent=it.t;
+  $("drBook").textContent=BOOKS[it.b].full+(it.au&&it.b!=="P"&&it.b!=="N"?` · ${it.au}`:"")+(it.pg?` · pp. ${it.pg}`:"");
+  $("drMeta").innerHTML=`<span class="pill ${it.m?"main":"supp"}">${it.m?"Main":"Supporting"}</span>${phasePill(id)}<span>${esc(it.lvl)}</span><span>Stage ${s.n} · ${esc(s.title)}</span>`;
+  $("drNote").textContent=it.note;
+  $("drRead").textContent=it.read;
+  const xl=linksOf(id);
+  $("drLinks").innerHTML=xl.length?xl.map(c=>{const other=c.a===id?c.b:c.a,mine=c.a===id?c.sa:c.sb,theirs=c.a===id?c.sb:c.sa;
+    const dir=c.k==="warm"?(c.a===id?"Read this first, then":"Read first:"):"Pairs with";
+    return `<div class="xitem k-${c.k}">${ktag(c.k)}<div class="secs">${esc(mine)} · ${dir} ${esc(theirs)}</div><div class="chips">${chip(other)}</div><p style="margin-top:6px">${esc(c.why)}</p></div>`}).join("")
+    :'<span class="none">No cross-source link for this entry.</span>';
+  $("drPre").innerHTML=it.pre.length?it.pre.map(x=>chip(x)).join(""):'<span class="none">None. You can start here.</span>';
+  $("drPost").innerHTML=post[id].length?post[id].map(x=>chip(x)).join(""):'<span class="none">No later entry depends on this one directly.</span>';
+  $("drDone").checked=done.has(id);
+  const d=$("drawer");d.hidden=false;d.scrollTop=0;
+  $("drClose").focus();
+}
+function closeDrawer(){$("drawer").hidden=true;drawerId=null;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+
+/* ---------- refresh ---------- */
+function setDone(id,val){if(val)done.add(id);else done.delete(id);save();refresh()}
+function refresh(){
+  const all=I.length,mainAll=I.filter(x=>x.m).length;
+  const dAll=done.size,dMain=I.filter(x=>x.m&&done.has(x.id)).length;
+  $("pAll").textContent=`${dAll} / ${all}`;$("pMain").textContent=`${dMain} / ${mainAll}`;
+  $("bAll").style.width=(dAll/all*100)+"%";$("bMain").style.width=(dMain/mainAll*100)+"%";
+  I.forEach(it=>{
+    const cb=$("cb-"+it.id);if(cb)cb.checked=done.has(it.id);
+    const row=document.querySelector(`[data-row="${it.id}"]`);
+    if(row){row.classList.toggle("done",done.has(it.id));row.hidden=!visible(it)}
+    const g=gnodes[it.id];if(g){g.classList.toggle("done",done.has(it.id));g.classList.toggle("filtered",!visible(it))}
+  });
+  STAGES.forEach(s=>{
+    const items=I.filter(x=>x.st===s.n),n=items.filter(x=>done.has(x.id)).length,m=items.filter(x=>x.m).length;
+    document.querySelector(`[data-station="${s.n}"]`).classList.toggle("full",n===items.length);
+    document.querySelector(`[data-count="${s.n}"]`).textContent=`Stage ${s.n} · ${s.lvl} · ${items.length} entries · ${m} main · ${n} done`;
+    document.querySelector(`[data-empty="${s.n}"]`).hidden=items.some(visible);
+  });
+  const pf=id=>state.phase==="all"||phaseOf(id)===state.phase;
+  leaves.forEach(l=>{const n=l.ids.filter(x=>done.has(x)).length;l.dot.setAttribute("fill-opacity",(n/l.ids.length).toFixed(2));l.cnt.textContent=`${n}/${l.ids.length}`;l.g.classList.toggle("phase-off",!l.ids.some(pf))});
+  subs.forEach(s=>{const n=s.ids.filter(x=>done.has(x)).length;s.dot.setAttribute("fill-opacity",(n/s.ids.length).toFixed(2));s.g.classList.toggle("phase-off",!s.ids.some(pf))});
+  if(selMap)showConcept(selMap);
+  if(selected!==null)selectNode(selected);
+  if(drawerId)$("drDone").checked=done.has(drawerId);
+  document.body.classList.toggle("show-notes",state.notes);
+  $("fNotes").checked=state.notes;$("gLinks").checked=state.links;
+  $("graphSvg").classList.toggle("hide-links",!state.links);
+  $("fAll").setAttribute("aria-pressed",String(!state.mainOnly));$("fMain").setAttribute("aria-pressed",String(state.mainOnly));
+  document.querySelectorAll(".bk").forEach(b=>b.setAttribute("aria-pressed",String(!!state.books[b.dataset.book])));
+  document.querySelectorAll("#phaseSeg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.phase===state.phase)));
+  renderConnections();renderPlan();
+}
+
+/* ---------- routing ---------- */
+const VIEWS=["camp","path","mindmap","graph","links"];
+function route(){
+  let v=(location.hash||"#camp").slice(1);if(!VIEWS.includes(v))v="camp";
+  VIEWS.forEach(x=>{$("view-"+x).hidden=x!==v});
+  document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-selected",String(a.dataset.view===v)));
+  if(v==="mindmap"&&!mapCentered){const f=$("mapFrame");
+    requestAnimationFrame(()=>{f.scrollLeft=Math.max(0,(f.scrollWidth-f.clientWidth)/2);f.scrollTop=Math.max(0,(f.scrollHeight-f.clientHeight)/2);mapCentered=true})}
+}
+
+/* ---------- wire up ---------- */
+renderStatic();renderPath();buildGraph();buildMap();
+document.addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.done;if(id)setDone(id,e.target.checked)});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-open]");if(b){openDrawer(b.dataset.open);return}
+  const k=e.target.closest("[data-kind]");if(k){kindOn[k.dataset.kind]=!kindOn[k.dataset.kind];renderConnections();return}
+  const ph=e.target.closest("[data-phase]");if(ph){state.phase=ph.dataset.phase;save();refresh();return}
+  const bk=e.target.closest("[data-book]");if(bk){const key=bk.dataset.book;const on=Object.values(state.books).filter(Boolean).length;
+    if(state.books[key]&&on===1)return;state.books[key]=!state.books[key];save();refresh();return}
+  const s=e.target.closest("[data-sub]");if(s){const [lab,i]=s.dataset.sub.split("|");const sub=subs.filter(x=>x.leaf===lab)[+i];if(sub)showConcept(sub)}
+});
+$("linkBook").addEventListener("change",e=>{linkBook=e.target.value;renderConnections()});
+$("drDone").addEventListener("change",e=>{if(drawerId)setDone(drawerId,e.target.checked)});
+$("drClose").addEventListener("click",closeDrawer);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("drawer").hidden)closeDrawer()});
+$("fAll").addEventListener("click",()=>{state.mainOnly=false;save();refresh()});
+$("fMain").addEventListener("click",()=>{state.mainOnly=true;save();refresh()});
+$("fNotes").addEventListener("change",e=>{state.notes=e.target.checked;save();refresh()});
+$("gLinks").addEventListener("change",e=>{state.links=e.target.checked;save();refresh()});
+let resetArmed=null;
+$("resetBtn").addEventListener("click",e=>{
+  const btn=e.currentTarget,msg=$("resetMsg");
+  if(!resetArmed){btn.textContent="Confirm reset";msg.textContent="This clears every check mark in this browser.";
+    resetArmed=setTimeout(()=>{btn.textContent="Reset my progress";msg.textContent="";resetArmed=null},5000);return}
+  clearTimeout(resetArmed);resetArmed=null;done.clear();save();refresh();btn.textContent="Reset my progress";msg.textContent="Progress cleared.";
+});
+window.addEventListener("hashchange",route);
+route();
+selectNode("h13_5");
+showConcept(subs.find(s=>s.label==="Replicator dynamic")||subs[0]);
+refresh();
+</script>
+</body></html>

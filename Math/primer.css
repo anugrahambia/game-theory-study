@@ -1,0 +1,11 @@
+/* extra block types for the math primer (Indonesian only) */
+.kon { border-left-color:var(--teal); } .kon::before { content:"KONSEP"; color:var(--teal); }
+.cth { border-left-color:var(--blu); } .cth::before { content:"CONTOH · " attr(data-n); color:var(--blu); }
+.pakai { border-left-color:var(--pur); background:var(--qbg); } .pakai::before { content:"DIPAKAI DI"; color:var(--pur); }
+.coba { border-left-color:#e98bb5; } .coba::before { content:"COBA SENDIRI (jawaban di bawah)"; color:#e98bb5; }
+.awas { border-left-color:var(--red); } .awas::before { content:"HATI-HATI"; color:var(--red); }
+.m::before { content:"LANGKAH " counter(step) !important; }
+.pakai ul { margin:4px 0 0 18px; padding:0; } .pakai li { margin:2px 0; }
+details.jaw { margin-top:5px; font-size:14px; } details.jaw summary { cursor:pointer; color:var(--acc); }
+.toc td:first-child { white-space:nowrap; color:var(--acc); font-weight:700; }
+.toc td { vertical-align:top; font-size:14px; }

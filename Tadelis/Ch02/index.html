@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tadelis Ch. 2: Introducing Uncertainty and Time (step-by-step reader)</title>
+<link rel="stylesheet" href="../lib/katex.min.css">
+<link rel="stylesheet" href="../lib/deck.css">
+<script defer src="../lib/katex.min.js"></script>
+<script defer src="../lib/contrib/auto-render.min.js"></script>
+<script>try{const t=localStorage.getItem("tadelis-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<div id="err"></div>
+<div id="tl"></div>
+
+<!-- ======================= START ======================= -->
+<section class="scr" id="s-title" data-part="Start" data-t="How to read this deck">
+  <span class="ref"><b>Chapter 2: Introducing Uncertainty and Time</b> · book pp. 14–33 · PDF pp. 21–40 · <i>Steven Tadelis_Game Theory and Introduction Chapter 1-6.pdf</i> (PDF page = book page + 7)</span>
+  <h1>Chapter 2, read with you step by step</h1>
+  <p>This deck walks through the chapter <b>paragraph by paragraph, in the book's order</b>. Each screen is one connected piece of the story. Press <b>→</b> and the next piece appears; the figure on the right changes with it.</p>
+  <div class="cols">
+    <div>
+      <h3>Four kinds of blocks</h3>
+      <div class="b on verb" data-p="book p. 14">Exact words from the book (only page numbers and maths symbols retyped).</div>
+      <div class="b on simp" data-p="book p. 14">The book's paragraph compacted into simpler words. The meaning is kept; the wording is mine.</div>
+      <div class="b on me">My own help: pictures in words, reminders, extra checks. The book does not say this.</div>
+      <div class="b on m">\[0.75\times 9 = 6.75\]<div class="r">one algebra move per step, with the rule used</div><div class="n">numbers plugged in where it helps</div></div>
+      <h3>Controls</h3>
+      <p style="font-size:14px"><b>→ / Space / ↓</b> next step · <b>← / ↑</b> back · <b>Shift + →/←</b> skip a whole screen · click any dot or block to jump to it · <b>▶ auto-play</b> plays the steps like a video · <b>☀/☾</b> light/dark.</p>
+      <p style="font-size:14px">The <b>timeline at the top</b> shows where you are: the chapter's sections (green = done, gold = now), and below them the screens of the current section.</p>
+    </div>
+    <div>
+      <h3>Tags: where does each thing come from?</h3>
+      <table>
+        <tr><td><span class="tag t-ex">EXAMPLE</span></td><td>a made-up story used to illustrate</td></tr>
+        <tr><td><span class="tag t-arb">CHOSEN NUMBER</span></td><td>a number or function the author simply picked (not derived)</td></tr>
+        <tr><td><span class="tag t-as">ASSUMPTION</span></td><td>taken as true without proof</td></tr>
+        <tr><td><span class="tag t-def">DEFINITION</span></td><td>a new term or formula</td></tr>
+        <tr><td><span class="tag t-der">DERIVED</span></td><td>comes out of calculation</td></tr>
+        <tr><td><span class="tag t-ev">EVIDENCE</span></td><td>a real experiment or data</td></tr>
+        <tr><td><span class="tag t-me">NOT IN BOOK</span></td><td>my own extra check, number, or widget</td></tr>
+        <tr><td><span class="tag t-typo">BOOK SLIP</span></td><td>a mistake or inconsistency in the printed text</td></tr>
+      </table>
+      <h3>The one story that runs through the chapter</h3>
+      <p style="font-size:14px">A <b>division manager</b> decides whether to fund an R&amp;D project. The story is retold again and again with one twist each time (probabilities → two-stage chance → costs → a marketing decision → waiting time). Two side stories help: an <b>MBA decision</b> and a <b>tomato garden</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= OPENING ======================= -->
+<section class="scr" id="s-open" data-part="Opening" data-t="Why uncertainty?">
+  <span class="ref"><b>Chapter 2 opening</b> (before §2.1) · book p. 14 · PDF p. 21 · looks back to the cereal example of §1.1</span>
+  <h2>From the boring cereal to a real decision</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="book p. 14" data-s="cereal">Now that we have a coherent and precise language to describe decision problems, we move on to be more realistic about the complexity of many such problems. The cereal example was fine to illustrate a simple decision problem and to get used to our formal language, but it is certainly not very interesting.</div>
+    <div class="b me" data-s="cereal">Recall Chapter 1: choosing a cereal. Each action leads to <b>exactly one</b> outcome you know in advance: pick Apple Jacks, you eat Apple Jacks. No surprises.</div>
+    <div class="b verb" data-p="book p. 14" data-s="rnd"><span class="tag t-ex">EXAMPLE</span>Consider a division manager who has to decide on whether a research and development (R&amp;D) project is worthwhile. What will happen if he does not go ahead with it? Maybe over time his main product will become obsolete and outdated, and the profitability of his division will no longer be sustainable. Then again, maybe profits will still continue to flow in. What happens if he does go ahead with the project? It may lead to vast improvements in the product line and offer the prospect of sustained growth. Or perhaps the research will fail and no new products will emerge, leaving behind only a hefty bill for the expensive R&amp;D endeavor. In other words, both actions have uncertainty over what outcomes will materialize, implying that the choice of a best action is not as obvious as in the cereal example.</div>
+    <div class="b me" data-s="both">Put the two pictures side by side. In the cereal tree each branch ends in one sure outcome. In the R&amp;D tree <b>either</b> action could end well or badly. The arrow from action to outcome is no longer one-to-one.</div>
+    <div class="b simp" data-p="book p. 14">Saying "maybe this, maybe that" gives a rational player nothing to work with. He needs a method to <b>compare uncertain consequences</b>. The tool: random (stochastic) outcomes with probabilities, and payoffs defined over those random outcomes.</div>
+    <div class="b me" data-s="map">The chapter's plan, as a road map. Watch the timeline at the top: it follows exactly these steps.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 2.1 ======================= -->
+<section class="scr" id="s-21" data-part="2.1 Lotteries" data-t="2.1 Risk & Nature">
+  <span class="ref"><b>§2.1 Risk, Nature, and Random Outcomes</b> · book pp. 14–15 · PDF pp. 21–22</span>
+  <h2>Actions, outcomes, and the missing link</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="book p. 14" data-s="A">Put yourself in the shoes of our division manager who is deciding whether or not to embark on the R&amp;D project. Denote his actions as g for going ahead or s for keeping the status quo, so that A = {g, s}.</div>
+    <div class="b verb" data-p="book p. 14" data-s="X"><span class="tag t-arb">CHOSEN NUMBER</span>To make the problem as simple as possible, imagine that there are only two final outcomes: his product line is successful, which is equivalent to a profit of 10 (choose your denomination), or his product line is obsolete, which is equivalent to a profit of 0, so that X = {0, 10}.</div>
+    <div class="b me" data-s="X">"Choose your denomination" means: 10 could be $10 million or 10 billion yen; the unit does not matter. The numbers 10 and 0 are picked to keep the arithmetic easy.
+      <div class="legend"><b>Symbols</b><table><tr><td>\(A\)</td><td>set of actions: here \(\{g, s\}\)</td></tr><tr><td>\(X\)</td><td>set of outcomes: here \(\{0, 10\}\)</td></tr></table></div></div>
+    <div class="b verb" data-p="book pp. 14–15" data-s="link">However, as already explained, there is no one-to-one correspondence here between actions and outcomes. Instead there is uncertainty about which outcome will prevail, and the uncertainty is tied to the choice made by the player, the division manager.</div>
+    <div class="b simp" data-p="book p. 15">To describe this uncertainty precisely, the book uses <b>random variables</b> ("randomness", or "risk"), the standard tool of mathematics and statistics. It uses a practical rather than fully formal version. Section 19.4 of the math appendix gives a short introduction. Get comfortable with the idea: it stays with us for the whole book.</div>
+    <div class="b me" data-s="link">A <b>random variable</b> is just a quantity whose value is decided by chance. Here: "profit" is a random variable that turns out to be 10 or 0. What the manager's action changes is <b>how likely</b> each value is. That is the link we fill in next.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<section class="scr" id="s-211a" data-part="2.1 Lotteries" data-t="2.1.1 Odds → tree (Fig 2.1)">
+  <span class="ref"><b>§2.1.1 Finite Outcomes and Simple Lotteries</b> (part 1 of 2) · book pp. 15–16 · PDF pp. 22–23</span>
+  <h2>From "the odds are 3 to 1" to Figure 2.1</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="book p. 15" data-s="odds"><span class="tag t-arb">CHOSEN NUMBER</span>Continuing with the R&amp;D example, imagine that a successful product line is more likely to be created if the player chooses to go ahead with the R&amp;D project, while it is less likely to be created if he does not. More precisely, the odds are 3 to 1 that success happens if g is chosen, while the odds are only 50-50 if s is chosen.</div>
+    <div class="b m" data-s="odds">\[\text{odds } 3:1 \;\Rightarrow\; \Pr(\text{success}\mid g)=\frac{3}{3+1}=\frac34=0.75\]<div class="r"><b>Rule:</b> odds "a to b" means a chances for and b against, out of a + b equally likely chances.</div></div>
+    <div class="b m" data-s="odds">\[\Pr(\text{failure}\mid g)=\frac{1}{3+1}=0.25 \;=\; 1-0.75\]<div class="r"><b>Rule:</b> the two outcomes are the only possibilities, so their probabilities add to 1.</div></div>
+    <div class="b m" data-s="odds">\[\text{50-50}:\quad \Pr(10\mid s)=\Pr(0\mid s)=\frac{1}{1+1}=0.5\]<div class="r">"50-50" is odds 1 to 1.</div></div>
+    <div class="b verb" data-p="book p. 15" data-s="bars">Using the language of probabilities, we have the following description of outcomes following actions: If the player chooses g then the probability of a payoff of 10 is 0.75 and the probability of a payoff of 0 is 0.25. If, however, the player chooses s then the probability of a payoff of 10 is 0.5, as is the probability of a payoff of 0.</div>
+    <div class="b simp" data-p="book p. 15" data-s="spin">So the player is really choosing between two <b>lotteries</b>. A lottery is exactly a random payoff, like the state lottery that pays several million or (very likely) zero. Choosing g = taking a lottery that pays 0 with probability 0.25 and 10 with probability 0.75. Choosing s = a lottery paying 0 or 10, each with probability 0.5.</div>
+    <div class="b verb" data-p="book p. 15" data-s="t1">It is useful to think of these lotteries as choices of another player that we will call "Nature." The probabilities of outcomes that Nature chooses depend on the actions chosen by our decision-making player. In other words, Nature chooses a probability distribution over the outcomes, and the probability distribution is conditional on the action chosen by our decision-making player.</div>
+    <div class="b simp" data-p="book pp. 15–16" data-s="t2">We draw this as a <b>decision tree</b> (Figure 2.1). First the player takes an action, g or s. Then, depending on that action, Nature (N) picks the outcome 10 or 0. The player's branches are labelled with his actions; Nature's branches are labelled with their probabilities, which depend on the player's choice.</div>
+    <div class="b me" data-s="t3">How to read Figure 2.1: square = the player decides; circle N = chance decides; numbers on Nature's branches = probabilities; numbers at the right end = payoffs. Follow a path from left to right: "choose g, then with probability 0.75 get 10".</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<section class="scr" id="s-211b" data-part="2.1 Lotteries" data-t="2.1.1 Definition 2.1 · degenerate">
+  <span class="ref"><b>§2.1.1</b> (part 2 of 2): Definition 2.1, two Remarks · book p. 16 · PDF p. 23</span>
+  <h2>The general rule: what counts as a lottery?</h2>
+  <div class="wrap"><div class="read">
+    <div class="b simp" data-p="book p. 16" data-s="def">Now generalize the R&amp;D example: a decision problem with \(n\) possible outcomes, \(X=\{x_1,x_2,\dots,x_n\}\).</div>
+    <div class="b verb def" data-p="Definition 2.1 · book p. 16" data-s="def"><span class="tag t-def">DEFINITION</span>A <b>simple lottery</b> over outcomes \(X=\{x_1,x_2,\dots,x_n\}\) is defined as a probability distribution \(p=(p(x_1),p(x_2),\dots,p(x_n))\), where \(p(x_k)\ge 0\) is the probability that \(x_k\) occurs and \(\sum_{k=1}^{n}p(x_k)=1\).
+      <div class="legend"><b>Symbols</b><table>
+        <tr><td>\(x_k\)</td><td>the k-th possible outcome</td></tr>
+        <tr><td>\(p(x_k)\)</td><td>probability that outcome \(x_k\) happens</td></tr>
+        <tr><td>\(\sum_{k=1}^{n}\)</td><td>"add up for k = 1, 2, …, n"</td></tr>
+      </table></div></div>
+    <div class="b simp" data-p="book p. 16" data-s="def">In words: no probability can be negative, and all of them together must add up to 1. Try to break these rules in the widget.</div>
+    <div class="b m" data-s="chk">\[g:\quad p(10)=0.75\ge0,\;\; p(0)=0.25\ge0,\;\; 0.75+0.25=1\ \checkmark\]<div class="r">The book: "following a choice of g, the lottery that Nature chooses is p(10) = 0.75 and p(0) = 0.25."</div></div>
+    <div class="b m" data-s="chk">\[s:\quad p(10)=p(0)=0.5,\;\; 0.5+0.5=1\ \checkmark\]</div>
+    <div class="b verb" data-p="book p. 16" data-s="cond">To be precise, the lottery that Nature chooses is conditional on the action taken by the player. Hence, given an action \(a\in A\), the conditional probability that \(x_k\in X\) occurs is given by \(p(x_k\mid a)\), where \(p(x_k\mid a)\ge 0\), and \(\sum_{k=1}^{n}p(x_k\mid a)=1\) for all \(a\in A\).
+      <div class="legend"><b>Symbols</b><table><tr><td>\(p(x_k\mid a)\)</td><td>read "probability of \(x_k\) <b>given</b> action \(a\)"</td></tr><tr><td>"for all \(a\in A\)"</td><td>each action has its own lottery, and each one adds to 1</td></tr></table></div></div>
+    <div class="b m" data-s="cond">\[p(10\mid g)=0.75,\;\; p(0\mid g)=0.25,\;\; p(10\mid s)=0.5,\;\; p(0\mid s)=0.5\]<div class="r">Figure 2.1 written in this notation (see the tree labels).</div></div>
+    <div class="b verb" data-p="Remark · book p. 16" data-s="degen">Note that our trivial decision problem of choosing a cereal can be considered as a decision problem in which the probability over outcomes after any choice is equal to 1 for some outcome and 0 for all other outcomes. We call such a lottery a <b>degenerate lottery</b>.</div>
+    <div class="b simp" data-p="book p. 16" data-s="degen">So problems without randomness are just a <b>special case</b> of problems with randomness. The new language includes everything from Chapter 1.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<section class="scr" id="s-212" data-part="2.1 Lotteries" data-t="2.1.2 Compound lotteries (Fig 2.2)">
+  <span class="ref"><b>§2.1.2 Simple versus Compound Lotteries</b> · book pp. 16–17 · PDF pp. 23–24 · compares Figure 2.2 with Figure 2.1</span>
+  <h2>Two rounds of chance = one round, if the final odds match</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="book p. 16" data-s="f21">Arguably a player should care only about the probabilities of the various final outcomes that are a consequence of his actions. It seems that the exact way in which randomness unfolds over time should not be consequential to a player's well-being, but that only distributions over final outcomes should matter.</div>
+    <div class="b simp" data-p="book p. 16" data-s="f22a"><span class="tag t-arb">CHOSEN NUMBER</span>A more complicated R&amp;D story. Choosing s: as before, success with probability 0.5. Choosing g: two stages. <b>First</b>, the R&amp;D itself succeeds (probability 0.625) or fails (0.375). <b>Then</b> that result sets the product's chance: after an R&amp;D failure the product succeeds with 0.5 (as if no R&amp;D); after an R&amp;D success it jumps to 0.9.</div>
+    <div class="b verb" data-p="book p. 16" data-s="f22">In this modified version of our R&amp;D problem we have Nature moving once after the choice s and twice in a row after the choice g: once through the outcome of the R&amp;D phase and then through the determination of the product line's success. This new decision problem is depicted in Figure 2.2.</div>
+    <div class="b verb" data-p="book p. 17" data-s="cmp">It seems like the two decision problems in Figures 2.1 and 2.2 are of different natures (no pun intended). Then again, let's consider what a decision problem ought to be about: actions, distributions over outcomes, and preferences. It is apparent that the player's choice of s in both Figure 2.1 and Figure 2.2 leads to the same distribution over outcomes. What about the choice of g? In Figure 2.2 this is followed by two random stages. However, the outcomes are still either 10 or 0. What are the probabilities of each outcome?</div>
+    <div class="b simp" data-p="book p. 17" data-s="p1">There are two different paths after g that end in 10. Find each path's probability, then add them.</div>
+    <div class="b m" data-s="p1">\[\Pr(\text{R\&amp;D succeeds, then }10)=0.625\times0.9=0.5625\]<div class="r"><b>Rule:</b> along one path, <b>multiply</b> (both things must happen, one after the other).</div></div>
+    <div class="b m" data-s="p2">\[\Pr(\text{R\&amp;D fails, then }10)=0.375\times0.5=0.1875\]<div class="r">Same rule on the second path.</div></div>
+    <div class="b m" data-s="p12">\[\Pr(10\mid g)=0.5625+0.1875=0.75\]<div class="r"><b>Rule:</b> different paths to the same outcome can't both happen ("exclusive"), so <b>add</b> them. <span class="tag t-der">DERIVED</span> Exactly the 0.75 of Figure 2.1.</div></div>
+    <div class="b m" data-s="p0">\[\Pr(0\mid g)=1-0.75=0.25\]<div class="r">The book: "the complement of the probability of obtaining 10 (you should check this)". Check by paths:</div><div class="n">\(0.625\times0.1+0.375\times0.5=0.0625+0.1875=0.25\ \checkmark\)</div></div>
+    <div class="b simp" data-p="book p. 17" data-s="collapse">So what is different? Figure 2.1 has a <b>simple lottery</b> after g. Figure 2.2 has a <b>lottery over lotteries</b> after g, called a <b>compound lottery</b>. <span class="tag t-def">DEFINITION</span></div>
+    <div class="b verb" data-p="book p. 17" data-s="collapse"><span class="tag t-as">ASSUMPTION</span>Despite this difference, we impose on the player a rather natural sense of rationality. In his eyes the two decision problems are the same: he has the same set of actions, each one resulting in the same probability distributions over final outcomes. This innocuous assumption will make it easier for the player to evaluate and compare the benefits from different lotteries over outcomes.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<section class="scr" id="s-213" data-part="2.1 Lotteries" data-t="2.1.3 Continuous outcomes (CDF)">
+  <span class="ref"><b>§2.1.3 Lotteries over Continuous Outcomes</b>, Definition 2.2, footnotes 1–2 · book pp. 17–18 · PDF pp. 24–25</span>
+  <h2>When outcomes can be any number: the tomato garden</h2>
+  <div class="wrap"><div class="read">
+    <div class="b simp" data-p="book p. 17" data-s="garden"><span class="tag t-ex">EXAMPLE</span>Before learning how to evaluate lotteries, extend them to <b>continuous</b> outcomes. You grow 10 tomato vines. Your crop (in pounds) depends on two inputs: how much you water per day, and the weather.</div>
+    <div class="b verb" data-p="book pp. 17–18" data-s="sets"><span class="tag t-arb">CHOSEN NUMBER</span>Your action set can be any amount of water up to 50 gallons (50 gallons will completely flood your backyard), so that A = [0, 50], and your outcome set can be any amount of crop that 10 vines can yield, which is surely no more than 100 pounds, hence X = [0, 100]. Temperatures vary daily, and they vary continuously. This implies that your final yield, given any amount of water, will also vary continuously.</div>
+    <div class="b me" data-s="sets">\([0,50]\) means <b>every</b> number from 0 to 50 (12, 12.5, 12.51, …): infinitely many actions. Compare \(A=\{g,s\}\), which had just two.</div>
+    <div class="b simp" data-p="book p. 18" data-s="cdf">With infinitely many outcomes we describe the uncertainty not with a list of probabilities but with a <b>cumulative distribution function (CDF)</b>:</div>
+    <div class="b verb def" data-p="Definition 2.2 · book p. 18" data-s="cdf"><span class="tag t-def">DEFINITION</span>A simple lottery over an interval \(X=[\underline{x},\overline{x}]\) is given by a cumulative distribution function \(F:X\to[0,1]\), where \(F(\hat{x})=\Pr\{x\le\hat{x}\}\) is the probability that the outcome is less than or equal to \(\hat{x}\).
+      <div class="legend"><b>Symbols</b><table>
+        <tr><td>\(\underline{x},\ \overline{x}\)</td><td>lowest and highest possible outcome (here 0 and 100)</td></tr>
+        <tr><td>\(F:X\to[0,1]\)</td><td>a function: give it a weight, it returns a probability</td></tr>
+        <tr><td>\(\hat{x}\)</td><td>"x-hat": some particular cut-off value</td></tr>
+        <tr><td>\(F(\hat{x})\)</td><td>chance the crop is <b>at most</b> \(\hat{x}\) pounds</td></tr>
+      </table></div></div>
+    <div class="b m" data-s="cdf"><span class="tag t-me">NOT IN BOOK</span> numbers, borrowing the book's later example (§2.2.2: crop uniform on [0, 20])
+      \[F(\hat x)=\frac{\hat x}{20}\;\Rightarrow\;\Pr\{x\le5\}=F(5)=\frac{5}{20}=0.25\]<div class="r">Drag \(\hat x\) in the widget.</div></div>
+    <div class="b m" data-s="cdf">\[\Pr\{x&gt;5\}=1-F(5)=1-0.25=0.75\]<div class="r"><b>Rule:</b> "above" is the complement of "at most".</div></div>
+    <div class="b verb" data-p="book p. 18" data-s="zero">The basic idea is simple. Because we have infinitely many possible outcomes, it is somewhat meaningless to talk about the probability of growing a certain exact weight of tomatoes. In fact it is correct to say that the probability of producing any particular predefined weight is zero. However, it is meaningful to talk about the probability of being below a certain weight x, which is given by the CDF F(x), or similarly the probability of being above a certain weight x, which is given by the complement 1 − F(x).</div>
+    <div class="b m" data-s="zero"><span class="tag t-me">NOT IN BOOK</span>
+      \[\Pr\{7-w\le x\le 7+w\}=\frac{2w}{20}\;\xrightarrow{\;w\to0\;}\;0\]<div class="r">Why "exactly 7 pounds" has probability zero: shrink a window around 7 and its probability shrinks to nothing.</div><div class="n">w = 1 → 0.1 · w = 0.1 → 0.01 · w = 0.001 → 0.0001</div></div>
+    <div class="b simp" data-p="Remark · book p. 18">As with finite outcomes, the distribution depends on the action, so precisely we write \(F(x\mid a)\).</div>
+    <div class="b simp" data-p="footnotes 1–2 · book pp. 17–18">The interval could be any set of real numbers, even \((-\infty,\infty)\); the "bell-shaped" normal distribution is an example. Section 19.4 of the appendix fills gaps, but most of Parts I–III can be followed without it.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 2.2 ======================= -->
+<section class="scr" id="s-22" data-part="2.2 Expected payoff" data-t="2.2 Adding a cost (Fig 2.3)">
+  <span class="ref"><b>§2.2 Evaluating Random Outcomes</b> · book pp. 18–19 · PDF pp. 25–26 · Figure 2.3 compared with Figure 2.1</span>
+  <h2>Easy comparison, then a cost makes it hard</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="book p. 18" data-s="f21">From now on we will consider the choice of an action a ∈ A as the choice of a lottery over the outcomes in X. If the decision problem does not involve any randomness, then these lotteries are degenerate. This implies that we can stick to our notation of defining a decision problem by the three components of actions, outcomes, and preferences. The novelty is that each action is a lottery over outcomes.</div>
+    <div class="b simp" data-p="book p. 18" data-s="f21hl">How would the manager choose in Figure 2.1? It's easy: both lotteries have the same outcomes (10 or 0), and g gives the <b>higher chance</b> of 10 (0.75 against 0.5). Anyone in their right mind picks g. <span class="tag t-as">ASSUMPTION</span> This quietly assumes R&amp;D costs nothing.</div>
+    <div class="b verb" data-p="book p. 19" data-s="f23"><span class="tag t-arb">CHOSEN NUMBER</span>Let's consider a less obvious revision of the R&amp;D problem, and imagine that there is a real cost of pursuing the R&amp;D project equivalent to 1. Hence the outcome of success yields a profit of 9 instead of 10, and the outcome of failure yields a profit of −1 instead of 0. This new problem is depicted in Figure 2.3.</div>
+    <div class="b m" data-s="f23">\[10-1=9,\qquad 0-1=-1\]<div class="r">Only the g branch changes: the cost is paid only if R&amp;D is done.</div></div>
+    <div class="b verb" data-p="book p. 19" data-s="f23q">Now the comparison is not as obvious: is it better to have a coin toss between 10 and 0, or to have a good shot at 9, with some risk of losing 1?</div>
+    <div class="b me" data-s="f23q">g is now better in the <i>likelihood</i> of a good outcome but worse in the <i>size</i> of both outcomes. We need one number per lottery that weighs both. That number is the expected payoff (next screen).</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<section class="scr" id="s-221" data-part="2.2 Expected payoff" data-t="2.2.1 Expected payoff (finite)">
+  <span class="ref"><b>§2.2.1 Expected Payoff: The Finite Case</b>, Definition 2.3, footnote 3 · book pp. 19–20 · PDF pp. 26–27</span>
+  <h2>Expected payoff = a weighted average</h2>
+  <div class="wrap"><div class="read">
+    <div class="b simp" data-p="book p. 19" data-s="sim">Luckily there is a standard method for valuing a lottery, comparing lotteries, and comparing a lottery with a sure payoff: <b>expected utility theory</b>, created by John von Neumann and Oskar Morgenstern (1944) and developed by Leonard Savage (1951). It rests on some technical assumptions that the book does not cover (footnote 3: the "Independence Axiom"; see Kreps 1990a, ch. 3). <span class="tag t-as">ASSUMPTION</span></div>
+    <div class="b verb" data-p="book p. 19" data-s="sim">The intuitive idea is about averages. It is common for us to think of our actions as sometimes putting us ahead and sometimes dealing us a blow. But if on average things turn out on the positive side, then we view our actions as pretty good because the gains will more than make up for the losses.</div>
+    <div class="b verb def" data-p="Definition 2.3 · book p. 19" data-s="bal"><span class="tag t-def">DEFINITION</span>Let \(u(x)\) be the player's payoff function over outcomes in \(X=\{x_1,x_2,\dots,x_n\}\) and let \(p=(p_1,p_2,\dots,p_n)\) be a lottery over \(X\) such that \(p_k=\Pr\{x=x_k\}\). Then we define the player's <b>expected payoff</b> from the lottery \(p\) as
+      \[E[u(x)\mid p]=\sum_{k=1}^{n}p_k\,u(x_k)=p_1u(x_1)+p_2u(x_2)+\dots+p_nu(x_n).\]
+      <div class="legend"><b>Symbols</b><table>
+        <tr><td>\(u(x_k)\)</td><td>payoff (happiness score) of outcome \(x_k\)</td></tr>
+        <tr><td>\(p_k\)</td><td>its probability, the "weight"</td></tr>
+        <tr><td>\(E[\cdot\mid p]\)</td><td>"expected value of …, given lottery \(p\)"</td></tr>
+      </table></div></div>
+    <div class="b verb" data-p="book pp. 19–20" data-s="bal">The idea of an expected payoff is naturally related to the intuitive idea of averages: if we interpret a lottery as a list of "weights" on payoff values, so that numbers that appear with higher probability have more weight, then the expected payoff of a lottery is nothing other than the weighted average of payoffs for each realization of the lottery. That is, payoffs that are more likely to occur receive higher weight while payoffs that are less likely to occur receive lower weight.</div>
+    <div class="b simp" data-p="book p. 20" data-s="f23">Back to Figure 2.3. <span class="tag t-as">ASSUMPTION</span> First assume the payoff equals the profit: \(u(x)=x\).</div>
+    <div class="b m" data-s="g1">\[v(g)=E[u(x)\mid g]=0.75\times u(9)+0.25\times u(-1)\]<div class="r"><b>Rule:</b> Definition 2.3 with two outcomes: probability × payoff, then add.</div></div>
+    <div class="b m" data-s="g1">\[=0.75\times9+0.25\times(-1)\]<div class="r">Replace \(u(9)\) with 9 and \(u(-1)\) with −1, because \(u(x)=x\).</div></div>
+    <div class="b m" data-s="g2">\[=6.75-0.25=6.5\]<div class="r">Multiply each term, then add.</div></div>
+    <div class="b m" data-s="s1">\[v(s)=E[u(x)\mid s]=0.5\times10+0.5\times0=5+0=5\]<div class="r">Same recipe for s.</div></div>
+    <div class="b m" data-s="cmp23">\[v(g)=6.5&gt;5=v(s)\;\Rightarrow\;\text{choose } g\]<div class="r">The book: "his best action using expected profits as a measure of preferences over actions is to choose g."</div></div>
+    <div class="b m" data-s="cmp21">\[\text{Fig 2.1:}\quad v(g)=0.75\times10+0.25\times0=7.5,\qquad v(s)=5\]<div class="r">The book: in the original problem g was also best (7.5 &gt; 5), "as we intuitively argued earlier."</div></div>
+    <div class="b simp" data-p="book p. 20" data-s="cmp21">Notation: the book keeps writing \(v(a)\) for the <b>expected payoff of an action</b>. Throughout the book what we rank is the player's <b>actions</b>.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<section class="scr" id="s-222" data-part="2.2 Expected payoff" data-t="2.2.2 Expected payoff (continuous)">
+  <span class="ref"><b>§2.2.2 Expected Payoff: The Continuous Case</b>, Definition 2.4, footnote 4 · book pp. 20–21 · PDF pp. 27–28 · tomato example from §2.1.3</span>
+  <h2>Same idea with an integral: the tomato garden, solved</h2>
+  <div class="wrap"><div class="read">
+    <div class="b simp" data-p="book p. 20" data-s="sum2int">Now outcomes can be any value in an interval \(X\). The definition is the same idea:</div>
+    <div class="b verb def" data-p="Definition 2.4 · book p. 20" data-s="sum2int"><span class="tag t-def">DEFINITION</span>Let \(u(x)\) be the player's payoff function over outcomes in the interval \(X=[\underline{x},\overline{x}]\) with a lottery given by the cumulative distribution \(F(x)\), with density \(f(x)\). Then we define the player's expected payoff as
+      \[E[u(x)]=\int_{\underline{x}}^{\overline{x}}u(x)\,f(x)\,dx.\]
+      <div class="legend"><b>Symbols</b><table>
+        <tr><td>\(f(x)\)</td><td>density: the slope of the CDF, \(f(x)=F'(x)\)</td></tr>
+        <tr><td>\(f(x)\,dx\)</td><td>≈ probability of a thin slice of width \(dx\) around \(x\)</td></tr>
+        <tr><td>\(\int\)</td><td>a continuous "sum" (replaces \(\sum\))</td></tr>
+      </table></div></div>
+    <div class="b me" data-s="sum2int">Compare with Definition 2.3: \(\sum p_k\,u(x_k)\) becomes \(\int u(x)\,f(x)\,dx\). Cut the interval into thin slices, multiply each slice's payoff by its probability, add. The widget shows the sum turning into the integral as the slices get thinner. (Footnote 4: if \(F\) has no density, write \(\int u(x)\,dF(x)\).)</div>
+    <div class="b simp" data-p="book p. 20" data-s="unif"><span class="tag t-as">ASSUMPTION</span>Back to the tomatoes, \(A=[0,50]\), \(X=[0,100]\). Assume that with water \(a\), the crop is <b>uniformly</b> spread over \([0,2a]\): written \(x\mid a\sim U[0,2a]\).</div>
+    <div class="b verb" data-p="book pp. 20–21" data-s="unif10">For example, if you use 10 gallons of water, the output will be uniformly distributed over the weight interval [0, 20], with the cumulative distribution function given by \(F(x\mid a=10)=\frac{x}{20}\) for \(0\le x\le 20\), and \(F(x\mid a=10)=1\) for all \(x&gt;20\).</div>
+    <div class="b m" data-s="unif">\[F(x\mid a)=\frac{x}{2a}\ \ \text{for } 0\le x\le 2a,\qquad F(x\mid a)=1\ \ \text{for } x&gt;2a\]<div class="r"><b>Rule:</b> uniform means the CDF climbs in a straight line from 0 (at x = 0) to 1 (at x = 2a).</div><div class="n">a = 10 → x/20 ✓ (the book's example)</div></div>
+    <div class="b m" data-s="dens">\[f(x\mid a)=\frac{d}{dx}\Big(\frac{x}{2a}\Big)=\frac{1}{2a}\ \ \text{for } 0\le x\le 2a,\qquad 0\ \text{otherwise}\]<div class="r"><b>Rule:</b> density = derivative of the CDF. Here \(2a\) is a constant, and the derivative of \(x\cdot c\) is \(c\).</div><div class="n">a = 10 → f = 1/20 = 0.05: a flat line</div></div>
+    <div class="b m" data-s="dens">\[v(a)=E[u(x)\mid a]=\int_0^{2a}u(x)\cdot\frac{1}{2a}\,dx=\frac{1}{2a}\int_0^{2a}u(x)\,dx\]<div class="r"><b>Rule:</b> Definition 2.4 with \(f=\frac{1}{2a}\). The limits stop at \(2a\) because \(f=0\) beyond. A constant moves outside the integral.</div></div>
+    <div class="b simp" data-p="book p. 21" data-s="u"><span class="tag t-arb">CHOSEN NUMBER</span>For a concrete answer, pick a payoff function: \(u(x)=18\sqrt{x}\). The 18 and the square root are simply chosen by the author.</div>
+    <div class="b m" data-s="int">\[v(a)=\frac{1}{2a}\int_0^{2a}18\,x^{1/2}\,dx\]<div class="r"><b>Rule:</b> \(\sqrt{x}=x^{1/2}\) (needed for the power rule).</div></div>
+    <div class="b m" data-s="int">\[=\frac{18}{2a}\int_0^{2a}x^{1/2}\,dx=\frac{9}{a}\int_0^{2a}x^{1/2}\,dx\]<div class="r"><b>Rule:</b> move the constant 18 outside; \(18/2a=9/a\).</div></div>
+    <div class="b m" data-s="int">\[\int x^{1/2}\,dx=\frac{x^{3/2}}{3/2}=\frac23\,x^{3/2}\]<div class="r"><b>Rule (power rule):</b> \(\int x^{n}dx=\frac{x^{n+1}}{n+1}\) with \(n=\tfrac12\), so \(n+1=\tfrac32\).</div></div>
+    <div class="b m" data-s="int">\[=\frac{9}{a}\cdot\frac23\Big[x^{3/2}\Big]_0^{2a}=\frac{6}{a}\Big((2a)^{3/2}-0\Big)\]<div class="r"><b>Rule:</b> evaluate at the top limit minus the bottom limit; \(\frac{9}{a}\cdot\frac23=\frac6a\).</div></div>
+    <div class="b m" data-s="int">\[(2a)^{3/2}=(2a)^1\cdot(2a)^{1/2}=2a\sqrt{2a}\]<div class="r"><b>Rule:</b> \(x^{3/2}=x\cdot\sqrt x\).</div></div>
+    <div class="b m" data-s="va">\[v(a)=\frac{6}{a}\cdot2a\sqrt{2a}=12\sqrt{2a}\]<div class="r"><b>Rule:</b> \(a\) cancels: \(\frac6a\cdot2a=12\). <span class="tag t-der">DERIVED</span> The book's result.</div></div>
+    <div class="b m" data-s="va">\[a=10:\ 12\sqrt{20}\approx53.7,\qquad a=18:\ 12\sqrt{36}=72,\qquad a=50:\ 12\sqrt{100}=120\]<div class="r"><span class="tag t-me">NOT IN BOOK</span> More water → higher expected payoff, but each extra gallon adds less. Water is free so far; the cost comes in §2.3.2.</div></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<section class="scr" id="s-223" data-part="2.2 Expected payoff" data-t="2.2.3 Not just the order">
+  <span class="ref"><b>§2.2.3 Caveat: It's Not Just the Order Anymore</b> · book pp. 21–22 · PDF pp. 28–29 · looks back to §1.1.2</span>
+  <h2>Same ranking, different numbers, different choice</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="book p. 21" data-s="ch1">Recall that when we introduced the idea of payoffs in Section 1.1.2, we argued that any payoff function that preserves the order of outcomes as ranked by the preference relation ≿ will be a valid representation for the preference relation ≿. It turns out that this statement is no longer true when we step into the realm of expected payoff theory as a paradigm for evaluating random outcomes.</div>
+    <div class="b simp" data-p="book p. 21" data-s="f23">In Figure 2.3 we made a leap: payoff = profit. That looks harmless, since more money is better: \(10\succ9\succ0\succ-1\), and \(u(x)=x\) keeps this order.</div>
+    <div class="b verb" data-p="book p. 21" data-s="rank"><span class="tag t-arb">CHOSEN NUMBER</span>What would happen if payoffs were not equated with profits? Consider a different payoff function to represent these preferences. In fact, consider only a slight modification as follows: u(10) = 10, u(9) = 9, u(0) = 0, and u(−1) = −8. The order of outcomes is unchanged, but what happens to the expected payoffs?</div>
+    <div class="b m" data-s="two">\[v(s)=0.5\times10+0.5\times0=5\]<div class="r">Unchanged: the outcome −1 never happens after s.</div></div>
+    <div class="b m" data-s="two">\[v(g)=0.75\times9+0.25\times(-8)=6.75-2=4.75\]<div class="r">Only one number changed: \(u(-1)\) went from −1 to −8.</div></div>
+    <div class="b m" data-s="two">\[4.75&lt;5\;\Rightarrow\;\text{now choose } s\]</div>
+    <div class="b verb" data-p="book p. 21" data-s="two">Thus even though the order of preferences has not changed, the player would now prefer to choose s instead of g, just because of the different payoff number we assigned to the profit outcome of −1.</div>
+    <div class="b simp" data-p="book p. 21" data-s="slide">Why? With expected payoffs, the <b>intensity</b> of preferences matters, not just the order. Payoffs work like weights: changing a payoff number (while keeping its rank) changes how heavily it pulls the average.</div>
+    <div class="b m" data-s="slide"><span class="tag t-me">NOT IN BOOK</span>
+      \[0.75\times9+0.25\,y=5\;\Rightarrow\;0.25\,y=5-6.75=-1.75\;\Rightarrow\;y=-7\]<div class="r">Where exactly does the choice flip? If \(u(-1)\) is below −7, s wins. Try the slider.</div></div>
+    <div class="b verb" data-p="book pp. 21–22" data-s="card">This argument shows that, unlike payoff over certain outcomes, which is meant to represent ordinal preferences ≿, the expected payoff representation involves a cardinal ranking, in which values matter just as much as order.</div>
+    <div class="b simp" data-p="book p. 22" data-s="card">So extending rational choice to lotteries needs stronger (less innocent) assumptions. The book still uses expected payoff as its benchmark, and next looks at what payoff <i>intensity</i> means: risk attitudes.</div>
+    <div class="b me" data-s="card"><b>Ordinal</b> = only the ranking counts (1st, 2nd, 3rd). <b>Cardinal</b> = the distances count too. Under certainty only ranks matter; with lotteries the distances become weights.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<section class="scr" id="s-224" data-part="2.2 Expected payoff" data-t="2.2.4 Risk attitudes">
+  <span class="ref"><b>§2.2.4 Risk Attitudes</b> + Remark · book pp. 22–23 · PDF pp. 29–30 · Remark links to §2.2.3</span>
+  <h2>$9 for sure, or a gamble that averages $9?</h2>
+  <div class="wrap"><div class="read">
+    <div class="b simp" data-p="book p. 22" data-s="three">Expected payoff assumes people care only about their expected <i>payoff</i>, which seems to sidestep risk. To see risk attitudes, separate <b>money</b> from the <b>payoff value</b> of money.</div>
+    <div class="b verb" data-p="book p. 22" data-s="three"><span class="tag t-arb">CHOSEN NUMBER</span>Imagine that a player faces a lottery with three monetary outcomes: \(x_1=\$4\), \(x_2=\$9\), and \(x_3=\$16\) with the associated probabilities \(p_1\), \(p_2\), and \(p_3\). If the player's payoff function over money \(x\) is given by some function \(u(x)\) then his expected payoff is \(E[u(x)\mid p]=\sum_{k=1}^{3}p_ku(x_k)=p_1u(x_1)+p_2u(x_2)+p_3u(x_3)\).</div>
+    <div class="b verb" data-p="book p. 22" data-s="lots">Now consider two different lotteries: \(p'=(p_1,p_2,p_3)=(\tfrac{7}{12},0,\tfrac{5}{12})\) and \(p''=(p_1,p_2,p_3)=(0,1,0)\). That is, the lottery \(p'\) randomizes between $4 and $16 with probabilities 7/12 and 5/12, respectively, while the lottery \(p''\) picks $9 for sure. Which lottery should the player prefer?</div>
+    <div class="b simp" data-p="book p. 22" data-s="lots">It depends on the expected payoffs: \(p'\) wins if \(\tfrac{7}{12}u(4)+\tfrac{5}{12}u(16)&gt;u(9)\), and vice versa. That alone says nothing about risk, but the special way \(p'\) and \(p''\) were built does:</div>
+    <div class="b m" data-s="mean">\[\tfrac{7}{12}\times4+\tfrac{5}{12}\times16=\tfrac{28}{12}+\tfrac{80}{12}=\tfrac{108}{12}=9\]<div class="r">On <b>average</b>, the gamble \(p'\) pays exactly the sure $9 of \(p''\). <span class="tag t-der">DERIVED</span></div></div>
+    <div class="b m" data-s="mean">\[9-4=\$5\text{ less (prob. }\tfrac7{12}),\qquad 16-9=\$7\text{ more (prob. }\tfrac5{12})\]<div class="r">The book: "he faces the risk of getting $5 less, but he also has the chance of getting $7 more."</div></div>
+    <div class="b verb" data-p="book p. 22" data-s="neutral"><span class="tag t-def">DEFINITION</span>Imagine that the player is indifferent between the two lotteries, implying that \(\tfrac{7}{12}u(4)+\tfrac{5}{12}u(16)=u(9)\). In this case we say that the player is <b>risk neutral</b>, because replacing a sure thing with an uncertain lottery that has the same expected monetary payout has no effect on his well-being. More precisely we say that a player is risk neutral if he is willing to exchange any sure payout with any lottery that promises the same expected monetary payout.</div>
+    <div class="b verb" data-p="book p. 22" data-s="averse"><span class="tag t-def">DEFINITION</span>Alternatively the player may prefer not to be exposed to risk for the same expected payout, so that \(\tfrac{7}{12}u(4)+\tfrac{5}{12}u(16)&lt;u(9)\). In this case we say that the player is <b>risk averse</b>. More precisely a player is risk averse if he is not willing to exchange a sure payout with any (nondegenerate) lottery that promises the same expected monetary payout.</div>
+    <div class="b verb" data-p="book p. 22" data-s="loving"><span class="tag t-def">DEFINITION</span>Finally a player is <b>risk loving</b> if the opposite is true: he strictly prefers any lottery that promises the same expected monetary payout.</div>
+    <div class="b simp" data-p="Remark · book pp. 22–23" data-s="neutral">These attitudes come from the fact (§2.2.3) that payoff <b>numbers</b> matter, not just their order. The book compares two payoff functions with the same ranking $16 ≻ $9 ≻ $4:</div>
+    <div class="b m" data-s="neutral">\[u(x)=x:\quad \tfrac{7}{12}\times4+\tfrac{5}{12}\times16=9=u(9)\;\Rightarrow\;\text{risk neutral}\]</div>
+    <div class="b m" data-s="averse">\[u(x)=\sqrt x:\quad \tfrac{7}{12}\sqrt4+\tfrac{5}{12}\sqrt{16}=\tfrac{7}{12}\times2+\tfrac{5}{12}\times4\]<div class="r">\(\sqrt4=2,\ \sqrt{16}=4\).</div></div>
+    <div class="b m" data-s="averse">\[=\tfrac{14}{12}+\tfrac{20}{12}=\tfrac{34}{12}=2\tfrac56\;&lt;\;3=\sqrt9=u(9)\;\Rightarrow\;\text{risk averse}\]<div class="r"><span class="tag t-der">DERIVED</span> Same ranking of money, different risk attitude.</div></div>
+    <div class="b me" data-s="loving">The picture: the gamble's expected payoff sits on the <b>straight chord</b> between \((4,u(4))\) and \((16,u(16))\) at \(x=9\); the sure thing sits <b>on the curve</b> at 9. Curve bending down (concave, \(\sqrt x\)) → the curve is above the chord → averse. Straight line → neutral. Bending up (convex, e.g. \(x^2\), <span class="tag t-me">NOT IN BOOK</span>) → loving.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<section class="scr" id="s-225" data-part="2.2 Expected payoff" data-t="2.2.5 St. Petersburg paradox">
+  <span class="ref"><b>§2.2.5 The St. Petersburg Paradox</b> · book p. 23 · PDF p. 30</span>
+  <h2>A game worth "infinity" that nobody would pay much for</h2>
+  <div class="wrap"><div class="read">
+    <div class="b simp" data-p="book p. 23" data-s="play"><span class="tag t-ev">HISTORY</span>Some trace the first discussion of risk aversion to this puzzle, published by Daniel Bernoulli in 1738 in the <i>Commentaries of the Imperial Academy of Science of Saint Petersburg</i>.</div>
+    <div class="b verb" data-p="book p. 23" data-s="play"><span class="tag t-ex">EXAMPLE</span>You pay a fixed fee to participate in a game of chance. A "fair" coin (each side has an equal chance of landing up) will be tossed repeatedly until a "tails" first appears, ending the game. The "pot" starts at $1 and is doubled every time a "head" appears. You win whatever is in the pot after the game ends. Thus you win $1 if a tail appears on the first toss, $2 if it appears on the second, $4 if it appears on the third, and so on. In short, you win \(2^{k-1}\) dollars if the coin is tossed k times until the first tail appears.</div>
+    <div class="b verb" data-p="book p. 23" data-s="table">The probability that the first "tail" occurs on the kth toss is equal to the probability of the "head" appearing k − 1 times in a row and the "tail" appearing once. The probability of this event is \((\tfrac12)^k\), because at any given toss the probability of any side coming up is \(\tfrac12\).</div>
+    <div class="b m" data-s="table">\[k=1\ (T):\ \tfrac12,\ \$1\qquad k=2\ (HT):\ \tfrac14,\ \$2\qquad k=3\ (HHT):\ \tfrac18,\ \$4\]<div class="r"><b>Rule:</b> independent tosses, so multiply \(\tfrac12\) once per toss.</div></div>
+    <div class="b m" data-s="table">\[E[\text{money}]=\sum_{k=1}^{\infty}\Big(\tfrac12\Big)^k\,2^{k-1}=\tfrac12\cdot1+\tfrac14\cdot2+\tfrac18\cdot4+\cdots\]<div class="r"><b>Rule:</b> expected value = Σ probability × prize (Definition 2.3 with money as the payoff).</div></div>
+    <div class="b m" data-s="bars">\[\Big(\tfrac12\Big)^k2^{k-1}=\frac{2^{k-1}}{2^{k}}=\frac12\quad\text{for every }k\]<div class="r"><b>Rule:</b> \(\frac{2^{k-1}}{2^k}=2^{-1}\). Every term is the same!</div></div>
+    <div class="b m" data-s="bars">\[E[\text{money}]=\tfrac12+\tfrac12+\tfrac12+\cdots=\infty\]<div class="r">Adding ½ forever never stops growing. <span class="tag t-der">DERIVED</span></div></div>
+    <div class="b verb" data-p="book p. 23" data-s="bars">Thus the expected monetary value of this lottery is infinity! The reason is that even though large sums are very unlikely, when these events happen they are huge. For example, the probability that you will win more than $1 million is less than one in 500,000!</div>
+    <div class="b m" data-s="bars"><span class="tag t-me">NOT IN BOOK</span> check of the "one in 500,000":
+      \[2^{k-1}&gt;10^6\iff k-1\ge20\ \ (2^{20}=1{,}048{,}576)\;\Rightarrow\;\Pr=\Big(\tfrac12\Big)^{20}=\tfrac{1}{1{,}048{,}576}&lt;\tfrac{1}{500{,}000}\]<div class="r">Winning over $1M needs the first 20 tosses to all be heads.</div></div>
+    <div class="b verb" data-p="book p. 23" data-s="sqrt">When Bernoulli presented this example, it was very clear that no reasonable person would pay more than a few dollars to play this lottery. So the question is: where is the paradox? Bernoulli suggested a few answers, one being that of decreasing marginal payoff for money, or a concave payoff function over money, which is basically risk aversion. He correctly anticipated that the value of this lottery should not be measured in its expected monetary value, but instead in the monetary value of its expected payoff.</div>
+    <div class="b m" data-s="sqrt"><span class="tag t-me">NOT IN BOOK</span> try a concave payoff, \(u(x)=\sqrt x\):
+      \[E[u]=\sum_{k\ge1}\Big(\tfrac12\Big)^k\sqrt{2^{k-1}}=\tfrac12\sum_{j\ge0}\Big(\tfrac{1}{\sqrt2}\Big)^{j}=\tfrac12\cdot\frac{1}{1-1/\sqrt2}\approx1.71\]<div class="r"><b>Rule:</b> geometric series \(\sum_{j\ge0}r^j=\frac{1}{1-r}\) for \(r&lt;1\); here \(j=k-1\), \(r=1/\sqrt2\approx0.707\).</div></div>
+    <div class="b m" data-s="sqrt">\[\sqrt{c}=1.71\;\Rightarrow\;c=1.71^2\approx\$2.91\]<div class="r">"The monetary value of its expected payoff": about $2.91. Indeed, "a few dollars".</div></div>
+    <div class="b simp" data-p="book p. 23" data-s="sqrt">From here on the book drops risk preferences and simply <b>assumes every player's preferences can be represented by expected payoffs</b>. <span class="tag t-as">ASSUMPTION</span> More: Kreps (1990a) ch. 3; Mas-Colell et al. (1995) ch. 6.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 2.3 ======================= -->
+<section class="scr" id="s-231" data-part="2.3 Rational choice" data-t="2.3.1 Rationality revisited">
+  <span class="ref"><b>§2.3.1 Rationality Revisited</b>, Definition 2.5 · book p. 24 · PDF p. 31 · looks back to the four assumptions of §1.2</span>
+  <h2>Rational = picks the highest expected payoff</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="book p. 24" data-s="ch1">We defined a rational player as one who chooses an action that maximizes his payoff among the set of all possible actions. Recall that the four rational choice assumptions in Section 1.2 included a requirement that the player know "exactly how each action affects which outcome will materialize."</div>
+    <div class="b verb" data-p="book p. 24" data-s="upg">For this knowledge to be meaningful and to guarantee that the player is correctly perceiving the decision problem when outcomes can be stochastic, it must be the case that he fully understands how each action translates into a lottery over the set of possible outcomes. In other words, the player knows that by choosing actions he is choosing lotteries, and he knows exactly what the probability of each outcome is, conditional on his choice of an action.</div>
+    <div class="b simp" data-p="book p. 24" data-s="upg">Combine this knowledge requirement with expected payoff as the way to value lotteries, and rationality gets a natural definition:</div>
+    <div class="b verb def" data-p="Definition 2.5 · book p. 24" data-s="argmax"><span class="tag t-def">DEFINITION</span>A player facing a decision problem with a payoff function \(u(\cdot)\) over outcomes is <b>rational</b> if he chooses an action \(a\in A\) that maximizes his expected payoff. That is, \(a^*\in A\) is chosen if and only if \(v(a^*)=E[u(x)\mid a^*]\ge E[u(x)\mid a]=v(a)\) for all \(a\in A\).
+      <div class="legend"><b>Symbols</b><table><tr><td>\(a^*\)</td><td>"a-star": the chosen (best) action</td></tr><tr><td>\(\ge\) for all \(a\in A\)</td><td>no other action has a higher expected payoff</td></tr><tr><td>"if and only if"</td><td>works both ways: chosen ⇔ best</td></tr></table></div></div>
+    <div class="b simp" data-p="book p. 24" data-s="argmax">The player understands what each action does (in probabilities) and picks the one with the highest expected payoff. In Figures 2.1 and 2.3 that was g.</div>
+    <div class="b m" data-s="argmax">\[\text{Fig 2.3: } v(g)=6.5\ge v(s)=5 \Rightarrow a^*=g;\qquad \text{Fig 2.1: } 7.5\ge5\Rightarrow a^*=g\]</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<section class="scr" id="s-232a" data-part="2.3 Rational choice" data-t="2.3.2 The MBA (Fig 2.4)">
+  <span class="ref"><b>§2.3.2 Maximizing Expected Payoffs</b> (part 1: finite) · book pp. 24–25 · PDF pp. 31–32</span>
+  <h2>Should you quit your job for an MBA?</h2>
+  <div class="wrap"><div class="read">
+    <div class="b simp" data-p="book p. 24" data-s="tbl"><span class="tag t-ex">EXAMPLE</span><span class="tag t-arb">CHOSEN NUMBER</span>You've worked since college and consider an MBA at a top school. It costs <b>10</b>, including the income lost during two years of study. Your future income depends on how strong the labor market is over the next decade.</div>
+    <div class="b verb" data-p="book p. 24" data-s="tbl">If the labor market is strong then your income value from having an MBA is 32, while your income value from your current status is 12. If the labor market is average then your income value from having an MBA is 16, while your income value from your current status is 8. If the labor market is weak then your income value from having an MBA is 12, while your income value from your current status is 4. After spending some time researching the topic, you learn that the labor market will be strong with probability 0.25, average with probability 0.5, and weak with probability 0.25. Should you get the MBA?</div>
+    <div class="b simp" data-p="book p. 24" data-s="t0">Figure 2.4 draws this. After "Get MBA", the cost 10 is subtracted from the income in each of the three states of Nature.</div>
+    <div class="b m" data-s="t1">\[32-10=22,\qquad 16-10=6,\qquad 12-10=2\]<div class="r">Net payoffs after getting the MBA (strong, average, weak).</div></div>
+    <div class="b m" data-s="g">\[v(\text{Get MBA})=0.25\times22+0.5\times6+0.25\times2\]<div class="r"><b>Rule:</b> Definition 2.3 with three outcomes.</div></div>
+    <div class="b m" data-s="g">\[=5.5+3+0.5=9\]</div>
+    <div class="b m" data-s="d">\[v(\text{Don't})=0.25\times12+0.5\times8+0.25\times4=3+4+1=8\]</div>
+    <div class="b m" data-s="win">\[9&gt;8\;\Rightarrow\;\text{get the MBA}\]<div class="r">The book: "given the parameters of the problem, it is worth getting the MBA." <span class="tag t-der">DERIVED</span></div></div>
+    <div class="b m" data-s="cost"><span class="tag t-me">NOT IN BOOK</span> How expensive could the MBA be and still be worth it?
+      \[v(\text{Get})=0.25\times32+0.5\times16+0.25\times12-c=19-c\ \ge 8\iff c\le11\]<div class="r">Move the cost slider. (Exercise 2.1 asks a related question.)</div></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<section class="scr" id="s-232b" data-part="2.3 Rational choice" data-t="2.3.2 How much water? (a = 18)">
+  <span class="ref"><b>§2.3.2 Maximizing Expected Payoffs</b> (part 2: continuous), footnote 5 · book pp. 25–26 · PDF pp. 32–33 · builds on §2.2.2</span>
+  <h2>The tomato garden with a water bill</h2>
+  <div class="wrap"><div class="read">
+    <div class="b simp" data-p="book p. 25" data-s="recall">Now maximize with a continuous set of actions. Same tomato set-up as §2.2.2: \(A=[0,50]\), \(X=[0,100]\), \(x\mid a\sim U[0,2a]\), so \(v(a)=E[u(x)\mid a]=\frac{1}{2a}\int_0^{2a}u(x)\,dx\).</div>
+    <div class="b verb" data-p="book p. 25" data-s="bc"><span class="tag t-arb">CHOSEN NUMBER</span>To account for the cost of water, assume that choosing \(a\in A\) imposes a payoff cost of \(2a\) (you can think of 2 being the cost of a gallon of water). Also assume that the payoff value from quantity \(x\) is given by the function \(u(x)=18\sqrt{x}\). (The square root function implies that the added value of every extra unit is less than the added value of the previous unit because this function is concave.)</div>
+    <div class="b m" data-s="bc">\[\max_{a\in[0,50]}\;\frac{1}{2a}\int_0^{2a}18\sqrt{x}\,dx\;-\;2a\]<div class="r">Expected benefit minus cost. The book: "the player's mathematical representation of the decision problem".</div></div>
+    <div class="b m" data-s="net">\[=\max_{a}\;12\sqrt{2a}-2a\]<div class="r">The integral was already solved in §2.2.2 (= \(12\sqrt{2a}\)).</div></div>
+    <div class="b m" data-s="slope">\[12\sqrt{2a}=12\,(2a)^{1/2}\]<div class="r">Rewrite as a power so we can differentiate.</div></div>
+    <div class="b m" data-s="slope">\[\frac{d}{da}\,12(2a)^{1/2}=12\cdot\tfrac12(2a)^{-1/2}\cdot2=\frac{12}{\sqrt{2a}}\]<div class="r"><b>Rule (chain rule):</b> bring the power ½ down, lower the power by 1 to −½, then multiply by the inner derivative \(\frac{d}{da}(2a)=2\). \(12\cdot\tfrac12\cdot2=12\).</div><div class="n">at a = 8: 12/√16 = 3 · at a = 18: 12/6 = 2 · at a = 32: 12/8 = 1.5</div></div>
+    <div class="b m" data-s="slope">\[\frac{d}{da}(-2a)=-2\]<div class="r">The cost rises by 2 per gallon.</div></div>
+    <div class="b m" data-s="slope0">\[\frac{12}{\sqrt{2a}}-2=0\]<div class="r"><b>First-order condition:</b> at the top of the hill the slope is zero (extra benefit of one more gallon = extra cost).</div></div>
+    <div class="b m" data-s="slope0">\[\frac{12}{\sqrt{2a}}=2\;\Rightarrow\;\sqrt{2a}=\frac{12}{2}=6\]<div class="r">Add 2 to both sides; multiply both sides by \(\sqrt{2a}\) and divide by 2.</div></div>
+    <div class="b m" data-s="opt">\[2a=6^2=36\;\Rightarrow\;a=18\]<div class="r">Square both sides, divide by 2. <span class="tag t-der">DERIVED</span> The book: "the quantity of water that maximizes the player's net expected payoff."</div></div>
+    <div class="b m" data-s="opt">\[12\sqrt{2\cdot18}-2\cdot18=12\cdot6-36=72-36=36\]<div class="r">Plug \(a=18\) back in: the expected net payoff is <b>36</b>.</div></div>
+    <div class="b m" data-s="opt">\[\frac{d^2}{da^2}=\frac{d}{da}\,12(2a)^{-1/2}=12\cdot(-\tfrac12)(2a)^{-3/2}\cdot2=-12(2a)^{-3/2}&lt;0\]<div class="r">Footnote 5, <b>second-order condition</b>: the second derivative is negative for every \(a&gt;0\), so the curve is concave (a hill, not a valley) and \(a=18\) is a maximum.</div></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 2.4 ======================= -->
+<section class="scr" id="s-241" data-part="2.4 Time" data-t="2.4.1 Backward induction (Fig 2.5→2.6)">
+  <span class="ref"><b>§2.4 Decisions over Time · §2.4.1 Backward Induction</b> · book pp. 26–28 · PDF pp. 33–35 · twist on Figure 2.2</span>
+  <h2>Decide later, think now: solve the tree from the right</h2>
+  <div class="wrap"><div class="read">
+    <div class="b simp" data-p="book p. 26" data-s="f22">So far every problem was static: choose once, then an outcome appears and the payoff arrives. Many problems need decisions <b>in sequence</b>, one after another, in an order the problem dictates.</div>
+    <div class="b simp" data-p="book p. 26" data-s="f25"><span class="tag t-arb">CHOSEN NUMBER</span>Take Figure 2.2 with a twist. After Nature reveals whether the R&amp;D succeeded, the player decides again: launch a <b>marketing campaign</b> (m) or do nothing (d). This is possible only if the R&amp;D was done. The campaign <b>doubles profits</b> if the product succeeds (not if it fails) and <b>costs 6</b>. This is Figure 2.5.</div>
+    <div class="b m" data-s="f25">\[m:\ \ 2\times10-6=14\ \ \text{(product succeeds)},\qquad 0-6=-6\ \ \text{(fails)};\qquad d:\ 10\text{ or }0\]<div class="r">The book: "This explains the payoff of 20 − 6 = 14."</div></div>
+    <div class="b verb" data-p="book p. 26" data-s="f25"><span class="tag t-as">ASSUMPTION</span>Now the question of whether the player should choose g or s is not as simple as before, because it may depend on what he will do later, after the fate of the R&amp;D project is determined by Nature. Our assumption that the player is rational has some strong implications: he will be rational at every stage at which he faces a decision. At the beginning of the problem the player knows that he will act optimally to maximize his expected payoff at later stages, hence he can predict what he will do there.</div>
+    <div class="b simp" data-p="book p. 26" data-s="groups"><span class="tag t-def">DEFINITION</span>This is <b>dynamic programming</b>, or <b>backward induction</b>. Sort the player's decision nodes into groups. <b>Group 1</b>: nodes followed by no more decisions (only Nature or payoffs); in Figure 2.5, both m/d nodes. <b>Group 2</b>: nodes whose later decisions are all Group 1; here, the first g/s node. Higher groups are defined the same way.</div>
+    <div class="b simp" data-p="book pp. 26–27" data-s="groups">The procedure: find the best action at each Group 1 node; its expected payoff becomes the <b>value</b> of that node; throw away the branches behind it; repeat, moving backward, until every decision node is solved.</div>
+    <div class="b m" data-s="sm">\[E[u\mid\text{R\&amp;D succeeds},\,m]=0.9\times14+0.1\times(-6)=12.6-0.6=12\]<div class="r">Group 1 node after an R&amp;D success: value of m.</div></div>
+    <div class="b m" data-s="sd">\[E[u\mid\text{R\&amp;D succeeds},\,d]=0.9\times10+0.1\times0=9\;\Rightarrow\;\text{choose } m\ (12&gt;9)\]</div>
+    <div class="b m" data-s="fm">\[E[u\mid\text{R\&amp;D fails},\,m]=0.5\times14+0.5\times(-6)=7-3=4\]<div class="r">Group 1 node after an R&amp;D failure.</div></div>
+    <div class="b m" data-s="fd">\[E[u\mid\text{R\&amp;D fails},\,d]=0.5\times10+0.5\times0=5\;\Rightarrow\;\text{choose } d\ (5&gt;4)\]</div>
+    <div class="b simp" data-p="book p. 27" data-s="f26">Fold these best choices into the tree: each Group 1 node is replaced by its value (12 and 5). This is the "reduced" tree, Figure 2.6.</div>
+    <div class="b m" data-s="vg">\[v(g)=0.625\times12+0.375\times5=7.5+1.875=9.375\]<div class="r">Now g is a simple lottery over the values 12 and 5.</div></div>
+    <div class="b m" data-s="done">\[v(s)=5\;\Rightarrow\;9.375&gt;5\;\Rightarrow\;\text{choose } g\]<div class="r"><span class="tag t-der">DERIVED</span> The full plan: go ahead with R&amp;D; then market (m) if it succeeds, do nothing (d) if it fails.</div></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<section class="scr" id="s-242a" data-part="2.4 Time" data-t="2.4.2 Why discount?">
+  <span class="ref"><b>§2.4.2 Discounting Future Payoffs</b> (part 1) · book p. 28 · PDF p. 35</span>
+  <h2>A dollar tomorrow is worth less than a dollar today</h2>
+  <div class="wrap"><div class="read">
+    <div class="b simp" data-p="book p. 28" data-s="grow">Until now the R&amp;D cost (paid at the start) and the benefit (arriving later) counted equally: $1 today = $1 tomorrow. In decision analysis the convention is to <b>discount</b> the future: a dollar tomorrow is worth less than a dollar today. Reason 1 is finance:</div>
+    <div class="b verb" data-p="book p. 28" data-s="grow"><span class="tag t-arb">CHOSEN NUMBER</span>Imagine that you can invest money today in an interest-bearing savings account that yields 2% interest a year. If you invest $100 today then you can receive $100 × 1.02 = $102 in a year, $100 × (1.02)² = $104.04 in two years, and similarly $100 × (1.02)^t in t years.</div>
+    <div class="b m" data-s="grow">\[100\times1.02=102,\qquad 102\times1.02=104.04\]<div class="r"><b>Rule:</b> each year the amount is multiplied by \(1+0.02\).</div></div>
+    <div class="b verb" data-p="book p. 28" data-s="pv">As a consequence, the opposite should be true: any amount $x that is expected in t years will be worth \(\$v=\frac{x}{(1.02)^t}\) today precisely because we need only to invest $v today in order to get $x in t years. More generally, if the interest rate is r% per period, then any amount $x that is received in t periods is discounted and is worth only \(\frac{x}{(1+r)^t}\) today.</div>
+    <div class="b m" data-s="pv">\[v\,(1.02)^t=x\;\Rightarrow\;v=\frac{x}{(1.02)^t}\]<div class="r"><b>Rule:</b> divide both sides by \((1.02)^t\).</div><div class="n">$104.04 in 2 years → 104.04 / 1.0404 = $100 today</div></div>
+    <div class="b simp" data-p="book p. 28" data-s="surv">Reason 2 is uncertainty about the future. You'll most likely be alive and well next year, but there's always a small chance you won't (that's why life insurers use actuarial tables). <span class="tag t-as">ASSUMPTION</span> Say the player is alive and well next period with probability \(\delta\in(0,1)\) and not with probability \(1-\delta\).</div>
+    <div class="b m" data-s="surv">\[v=\delta\,x+(1-\delta)\times0=\delta x&lt;x\]<div class="r"><b>Rule:</b> expected payoff of a two-outcome lottery. The book: "if he is offered a payoff of x in one period then his expected utility is v = δx".</div><div class="n">δ = 0.9, x = 10 → v = 9</div></div>
+    <div class="b m" data-s="surv">\[\text{in } t \text{ periods: }\ \underbrace{\delta\cdot\delta\cdots\delta}_{t\text{ times}}\,x=\delta^t x\]<div class="r">He must survive each period in turn: multiply the probabilities.</div><div class="n">δ = 0.9, t = 3, x = 10 → 0.729 × 10 = 7.29</div></div>
+    <div class="b verb def" data-p="book pp. 28–29" data-s="stream"><span class="tag t-def">DEFINITION</span>More generally, if a player expects to receive a stream of payments \(x_1,x_2,\dots,x_T\) over the periods \(t=1,2,\dots,T\), and he evaluates payments with the utility function \(u(x)\) in every period, then in the first period \(t=1\) his discounted sum of future payoffs is defined by
+      \[v(x_1,x_2,\dots,x_T)=u(x_1)+\delta u(x_2)+\dots+\delta^{T-1}u(x_T)=\sum_{t=1}^{T}\delta^{t-1}u(x_t).\]
+      <div class="legend"><b>Symbols</b><table><tr><td>\(\delta\)</td><td>discount factor, between 0 and 1</td></tr><tr><td>\(\delta^{t-1}\)</td><td>weight of period t: today (t = 1) gets \(\delta^0=1\)</td></tr></table></div></div>
+    <div class="b m" data-s="stream"><span class="tag t-me">NOT IN BOOK</span>
+      \[x=(10,10,10),\ u(x)=x,\ \delta=0.9:\quad 10+0.9(10)+0.81(10)=10+9+8.1=27.1\]</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<section class="scr" id="s-242b" data-part="2.4 Time" data-t="2.4.2 R&D with discounting (Fig 2.7)">
+  <span class="ref"><b>§2.4.2 Discounting Future Payoffs</b> (part 2), Figure 2.7 · book pp. 28–29 · PDF pp. 35–36 · simple R&amp;D of Figures 2.1/2.3</span>
+  <h2>Patience decides: go ahead only if δ &gt; 0.4</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="book p. 29" data-s="f27">The reason that discounting future payoffs is important is that changes in the discount rate will change the way decisions today are traded off against future payoffs.</div>
+    <div class="b simp" data-p="book p. 29" data-s="f27">Back to the simple R&amp;D. A successful product line, worth 10, comes <b>one period later</b>, with probability 0.75 after g and 0.5 after s. The R&amp;D cost of 1 is paid <b>today</b>. Future payoffs are discounted by \(\delta\). This is Figure 2.7.</div>
+    <div class="b m" data-s="f27">\[g:\ \ 10\delta-1\ \ \text{or}\ \ -1;\qquad s:\ \ 10\delta\ \ \text{or}\ \ 0\]<div class="r">The future 10 is multiplied by δ; today's cost of 1 is not discounted.</div></div>
+    <div class="b m" data-s="vg">\[v(g)=0.75\times(10\delta-1)+0.25\times(-1)\]<div class="r">Definition 2.3 on Figure 2.7.</div></div>
+    <div class="b m" data-s="vg">\[=7.5\delta-0.75-0.25=7.5\delta-1\]<div class="r"><b>Rule:</b> distribute 0.75 over the bracket, then combine −0.75 − 0.25 = −1.</div></div>
+    <div class="b m" data-s="vs">\[v(s)=0.5\times10\delta+0.5\times0=5\delta\]</div>
+    <div class="b m" data-s="ineq">\[\text{choose } g\iff 7.5\delta-1&gt;5\delta\]</div>
+    <div class="b m" data-s="cross">\[\iff 2.5\delta&gt;1\iff \delta&gt;0.4\]<div class="r"><b>Rule:</b> subtract 5δ from both sides and add 1; then divide by 2.5. <span class="tag t-der">DERIVED</span></div></div>
+    <div class="b m" data-s="cross"><span class="tag t-me">NOT IN BOOK</span>
+      \[\delta=0.6:\ 3.5&gt;3\ (g)\qquad \delta=0.3:\ 1.25&lt;1.5\ (s)\]</div>
+    <div class="b verb" data-p="book p. 29" data-s="cross">The intuition is quite straightforward: the cost of the investment equal to 1 is borne today, and hence evaluated at a value of 1 regardless of the discount factor δ. Future payoffs, however, are discounted at the rate of δ. Hence as δ gets smaller the value of the future benefits from R&amp;D decreases, while the value of today's costs remains the same, and once δ drops below the critical value of 0.4 the costs are no longer covered by the added benefits.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 2.5 ======================= -->
+<section class="scr" id="s-251" data-part="2.5 Applications" data-t="2.5.1 Value of information (Fig 2.8)">
+  <span class="ref"><b>§2.5.1 The Value of Information</b> · book pp. 29–31 · PDF pp. 36–38 · Figure 2.8 compared with Figure 2.4 (§2.3.2)</span>
+  <h2>What is an oracle's tip worth?</h2>
+  <div class="wrap"><div class="read">
+    <div class="b simp" data-p="book p. 29" data-s="f24">A rational player maximizes expected payoff, so he is right <b>on average</b>. If he knew Nature's choice in advance he might choose differently. Recall the MBA: 9 with the MBA against 8 without, so he quits his job and goes back to school.</div>
+    <div class="b verb" data-p="book p. 30" data-s="oracle"><span class="tag t-ex">EXAMPLE</span>Now imagine that an all-knowing oracle appears before the player the moment before he is about to resign from his job and says, "I know what the state of the labor market will be and I can tell you for a price." If you are the player, the questions that you need to answer are, first, is this information valuable, and second, how much is it worth?</div>
+    <div class="b verb" data-p="book p. 30" data-s="oracle">It is quite easy to answer the first question: the information is valuable if it may cause you to change the decision you would have made without it.</div>
+    <div class="b m" data-s="st">\[\text{strong: } 22\ (\text{MBA})&gt;12\ (\text{don't}) \Rightarrow \text{MBA, no change}\]</div>
+    <div class="b m" data-s="av">\[\text{average: } 6&lt;8 \Rightarrow \text{don't, }\textbf{change!}\]</div>
+    <div class="b m" data-s="wk">\[\text{weak: } 2&lt;4 \Rightarrow \text{don't, }\textbf{change!}\]<div class="r">The book: "it is quite clear that the oracle has what may be considered valuable information."</div></div>
+    <div class="b simp" data-p="book p. 30" data-s="f28">How much is it worth? Compare the expected payoff the player anticipates <b>before deciding</b>, without the oracle and with the oracle. The difference is the value of the information. Keep the same probabilities of the three states, but now the choice can <b>depend on the state</b>. This is Figure 2.8: Nature (told by the oracle) moves first, then the player decides.</div>
+    <div class="b m" data-s="f28">\[\text{without oracle: } 9\]<div class="r">The expected value of Figure 2.4 (always get the MBA).</div></div>
+    <div class="b m" data-s="e28">\[\text{with oracle: } E[u]=0.25\times22+0.5\times8+0.25\times4=5.5+4+1=10.5\]<div class="r">Strong → MBA (22); average → stay (8); weak → stay (4).</div></div>
+    <div class="b m" data-s="val">\[10.5-9=1.5\]<div class="r"><span class="tag t-der">DERIVED</span> The book: "the oracle's information is worth 1.5 to the player."</div></div>
+    <div class="b simp" data-p="book pp. 30–31" data-s="val">In general: compare the decision problem with the extra information to the one without it. <span class="tag t-as">ASSUMPTION</span> This assumes the player knows what information he could receive, how each piece affects payoffs, and the probabilities: demanding, but a useful framework for valuing information.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<section class="scr" id="s-252" data-part="2.5 Applications" data-t="2.5.2 Consumption over time">
+  <span class="ref"><b>§2.5.2 Discounted Future Consumption</b>, equations (2.1)–(2.2), footnote 6 · book pp. 31–32 · PDF pp. 38–39 · uses δ from §2.4.2</span>
+  <h2>Eat now or save for tomorrow?</h2>
+  <div class="wrap"><div class="read">
+    <div class="b simp" data-p="book p. 31" data-s="split"><span class="tag t-ex">EXAMPLE</span>Income arrives now and then (a monthly paycheck), but we consume in between (weekly groceries). Spend too much in week one and you go hungry at the end of the month. This is <b>choosing consumption over time</b>.</div>
+    <div class="b verb" data-p="book p. 31" data-s="split">Imagine a player who has $K today that need to be consumed over the next two periods, t = 1, 2. The utility over consuming $x in any period is given by the concave utility function u(x), with u′(x) &gt; 0 and u″(x) &lt; 0. At period t = 1, the player values his utility from consuming \(x_2\) in period t = 2 at the discounted value of \(\delta u(x_2)\), so that at period t = 1 the player maximizes his present value of utility given by
+      \[\max_{x}\ u(x)+\delta\,u(K-x)\]
+      <div class="legend"><b>Symbols</b><table><tr><td>\(x\)</td><td>consumed today (t = 1)</td></tr><tr><td>\(K-x\)</td><td>what is left for tomorrow (t = 2)</td></tr><tr><td>\(u'&gt;0,\ u''&lt;0\)</td><td>more is better, but each extra dollar adds less (concave)</td></tr></table></div></div>
+    <div class="b m" data-s="foc">\[\frac{d}{dx}\,u(x)=u'(x)\]<div class="r">Differentiate the first part.</div></div>
+    <div class="b m" data-s="foc">\[\frac{d}{dx}\,\delta u(K-x)=\delta\,u'(K-x)\cdot(-1)\]<div class="r"><b>Rule (chain rule):</b> the inner function \(K-x\) has derivative −1.</div></div>
+    <div class="b m" data-s="foc">\[u'(x)-\delta u'(K-x)=0\;\iff\;u'(x)=\delta\,u'(K-x)\qquad(2.1)\]<div class="r">First-order condition: set the derivative to zero. This is the book's equation (2.1).</div></div>
+    <div class="b simp" data-p="footnote 6 · book p. 31" data-s="foc">Because \(u\) is concave, the second-order condition holds, so the solution of (2.1) is the maximum. <span class="tag t-typo">BOOK SLIP</span> The footnote says the second derivative must "be zero"; it should say <b>negative</b>: \(u''(x)+\delta u''(K-x)&lt;0\).</div>
+    <div class="b m" data-s="ln"><span class="tag t-arb">CHOSEN NUMBER</span>
+      \[u(x)=\ln x\;\Rightarrow\;u'(x)=\frac1x\]<div class="r">The book's example function.</div></div>
+    <div class="b m" data-s="ln">\[\frac1x=\frac{\delta}{K-x}\]<div class="r">Plug \(u'\) into (2.1): \(u'(K-x)=\frac{1}{K-x}\).</div></div>
+    <div class="b m" data-s="ln">\[K-x=\delta x\]<div class="r"><b>Rule:</b> cross-multiply.</div></div>
+    <div class="b m" data-s="ln">\[K=x+\delta x=x(1+\delta)\;\Rightarrow\;x^*=\frac{K}{1+\delta},\qquad K-x^*=\frac{\delta K}{1+\delta}\qquad(2.2)\]<div class="r">Collect the x terms, factor, divide by \(1+\delta\). <span class="tag t-der">DERIVED</span> The book's equation (2.2).</div></div>
+    <div class="b m" data-s="nums"><span class="tag t-me">NOT IN BOOK</span> numbers with K = 100:
+      \[\delta=1:\ 50\,/\,50\qquad \delta=0.5:\ 66.7\,/\,33.3\qquad \delta=0.1:\ 90.9\,/\,9.1\]</div>
+    <div class="b verb" data-p="book p. 32" data-s="mu">Because the player needs to allocate a scarce resource, K, across the two periods, the optimal solution equates the marginal values across the two periods, taking into account that the second period is discounted by the factor δ.</div>
+    <div class="b verb" data-p="book p. 32" data-s="nums">Turning to the specific form using the natural log function in (2.2), we can see that when period t = 2 is not discounted (δ = 1) then the player splits K equally between the two periods. This is the case in which the player perfectly smooths his first-period resource across the two periods. As discounting becomes stronger, more of the scarce resource is consumed in the first period, and when the second period is completely discounted (δ goes to zero) then the player consumes all of the resource in the first period.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 2.6 ======================= -->
+<section class="scr" id="s-26" data-part="2.6 Practice" data-t="2.6 Framing: the Asian disease">
+  <span class="ref"><b>§2.6 Theory versus Practice</b> · book pp. 32–33 · PDF pp. 39–40</span>
+  <h2>Same problem, different words, different choice</h2>
+  <div class="wrap"><div class="read">
+    <div class="b simp" data-p="book p. 32" data-s="g1">A rational player fully understands his problem, so <b>any faithful presentation</b> of it should lead to the same choice. Yet Amos Tversky and Daniel Kahneman (1981) showed that <b>framing</b>, the way a problem is presented, changes choices. That would break our rational choice assumptions.</div>
+    <div class="b verb" data-p="book p. 32" data-s="g1"><span class="tag t-ev">EVIDENCE</span>Physician participants were asked to "imagine that the U.S. is preparing for the outbreak of an unusual Asian disease, which is expected to kill 600 people. Two alternative programs to combat the disease have been proposed. Assume the exact scientific estimates of the consequences of the programs are as follows." The first group of participants was presented with a decision problem between two programs:<br><b>Program A</b> 200 people will be saved.<br><b>Program B</b> There is a 1/3 probability that 600 people will be saved and a 2/3 probability that no people will be saved.</div>
+    <div class="b simp" data-p="book p. 32" data-s="r1">Result: <b>72%</b> chose A, 28% chose B.</div>
+    <div class="b verb" data-p="book p. 32" data-s="g2">The second group of participants was presented with the following choice:<br><b>Program C</b> 400 people will die.<br><b>Program D</b> There is a 1/3 probability that nobody will die, and a 2/3 probability that 600 people will die.</div>
+    <div class="b simp" data-p="book p. 33" data-s="r2">Result: <b>78%</b> chose D, 22% chose C.</div>
+    <div class="b m" data-s="eq">\[A:\ 200\text{ saved of }600\iff 600-200=400\text{ die}\iff C\]</div>
+    <div class="b m" data-s="eq">\[D:\ \text{nobody dies}=600\text{ saved }(\tfrac13),\ \ 600\text{ die}=0\text{ saved }(\tfrac23)\iff B\]<div class="r">Same lottery. Both have \(E[\text{saved}]=\tfrac13\times600=200\).</div></div>
+    <div class="b verb" data-p="book p. 33" data-s="eq">Notice, however, that programs A and C are identical, as are programs B and D. A change in the framing of the decision problem between the two groups of participants produced a "preference reversal," with the first group preferring program A/C and the second group preferring program B/D.</div>
+    <div class="b simp" data-p="book p. 33" data-s="eq">Many argue that framing biases affect everyday decisions. Preference reversals are central to <b>behavioral economics</b>, which studies behavior that contradicts rational choice theory.</div>
+    <div class="b verb" data-p="book p. 33" data-s="eq">Nevertheless the rather naive and simple framework of rational choice theory goes a long way toward helping us understand the decisions of many individuals. Furthermore many argue that the "rational" decision makers will drive out the irrational ones when the stakes are high enough, and hence when we look at behavior that persists in situations for which some people have the opportunity to learn the environment, that behavior will often be consistent with rational choice theory. I will use the rational choice framework throughout this book, and I will leave its defense to others.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 2.7 ======================= -->
+<section class="scr" id="s-27" data-part="2.7 Summary" data-t="2.7 Summary">
+  <span class="ref"><b>§2.7 Summary</b> · book p. 33 · PDF p. 40</span>
+  <h2>The whole chapter in seven sentences</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="book p. 33" data-s="1">When prospects are uncertain, a rational decision maker needs to put structure on the problem in the form of probability distributions over outcomes that we call lotteries.</div>
+    <div class="b verb" data-p="book p. 33" data-s="2">Whether the acts of Nature evolve over time or whether they are chosen once and for all, a rational player cares only about the distribution over final outcomes. Hence any series of compound lotteries can be compressed to its equivalent simple lottery.</div>
+    <div class="b verb" data-p="book p. 33" data-s="3">When evaluating lotteries, we use the expected payoff criterion. Hence every lottery is evaluated by the expected payoff it offers the player.</div>
+    <div class="b verb" data-p="book p. 33" data-s="4">Unlike certain outcomes in which only the order of preferences matters, when random outcomes are evaluated with expected payoffs, the magnitude of payoffs matters as well. The difference in payoff values between outcomes will also be related to a player's risk preferences.</div>
+    <div class="b verb" data-p="book p. 33" data-s="5">Rational players will always choose the action that offers them the highest expected payoff.</div>
+    <div class="b verb" data-p="book p. 33" data-s="6">When decisions need to be made over time, a rational player will solve his problem "backwards" so that early decisions take into account later decisions.</div>
+    <div class="b verb" data-p="book p. 33" data-s="7">Payoffs that are received in future periods will often be discounted in earlier periods to reflect impatience, costs of capital, or uncertainty over whether future periods will be relevant.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<section class="scr" id="ex-1" data-part="Exercises" data-t="Ex 2.1 MBA with p">
+  <span class="ref"><b>§2.8 Exercise 2.1</b> Getting an MBA · book pp. 33–34 · PDF pp. 40–41 · builds on §2.3.2</span>
+  <h2>Ex 2.1 — MBA when Pr(strong) = p</h2>
+  <div class="cols">
+    <div>
+      <div class="legend"><b>Symbols</b><table>
+        <tr><td>\(p\), \(0.5\), \(0.5-p\)</td><td>Pr(strong), Pr(average), Pr(weak); so \(0\le p\le0.5\)</td></tr>
+        <tr><td>\(c\)</td><td>tuition price in (b), replacing the cost 10</td></tr>
+      </table></div>
+      <div class="steps"><b>(a) Derivation</b>
+        <div class="step">\[v(\text{MBA})=22p+6(0.5)+2(0.5-p)=20p+4\]<div class="why">22p + 3 + 1 − 2p</div></div>
+        <div class="step">\[v(\text{no})=12p+8(0.5)+4(0.5-p)=8p+6\]<div class="why">12p + 4 + 2 − 4p</div></div>
+        <div class="step">\[20p+4&lt;8p+6\iff12p&lt;2\iff p&lt;\tfrac16\]<div class="why">don't get the MBA if p &lt; 1/6 (indifferent at 1/6)</div></div>
+      </div>
+      <div class="steps"><b>(b) Derivation, p = 0.4</b>
+        <div class="step">\[\text{MBA gross}=0.4(32)+0.5(16)+0.1(12)=12.8+8+1.2=22\]<div class="why">income before paying the price c</div></div>
+        <div class="step">\[v(\text{no})=0.4(12)+0.5(8)+0.1(4)=9.2\]<div class="why"></div></div>
+        <div class="step">\[22-c\ge9.2\iff c\le12.8\]<div class="why">highest price the university can charge: <b>12.8</b></div></div>
+      </div>
+    </div>
+    <video controls preload="metadata" src="media/X21_MBAp.mp4"></video>
+  </div>
+</section>
+
+<!-- 21 Ex 2.2 -->
+<section class="scr" id="ex-2" data-part="Exercises" data-t="Ex 2.2 Recreation">
+  <span class="ref"><b>§2.8 Exercise 2.2</b> Recreation Choices · book p. 34 · PDF p. 41</span>
+  <h2>Ex 2.2 — football, boxing or hike?</h2>
+  <div class="cols">
+    <div>
+      <div class="legend"><b>Symbols</b><table><tr><td>\(p\)</td><td>probability of rain</td></tr></table></div>
+      <table><tr><th></th><th>rain</th><th>shine</th></tr><tr><td>Football</td><td>1</td><td>2</td></tr>
+        <tr><td>Boxing</td><td>3</td><td>0</td></tr><tr><td>Hike</td><td>0</td><td>1</td></tr></table>
+      <div class="steps"><b>Derivation</b>
+        <div class="step">\[E[\text{football}]=p(1)+(1-p)2=2-p\]<div class="why"></div></div>
+        <div class="step">\[E[\text{boxing}]=3p,\qquad E[\text{hike}]=1-p\]<div class="why"></div></div>
+        <div class="step">\[1-p&lt;2-p\ \text{ for every } p\]<div class="why">(a) the hike is <b>never</b> chosen (football is better in both weathers)</div></div>
+        <div class="step">\[2-p&gt;3p\iff p&lt;\tfrac12\]<div class="why">(b) football if p &lt; ½, boxing if p &gt; ½, indifferent at ½</div></div>
+      </div>
+    </div>
+    <video controls preload="metadata" src="media/X22_Recreation.mp4"></video>
+  </div>
+</section>
+
+<!-- 22 Ex 2.3 -->
+<section class="scr" id="ex-3" data-part="Exercises" data-t="Ex 2.3 Dog races">
+  <span class="ref"><b>§2.8 Exercise 2.3</b> At the Dog Races · book p. 34 · PDF p. 41</span>
+  <h2>Ex 2.3 — Snoopy, Lassie or nothing?</h2>
+  <div class="one">
+    <div>
+      <div class="legend"><b>Symbols</b><table>
+        <tr><td>net</td><td>payout minus the $1 stake</td></tr>
+        <tr><td>"anti-insurance"</td><td>+$2 up front, pay back 50% of winnings</td></tr>
+      </table></div>
+      <p><b>(a)</b> Tree: Player → {no bet, Snoopy, Lassie}; after each bet, Nature → win / lose.</p>
+      <div class="steps"><b>(b) Derivation</b>
+        <div class="step">\[\text{Snoopy}: 0.7(2-1)+0.3(-1)=0.7-0.3=0.4\]<div class="why">win w.p. 0.7: net +1</div></div>
+        <div class="step">\[\text{Lassie}: 0.1(11-1)+0.9(-1)=1-0.9=0.1\]<div class="why">win w.p. 0.1: net +10</div></div>
+        <div class="step">\[\text{no bet}=0\Rightarrow\text{bet on Snoopy, } E=\$0.40\]<div class="why"></div></div>
+      </div>
+      <div class="steps"><b>(c) Derivation — "winnings" read as the payout received</b>
+        <div class="step">\[\text{Snoopy}: 2+0.7(2\cdot0.5)-1=1.7\]<div class="why">keep half of the $2 payout</div></div>
+        <div class="step">\[\text{Lassie}: 2+0.1(11\cdot0.5)-1=1.55\]<div class="why"></div></div>
+        <div class="step">\[\text{no bet}: 2\Rightarrow\text{accept, then don't bet } (\$2)\]<div class="why">the deal makes betting worse</div></div>
+      </div>
+      <div class="tip warn"><b>Ambiguity:</b> if "winnings" means <i>net profit</i>, Snoopy gives 2 + 0.7(0.5) − 0.3 = 2.05 &gt; 2, so you'd accept and bet on Snoopy. Either way, <b>accepting</b> beats declining.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 Ex 2.4 -->
+<section class="scr" id="ex-4" data-part="Exercises" data-t="Ex 2.4 Drilling for oil">
+  <span class="ref"><b>§2.8 Exercise 2.4</b> Drilling for Oil · book p. 34 · PDF p. 41</span>
+  <h2>Ex 2.4 — drill or not?</h2>
+  <div class="one">
+    <div>
+      <div class="legend"><b>Symbols</b><table><tr><td>\(p\)</td><td>probability of oil</td></tr><tr><td>$M</td><td>millions of dollars</td></tr></table></div>
+      <p><b>(a)</b> Player → {drill, don't}. Drill → Nature: oil (\(p\)) gives \(4-1=3\); no oil (\(1-p\)) gives \(-1\). Don't gives \(0\).</p>
+      <div class="steps"><b>Derivation</b>
+        <div class="step">\[E[\text{drill}]=p(3)+(1-p)(-1)=4p-1\]<div class="why">same as 4p − 1 (pay 1 for sure, get 4 w.p. p)</div></div>
+        <div class="step">\[p=0.6:\ 4(0.6)-1=1.4&gt;0\]<div class="why">(b) expected value $1.4M, so <b>drill</b></div></div>
+        <div class="step">\[4p-1\ge0\iff p\ge0.25\]<div class="why">(c) minimum p = 0.25</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 24 Ex 2.5 -->
+<section class="scr" id="ex-5" data-part="Exercises" data-t="Ex 2.5 Discount prices (knives)">
+  <span class="ref"><b>§2.8 Exercise 2.5</b> Discount Prices · book pp. 34–35 · PDF pp. 41–42 · method: §2.4.1 backward induction</span>
+  <h2>Ex 2.5 — when to buy the knives?</h2>
+  <div class="cols">
+    <div>
+      <div class="legend"><b>Symbols</b><table>
+        <tr><td>\(P_t\)</td><td>price in week \(t\): 200, 150, 100, 50 (−25% of $200 each week)</td></tr>
+        <tr><td>\(V\)</td><td>your willingness to pay (180); payoff \(V-P_t\)</td></tr>
+        <tr><td>\(q_t\)</td><td>Pr(someone else buys in week \(t\)): 0.2, 0.4, 0.6, 0.8</td></tr>
+      </table></div>
+      <div class="steps"><b>(b) Backward induction</b>
+        <div class="step">\[\text{wk 4}: 180-50=130\]<div class="why">last chance: buy if still there</div></div>
+        <div class="step">\[\text{wk 3}: \text{buy }80\ \text{vs wait }(1-0.6)130=52\Rightarrow\text{buy}\]<div class="why">waiting risks a 0.6 chance it's sold</div></div>
+        <div class="step">\[\text{wk 2}: \text{buy }30\ \text{vs wait }(1-0.4)80=48\Rightarrow\text{wait}\]<div class="why"></div></div>
+        <div class="step">\[\text{wk 1}: \text{buy }-20\ \text{vs wait }(0.8)48=38.4\Rightarrow\text{wait}\]<div class="why"><b>Buy at the start of week 3</b>; expected payoff 38.4</div></div>
+      </div>
+      <div class="steps"><b>(c) Buy in week 1 — find V</b>
+        <div class="step">\[V-200\ \ge\ 0.8(V-150)\iff0.2V\ge80\iff V\ge400\]<div class="why">must beat waiting one week; the other comparisons give smaller bounds (292, 236)</div></div>
+      </div>
+      <div class="steps"><b>(d) Buy in week 4 — find V</b>
+        <div class="step">\[\text{wk 3}: V-100\le0.4(V-50)\iff0.6V\le80\iff V\le133.3\]<div class="why">prefer waiting at week 3</div></div>
+        <div class="step">\[V&gt;50\ \text{ so buying at }\$50\text{ is worth it}\]<div class="why">any 50 &lt; V ≤ 133.33 works (e.g. V = 120)</div></div>
+      </div>
+    </div>
+    <video controls preload="metadata" src="media/X25_Knives.mp4"></video>
+  </div>
+</section>
+
+<!-- 25 Ex 2.6 -->
+<section class="scr" id="ex-6" data-part="Exercises" data-t="Ex 2.6 Real estate">
+  <span class="ref"><b>§2.8 Exercise 2.6</b> Real Estate Development · book p. 35 · PDF p. 42 · method: §2.1.3 uniform CDF</span>
+  <h2>Ex 2.6 — maximum cost of the impact study</h2>
+  <div class="one">
+    <div>
+      <div class="legend"><b>Symbols</b><table>
+        <tr><td>\(S\sim U[40,70]\)</td><td>impact score, uniform: \(\Pr(a\le S\le b)=\frac{b-a}{30}\)</td></tr>
+        <tr><td>$20M</td><td>value of the development if approved</td></tr>
+      </table></div>
+      <div class="steps"><b>Derivation</b>
+        <div class="step">\[\Pr(S&lt;50)=\tfrac{50-40}{30}=\tfrac13,\qquad\Pr(50\le S\le55)=\tfrac{5}{30}=\tfrac16\]<div class="why">length of the interval ÷ 30</div></div>
+        <div class="step">\[\Pr(\text{approve})=\tfrac13(0.35)+\tfrac16(0.05)=0.1167+0.0083=0.125\]<div class="why">above 55: approval probability 0</div></div>
+        <div class="step">\[E[\text{value}]=0.125\times20=\$2.5\text{M}\]<div class="why">risk neutral, so use expected value</div></div>
+      </div>
+      <div class="tip"><b>Answer:</b> the study is worth doing if it costs at most <b>$2.5 million</b> (assuming no study means no project).</div>
+    </div>
+  </div>
+</section>
+
+<!-- 26 Ex 2.10 -->
+<section class="scr" id="ex-7" data-part="Exercises" data-t="Ex 2.10 Surgery">
+  <span class="ref"><b>§2.8 Exercise 2.10</b> Surgery · book pp. 38–39 · PDF pp. 45–46 · methods: §2.3, §2.5.1</span>
+  <h2>Ex 2.10 — surgery, tests and Bayes</h2>
+  <div class="cols">
+    <div>
+      <div class="legend"><b>Symbols</b><table>
+        <tr><td>\(v(x)\)</td><td>payoff of living \(x\) months; \(v(12)=1\), \(v(0)=0\)</td></tr>
+        <tr><td>\(S\), \(F\)</td><td>surgery succeeds (0.7) / fails (0.3)</td></tr>
+        <tr><td>\(+\), \(-\)</td><td>positive / negative test</td></tr>
+        <tr><td>\(\Pr(S\mid+)\)</td><td>probability of success <i>given</i> a positive test</td></tr>
+      </table></div>
+      <div class="steps"><b>(b)</b>
+        <div class="step">\[0.7\,v(12)+0.3\,v(0)=0.7\ \ge\ v(3)\]<div class="why">surgery is a best response iff v(3) ≤ 0.7 (0.7 is the threshold; the book says "lowest", but it's the highest v(3) that still favours surgery)</div></div>
+      </div>
+      <div class="steps"><b>(c) Bayes' rule</b>
+        <div class="step">\[\Pr(+\cap S)=0.7(0.9)=0.63,\quad\Pr(+\cap F)=0.3(0.1)=0.03\]<div class="why">multiply along the tree</div></div>
+        <div class="step">\[\Pr(S\mid+)=\frac{0.63}{0.63+0.03}=\frac{21}{22}\approx0.955\]<div class="why">share of "+" cases that are successes</div></div>
+        <div class="step">\[\text{(d) } 0.955&gt;0.8=v(3)\Rightarrow\text{operate}\]<div class="why"></div></div>
+      </div>
+      <div class="steps"><b>(f) Test with 0.005 death risk</b>
+        <div class="step">\[\Pr(S\mid-)=\frac{0.7(0.1)}{0.34}\approx0.206&lt;0.8\Rightarrow\text{no surgery}\]<div class="why">Pr(−) = 1 − 0.66 = 0.34</div></div>
+        <div class="step">\[0.66(0.955)+0.34(0.8)=0.63+0.272=0.902\]<div class="why">value if he survives the test</div></div>
+        <div class="step">\[0.995(0.902)\approx0.897&gt;0.8\]<div class="why">no test: max(0.7, 0.8) = 0.8. <b>Take the test.</b></div></div>
+      </div>
+    </div>
+    <video controls preload="metadata" src="media/X210_Bayes.mp4"></video>
+  </div>
+</section>
+
+<!-- 27 Ex 2.11 -->
+<section class="scr" id="ex-8" data-part="Exercises" data-t="Ex 2.11 Run or not">
+  <span class="ref"><b>§2.8 Exercise 2.11</b> To Run or Not to Run · book p. 39 · PDF p. 46 · method: §2.5.1 value of information</span>
+  <h2>Ex 2.11 — run with a possibly broken leg?</h2>
+  <div class="one">
+    <div>
+      <div class="legend"><b>Symbols</b><table>
+        <tr><td>\(B\) (0.2)</td><td>leg broken</td></tr><tr><td>\(W\) (0.1)</td><td>you win (independent of B)</td></tr>
+        <tr><td>VPI</td><td>value of perfect information = E[with info] − E[without]</td></tr>
+      </table></div>
+      <div class="steps"><b>(b)</b>
+        <div class="step">\[\text{run}=0.08(100)+0.02(50)+0.72(0)+0.18(-50)=8+1-9=0\]<div class="why">four combinations: 0.8·0.1, 0.2·0.1, 0.8·0.9, 0.2·0.9</div></div>
+        <div class="step">\[\text{don't}=0.2(-10)+0.8(0)=-2\Rightarrow\text{run, } E=0\]<div class="why"></div></div>
+      </div>
+      <div class="steps"><b>(c) Perfect info on the leg</b>
+        <div class="step">\[B: \text{run}=0.1(50)+0.9(-50)=-40\ \text{vs}\ -10\Rightarrow-10\]<div class="why">broken: don't run</div></div>
+        <div class="step">\[\neg B: \text{run}=0.1(100)=10\ \text{vs}\ 0\Rightarrow10\]<div class="why">fine: run</div></div>
+        <div class="step">\[0.2(-10)+0.8(10)=6\Rightarrow\text{VPI}=6-0=6\]<div class="why"></div></div>
+      </div>
+      <div class="steps"><b>(d) Perfect info on winning</b>
+        <div class="step">\[W: \text{run}=0.8(100)+0.2(50)=90\]<div class="why">will win: run</div></div>
+        <div class="step">\[\neg W: \text{run}=0.2(-50)=-10\ \text{vs don't}=-2\Rightarrow-2\]<div class="why">will lose: don't run</div></div>
+        <div class="step">\[0.1(90)+0.9(-2)=7.2\Rightarrow\text{VPI}=7.2\]<div class="why"></div></div>
+      </div>
+      <div class="tip"><b>(e)</b> Yes. Put Nature's "leg" move first, then use <b>conditional</b> win probabilities Pr(W | B) and Pr(W | not B) on the later branches.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 28 Ex 2.13 -->
+<section class="scr" id="ex-9" data-part="Exercises" data-t="Ex 2.13 Three periods">
+  <span class="ref"><b>§2.8 Exercise 2.13</b> Today, Tomorrow, or the Day After · book p. 40 · PDF p. 47 · method: §2.5.2</span>
+  <h2>Ex 2.13 — spend $100 over three periods</h2>
+  <div class="cols">
+    <div>
+      <div class="legend"><b>Symbols</b><table>
+        <tr><td>\(x_t\)</td><td>spending in period \(t\)</td></tr>
+        <tr><td>\(\delta=0.9\), \(\delta^2=0.81\)</td><td>weights on periods 2 and 3</td></tr>
+        <tr><td>\((\ln x)'=1/x\)</td><td>derivative of log</td></tr>
+      </table></div>
+      <div class="steps"><b>(a) Derivation</b>
+        <div class="step">\[\max\ \ln x_1+0.9\ln x_2+0.81\ln x_3\ \ \text{s.t.}\ x_1+x_2+x_3=100\]<div class="why">objective and budget</div></div>
+        <div class="step">\[\frac1{x_1}=\frac{0.9}{x_2}=\frac{0.81}{x_3}\]<div class="why">FOC: moving $1 between any two periods can't help (as eq. 2.1, done pairwise)</div></div>
+        <div class="step">\[x_2=0.9x_1,\quad x_3=0.81x_1\]<div class="why">rearrange</div></div>
+        <div class="step">\[x_1(2.71)=100\Rightarrow x_1\approx36.90,\ x_2\approx33.21,\ x_3\approx29.89\]<div class="why">substitute into the budget</div></div>
+      </div>
+      <div class="steps"><b>(b) +$20 at t = 2</b>
+        <div class="step">\[x_1=\tfrac{120}{2.71}\approx44.28,\ x_2\approx39.85,\ x_3\approx35.87\]<div class="why">total wealth is now 120 (no interest)</div></div>
+        <div class="step">\[\text{save }100-44.28=55.72;\ \text{at }t=2\text{ have }75.72\]<div class="why">the $20 is spread over <b>all</b> periods, even today's</div></div>
+      </div>
+    </div>
+    <video controls preload="metadata" src="media/X213_ThreePeriods.mp4"></video>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="scr" id="ex-10" data-part="Exercises" data-t="Ex 2.7, 2.8, 2.9, 2.12 (later)">
+  <span class="ref"><b>§2.8 Exercises 2.7–2.9, 2.12</b> · book pp. 35–40 · PDF pp. 42–47</span>
+  <h2>Long case exercises — coming in a follow-up</h2>
+  <div class="one"><ul class="big">
+    <li><b>2.7 Toys (WakTek)</b>: multi-stage tree, sensitivity to testing cost, value of market research.</li>
+    <li><b>2.8 Juice (Bozoni)</b>: ordering three risky steps (parallel vs sequential).</li>
+    <li><b>2.9 Steel (AK Steel)</b>: sequential research, option value.</li>
+    <li><b>2.12 More Oil (Chevron Tahiti)</b>: scenarios and the value of test-well information.</li>
+  </ul>
+  <div class="tip"><b>Tools you'll need (all in this deck):</b> expected payoff (§2.2.1), backward induction (§2.4.1), value of information (§2.5.1).</div></div>
+</section>
+
+
+<div class="nav">
+  <button id="prev">◀ back</button>
+  <button id="next">next ▶</button>
+  <button id="play">▶ auto-play</button>
+  <button id="allb" title="reveal every step on this screen">show whole screen</button>
+  <select id="jump"></select>
+  <span class="grow"></span>
+  <span class="mut"><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>Shift</kbd>+<kbd>→</kbd> next screen</span>
+  <span id="cnt"></span>
+  <button id="theme" title="light / dark">☀ / ☾</button>
+</div>
+<script src="../lib/deck.js"></script>
+<script src="ch2.js"></script>
+</body>
+</html>

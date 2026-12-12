@@ -1,0 +1,30 @@
+/* Penjelas Leimar (Bahasa Indonesia). Builds on ../Tadelis/lib/deck.css + ../Math/primer.css */
+:root,[data-theme=dark]{--fem:#e98bb5;--mal:#5aa9e6;} [data-theme=light]{--fem:#b83c78;--mal:#1f6fb2;}
+.kf{color:var(--fem);font-weight:700} .km{color:var(--mal);font-weight:700}
+.verb::before, .verb[data-p]::before { content:"ISI ARTIKEL (terjemahan saya) · hlm. " attr(data-p) !important; }
+.log { border-left-color:var(--acc); background:var(--hl); } .log::before { content:"LOGIKANYA"; color:var(--acc); }
+.ints { border-left-color:var(--grn); background:var(--sbg); font-size:16px; } .ints::before { content:"INTINYA"; color:var(--grn); }
+.kait { border-left-color:var(--pur); background:var(--qbg); } .kait::before { content:"KAITAN KE BAGIAN LAIN"; color:var(--pur); }
+.kait ul, .ints ul, .kon ul, .log ul, .me ul { margin:4px 0 0 18px; padding:0; } .kait li, .ints li, .kon li, .log li, .me li { margin:2px 0; }
+.sym { border-left-color:var(--mut); background:var(--card2); font-size:14.5px; } .sym::before { content:"ARTI SIMBOL"; color:var(--mut); }
+.salah { border-left-color:var(--red); } .salah::before { content:"SALAH CETAK DI BUKU"; color:var(--red); }
+a.pr { color:var(--teal); font-weight:700; text-decoration:none; border-bottom:1px dotted var(--teal); }
+.toc2 td { font-size:14px; vertical-align:top; } .toc2 td:first-child { color:var(--acc); font-weight:700; white-space:nowrap; }
+.mat td { text-align:center; min-width:70px; font-size:15px; } .mat td.hi { background:var(--hl); font-weight:700; }
+.quiz details { background:var(--card); border-left:4px solid #e98bb5; border-radius:7px; padding:7px 12px; margin:7px 0; }
+.quiz summary { cursor:pointer; } .quiz summary b { color:#e98bb5; }
+.quiz .ans { margin-top:6px; color:var(--fg); font-size:14.5px; }
+.mapline { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:14px; margin:6px 0; }
+.mapline > div { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:5px 10px; }
+.mapline > div.now { border-color:var(--acc); background:var(--hl); font-weight:700; }
+.mapline > span { color:var(--mut); }
+/* English labels (index.html has data-lang="en") */
+html[data-lang=en] .verb::before, html[data-lang=en] .verb[data-p]::before { content:"FROM THE ARTICLE (verbatim) · p. " attr(data-p) !important; }
+html[data-lang=en] .verb.par::before { content:"FROM THE ARTICLE (close paraphrase) · p. " attr(data-p) !important; }
+html[data-lang=en] .kon::before { content:"CONCEPT"; } html[data-lang=en] .cth::before { content:"EXAMPLE · " attr(data-n); }
+html[data-lang=en] .coba::before { content:"TRY IT (answer hidden below)"; } html[data-lang=en] .awas::before { content:"CAREFUL"; }
+html[data-lang=en] .m::before { content:"STEP " counter(step) !important; }
+html[data-lang=en] .log::before { content:"THE LOGIC"; } html[data-lang=en] .ints::before { content:"IN SHORT"; }
+html[data-lang=en] .kait::before { content:"LINKS TO OTHER PARTS"; } html[data-lang=en] .sym::before { content:"SYMBOLS"; }
+html[data-lang=en] .salah::before { content:"MISPRINT IN THE BOOK"; }
+#lng { font-size:13px; }

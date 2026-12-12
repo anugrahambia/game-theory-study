@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="id" data-theme="dark" data-lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primer Matematika untuk Tadelis & Durlauf (Bahasa Indonesia)</title>
+<link rel="stylesheet" href="../Tadelis/lib/katex.min.css">
+<link rel="preload" href="../Tadelis/lib/fonts/KaTeX_Main-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../Tadelis/lib/fonts/KaTeX_Math-Italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../Tadelis/lib/fonts/KaTeX_Size1-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../Tadelis/lib/fonts/KaTeX_Size2-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../Tadelis/lib/deck.css">
+<link rel="stylesheet" href="primer.css">
+<script defer src="../Tadelis/lib/katex.min.js"></script>
+<script defer src="../Tadelis/lib/contrib/auto-render.min.js"></script>
+<script>try{const t=localStorage.getItem("tadelis-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<div id="err"></div>
+<div id="tl"></div>
+
+<!-- ======================= 0 ======================= -->
+<section class="scr" id="p0" data-part="Mulai" data-t="Cara memakai primer">
+  <span class="ref"><b>Primer matematika</b> · untuk Tadelis Bab 1–6 dan Durlauf & Blume (Leimar, hlm. 119–126)</span>
+  <h1>Matematika yang kamu butuhkan, dari nol</h1>
+  <p>Setiap topik punya pola yang sama: <b>KONSEP</b> (idenya dalam kata-kata), <b>CONTOH</b> yang diselesaikan <b>LANGKAH</b> demi langkah (satu gerakan aljabar per kotak, dengan aturannya), <b>DIPAKAI DI</b> (di mana persisnya muncul di Tadelis dan Durlauf), lalu <b>COBA SENDIRI</b> dengan jawaban tersembunyi. Gambar di kanan bisa digeser dan diklik. Tekan <b>→</b> untuk maju.</p>
+  <div class="cols">
+    <div>
+      <table class="toc">
+        <tr><th>§</th><th>topik</th><th>dipakai di</th></tr>
+        <tr><td>1</td><td>Aljabar dan pertidaksamaan</td><td>Tadelis 3.1.2, 3.3, 4.1, 6.2</td></tr>
+        <tr><td>2</td><td>Fungsi dan garis lurus</td><td>Tadelis 3.1.2, 4.2, 5.2</td></tr>
+        <tr><td>3</td><td>Turunan: kemiringan kurva</td><td>Tadelis 1 (lat. 1.4), 3.1.2, 4.2, 5.2</td></tr>
+        <tr><td>4</td><td>Turunan parsial dan mencari maksimum</td><td>Tadelis 4.2, 5.2.3; Durlauf hlm. 121</td></tr>
+        <tr><td>5</td><td>Aturan rantai</td><td>Tadelis 5.2.2</td></tr>
+        <tr><td>6</td><td>Dua persamaan, dua variabel</td><td>Tadelis 4.2, 5.2, 6.2</td></tr>
+        <tr><td>7</td><td>Barisan, limit, interval</td><td>Tadelis 4.2, 5.2.4, 6.4</td></tr>
+        <tr><td>8</td><td>Logaritma (ln)</td><td>Tadelis 5.2.2</td></tr>
+      </table>
+    </div>
+    <div>
+      <table class="toc">
+        <tr><th>§</th><th>topik</th><th>dipakai di</th></tr>
+        <tr><td>9</td><td>Notasi Σ dan rata-rata berbobot</td><td>Tadelis 4.3.5, 5.2.2, 6.1</td></tr>
+        <tr><td>10</td><td>Peluang dan nilai harapan</td><td>Tadelis 2.2, 6.1–6.2</td></tr>
+        <tr><td>11</td><td>Integral = luas</td><td>Tadelis 2.2.2, 6.1.2, 6.1.4</td></tr>
+        <tr><td>12</td><td>Densitas (PDF) dan CDF</td><td>Tadelis 2.1.3, 6.1.2, 6.1.4</td></tr>
+        <tr><td>13</td><td>Matriks dan vektor</td><td>Durlauf hlm. 120</td></tr>
+        <tr><td>14</td><td>Titik tetap</td><td>Tadelis 4.2, 6.4</td></tr>
+        <tr><td>15</td><td>Nilai eigen dan vektor eigen</td><td>Durlauf hlm. 120–121</td></tr>
+        <tr><td>16</td><td>Turunan matriks dan kepekaan λ</td><td>Durlauf hlm. 121</td></tr>
+      </table>
+      <p style="font-size:14px" class="mut">Catatan: di dalam widget angka desimal ditulis dengan titik (0.5 = 0,5).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 1 ======================= -->
+<section class="scr" id="p1" data-part="Aljabar" data-t="§1 Pertidaksamaan">
+  <span class="ref"><b>§1 Aljabar dan pertidaksamaan</b></span>
+  <h2>Kerjakan hal yang sama di kedua sisi</h2>
+  <div class="wrap"><div class="read">
+    <div class="b kon" data-s="a">Persamaan (=) dan pertidaksamaan (&gt;, &lt;, ≥, ≤) itu seperti timbangan. Boleh <b>menambah, mengurangi, mengali, membagi</b> kedua sisi dengan angka yang sama, timbangan tetap seimbang. <b>Satu pengecualian:</b> jika mengali atau membagi dengan angka <b>negatif</b>, tanda pertidaksamaan <b>berbalik</b> (&gt; jadi &lt;).</div>
+    <div class="b awas" data-s="a">Mengapa berbalik? \(3&gt;2\), tapi \(-3&lt;-2\). Dikali −1 membalik urutan di garis bilangan.</div>
+    <div class="b cth" data-n="Tadelis 4.1.3 (mafia)" data-s="ex1">Kapan \(-2&gt;-1-z\)?</div>
+    <div class="b m" data-s="ex1">\[-2&gt;-1-z\ \Rightarrow\ -2+1&gt;-z\]<div class="r">Tambahkan 1 ke kedua sisi.</div></div>
+    <div class="b m" data-s="ex1">\[-1&gt;-z\ \Rightarrow\ 1&lt;z\]<div class="r">Kali kedua sisi dengan −1: tanda <b>berbalik</b>. Jadi \(z&gt;1\).</div></div>
+    <div class="b cth" data-n="Tadelis 6.2.1" data-s="ex2">Kapan \(2q-1&gt;1-2q\)?</div>
+    <div class="b m" data-s="ex2">\[2q-1&gt;1-2q\ \Rightarrow\ 4q-1&gt;1\ \Rightarrow\ 4q&gt;2\ \Rightarrow\ q&gt;\tfrac12\]<div class="r">Tambah \(2q\), tambah 1, bagi 4 (positif, tanda tetap).</div></div>
+    <div class="b pakai" data-s="use"><ul><li>Tadelis §3.1.2 (\(p=100-p\Rightarrow p=50\)), §3.3 (nasihat pengacara: \(-4&gt;-5\); PD altruistik: \(\alpha&gt;\frac13\)).</li><li>Tadelis §4.1 (definisi dominasi: "&gt;" di setiap kolom), §4.1.3 (syarat \(z&gt;1\)).</li><li>Tadelis §6.2 (kapan H lebih baik dari T: \(q&gt;\frac12\)).</li></ul></div>
+    <div class="b coba" data-s="try">Selesaikan \(5-3x\ge 11\).<details class="jaw"><summary>lihat jawaban</summary>\(-3x\ge6\Rightarrow x\le-2\) (bagi −3, tanda berbalik).</details></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 2 ======================= -->
+<section class="scr" id="p2" data-part="Aljabar" data-t="§2 Garis lurus">
+  <span class="ref"><b>§2 Fungsi dan garis lurus</b></span>
+  <h2>\(y=mx+c\): kemiringan dan titik potong</h2>
+  <div class="wrap"><div class="read">
+    <div class="b kon" data-s="a">Fungsi = mesin: masukkan \(x\), keluar satu \(y\). Garis lurus \(y=mx+c\): \(c\) = nilai saat \(x=0\) (titik potong sumbu \(y\)); \(m\) = <b>kemiringan</b> = berapa \(y\) naik jika \(x\) naik 1. \(m&lt;0\): garis turun.</div>
+    <div class="b cth" data-n="Tadelis 4.2.2 (permintaan)" data-s="ex1">\(p=100-q\): titik potong 100, kemiringan −1. Tiap unit tambahan menurunkan harga 1.</div>
+    <div class="b cth" data-n="Tadelis 4.2.2 (respons terbaik)" data-s="ex2">Tulis \(q_1=\frac{90-q_2}{2}\) dalam bentuk \(mx+c\).</div>
+    <div class="b m" data-s="ex2">\[q_1=\frac{90}{2}-\frac{q_2}{2}=45-\tfrac12q_2\]<div class="r">Pecahan dengan jumlah di atas boleh dipisah: \(\frac{a-b}{2}=\frac a2-\frac b2\). Jadi \(c=45\), \(m=-\frac12\).</div></div>
+    <div class="b kon" data-s="ex2">Dua titik → kemiringan: \(m=\dfrac{y_2-y_1}{x_2-x_1}\) ("naik dibagi maju").</div>
+    <div class="b pakai" data-s="use"><ul><li>Tadelis §4.2.2, §5.2.3: fungsi permintaan dan garis respons terbaik (Gambar 4.1, 5.2).</li><li>Tadelis §5.2.4 Remark: kemiringan negatif = substitusi strategis, positif = komplemen strategis.</li></ul></div>
+    <div class="b coba" data-s="try">Garis lewat (0, 45) dan (90, 0). Kemiringannya?<details class="jaw"><summary>lihat jawaban</summary>\(m=\frac{0-45}{90-0}=-\frac12\).</details></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 3 ======================= -->
+<section class="scr" id="p3" data-part="Kalkulus" data-t="§3 Turunan">
+  <span class="ref"><b>§3 Turunan: kemiringan kurva</b></span>
+  <h2>Turunan = kemiringan garis singgung</h2>
+  <div class="wrap"><div class="read">
+    <div class="b kon" data-s="a">Kurva tidak punya satu kemiringan; kemiringannya berubah. <b>Turunan</b> \(f'(x)\) adalah kemiringan di titik \(x\): ambil dua titik yang sangat dekat, hitung "naik dibagi maju", lalu buat jaraknya \(h\) mendekati 0.</div>
+    <div class="b m" data-s="a">\[f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\]<div class="r">Geser \(h\) di kanan: garis potong (merah) mendekati garis singgung (oranye).</div></div>
+    <div class="b kon" data-s="rules">Kamu tidak perlu menghitung limit setiap kali. Cukup empat aturan: \[\text{(1) } (c)'=0\quad \text{(2) } (x^n)'=n\,x^{n-1}\quad \text{(3) } (a\,f)'=a\,f'\quad \text{(4) } (f+g)'=f'+g'\] Contoh aturan (2): \((x^2)'=2x\), \((x)'=1\), \((x^3)'=3x^2\).</div>
+    <div class="b cth" data-n="Tadelis 4.2.2" data-s="ex1">Turunan dari \(v(q)=90q-q^2\).</div>
+    <div class="b m" data-s="ex1">\[(90q)'=90\cdot(q)'=90\cdot1=90\]<div class="r">Aturan (3) lalu (2) dengan \(n=1\).</div></div>
+    <div class="b m" data-s="ex1">\[(q^2)'=2q^{2-1}=2q\ \Rightarrow\ v'(q)=90-2q\]<div class="r">Aturan (2) dengan \(n=2\), lalu aturan (4) menggabungkan.</div></div>
+    <div class="b m" data-s="ex1">\[v'(30)=90-60=30&gt;0,\qquad v'(45)=0,\qquad v'(60)=-30&lt;0\]<div class="r">Positif: kurva naik. Nol: puncak (atau lembah). Negatif: kurva turun.</div></div>
+    <div class="b pakai" data-s="use"><ul><li>Tadelis Bab 1 latihan 1.4 (\(v(a)=\theta a-4a^2\)), §3.1.2 catatan kaki 4 (biaya marjinal \(\frac{d}{dq}q^2=2q\)).</li><li>Tadelis §4.2.2 (respons terbaik Cournot), §5.2.4 (harga monopoli \(110-2p=0\)), §4 latihan 4.6.</li></ul></div>
+    <div class="b coba" data-s="try">Turunan dari \(f(x)=-p^2+110p-1000\) terhadap \(p\)?<details class="jaw"><summary>lihat jawaban</summary>\(-2p+110\). Nol di \(p=55\) (harga monopoli Tadelis §5.2.4).</details></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 4 ======================= -->
+<section class="scr" id="p4" data-part="Kalkulus" data-t="§4 Parsial & maksimum">
+  <span class="ref"><b>§4 Turunan parsial dan mencari maksimum (FOC, SOC)</b></span>
+  <h2>Banyak variabel: turunkan satu, bekukan yang lain</h2>
+  <div class="wrap"><div class="read">
+    <div class="b kon" data-s="a"><b>Turunan parsial</b> \(\frac{\partial v}{\partial q_1}\): turunan terhadap \(q_1\) saja, semua variabel lain dianggap <b>angka tetap</b>. Simbol \(\partial\) ("del") hanya menandai "parsial".</div>
+    <div class="b kon" data-s="a">Mencari maksimum: <b>FOC</b> (first-order condition): turunan pertama = 0. <b>SOC</b>: turunan kedua &lt; 0 berarti puncak (bukit), &gt; 0 berarti lembah.</div>
+    <div class="b cth" data-n="Tadelis 4.2.2" data-s="ex1">Maksimumkan \(v_1=90q_1-q_1^2-q_1q_2\) terhadap \(q_1\).</div>
+    <div class="b m" data-s="ex1">\[\frac{\partial v_1}{\partial q_1}=90-2q_1-q_2\]<div class="r">\(q_1q_2\) = \(q_2\) (angka tetap) × \(q_1\) → turunannya \(q_2\).</div></div>
+    <div class="b m" data-s="ex1">\[90-2q_1-q_2=0\ \Rightarrow\ q_1=\frac{90-q_2}{2}\]<div class="r">FOC, lalu selesaikan untuk \(q_1\).</div></div>
+    <div class="b m" data-s="ex1">\[\frac{\partial^2 v_1}{\partial q_1^2}=-2&lt;0\]<div class="r">SOC: turunkan sekali lagi. Negatif → puncak ✓.</div></div>
+    <div class="b cth" data-n="Tadelis 5.2.3 (dengan huruf)" data-s="ex2">Maksimumkan \((a-bq_i-bq_j)q_i-c_iq_i\).</div>
+    <div class="b m" data-s="ex2">\[aq_i-bq_i^2-bq_jq_i-c_iq_i\ \to\ a-2bq_i-bq_j-c_i=0\ \Rightarrow\ q_i=\frac{a-bq_j-c_i}{2b}\]<div class="r">Jabarkan dulu, turunkan suku demi suku (huruf selain \(q_i\) = angka tetap), samakan nol, selesaikan.</div></div>
+    <div class="b pakai" data-s="use"><ul><li>Tadelis §4.2.2, §4.3.4, §5.2.2, §5.2.3: semua respons terbaik kontinu.</li><li>Durlauf hlm. 121: \(\partial\lambda/\partial x'=0\) mencari strategi ESS (lihat §16).</li></ul></div>
+    <div class="b coba" data-s="try">Payoff teman sekamar \((10-t_j)t_i-t_i^2\). Respons terbaik \(t_i\)?<details class="jaw"><summary>lihat jawaban</summary>\(10-t_j-2t_i=0\Rightarrow t_i=\frac{10-t_j}{2}\).</details></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 5 ======================= -->
+<section class="scr" id="p5" data-part="Kalkulus" data-t="§5 Aturan rantai">
+  <span class="ref"><b>§5 Aturan rantai</b></span>
+  <h2>Fungsi di dalam fungsi: turunan luar × turunan dalam</h2>
+  <div class="wrap"><div class="read">
+    <div class="b kon" data-s="a">Jika \(y=g(h(x))\) ("\(g\) dari sesuatu yang bergantung pada \(x\)"), maka \[\frac{dy}{dx}=g'(h(x))\cdot h'(x).\] Turunkan bagian luar (biarkan isinya), lalu kalikan dengan turunan isinya.</div>
+    <div class="b cth" data-n="pemanasan" data-s="ex1">\(y=(3x+1)^2\).</div>
+    <div class="b m" data-s="ex1">\[\text{luar: } (\square)^2\to2\square,\quad \text{dalam: } 3x+1\to3\ \Rightarrow\ y'=2(3x+1)\cdot3=6(3x+1)\]<div class="r">Cek: jabarkan \(9x^2+6x+1\), turunannya \(18x+6=6(3x+1)\) ✓.</div></div>
+    <div class="b cth" data-n="Tadelis 5.2.2" data-s="ex2">\(\frac{d}{dk_1}\ln(K-k_1-k_2)\).</div>
+    <div class="b m" data-s="ex2">\[\text{luar: } \ln\square\to\frac1\square,\qquad \text{dalam: } K-k_1-k_2\to-1\]<div class="r">\(K\) dan \(k_2\) angka tetap (turunan 0); \(-k_1\) turunannya −1. Turunan ln ada di §8.</div></div>
+    <div class="b m" data-s="ex2">\[\frac{d}{dk_1}\ln(K-k_1-k_2)=\frac{1}{K-k_1-k_2}\cdot(-1)=-\frac{1}{K-k_1-k_2}\]<div class="r">Kalikan. Tanda minus: makin banyak saya pakai, makin sedikit udara bersih tersisa.</div></div>
+    <div class="b pakai" data-s="use"><ul><li>Tadelis §5.2.2 (tragedi milik bersama), latihan 5.7.</li></ul></div>
+    <div class="b coba" data-s="try">\(\frac{d}{dx}\ln(5-2x)\)?<details class="jaw"><summary>lihat jawaban</summary>\(\frac{1}{5-2x}\cdot(-2)=\frac{-2}{5-2x}\).</details></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 6 ======================= -->
+<section class="scr" id="p6" data-part="Aljabar" data-t="§6 Dua persamaan">
+  <span class="ref"><b>§6 Dua persamaan, dua variabel</b></span>
+  <h2>Substitusi: masukkan satu persamaan ke yang lain</h2>
+  <div class="wrap"><div class="read">
+    <div class="b kon" data-s="a">Dua persamaan dengan dua variabel = dua garis. Solusinya titik potong. Cara <b>substitusi</b>: dari persamaan pertama tulis satu variabel dalam bentuk yang lain, masukkan ke persamaan kedua → satu persamaan satu variabel.</div>
+    <div class="b cth" data-n="Tadelis 4.2.2 / 5.2.3" data-s="ex1">\(q_1=\frac{90-q_2}{2}\) dan \(q_2=\frac{90-q_1}{2}\).</div>
+    <div class="b m" data-s="ex1">\[q_1=\frac{90-\frac{90-q_1}{2}}{2}\]<div class="r">Ganti \(q_2\) dengan rumusnya.</div></div>
+    <div class="b m" data-s="ex1">\[90-\frac{90-q_1}{2}=\frac{180-90+q_1}{2}=\frac{90+q_1}{2}\ \Rightarrow\ q_1=\frac{90+q_1}{4}\]<div class="r">Samakan penyebut: \(90=\frac{180}{2}\). Membagi pecahan dengan 2 = penyebut dikali 2.</div></div>
+    <div class="b m" data-s="ex1">\[4q_1=90+q_1\ \Rightarrow\ 3q_1=90\ \Rightarrow\ q_1=30,\quad q_2=\frac{90-30}{2}=30\]<div class="r">Kali 4, kurangi \(q_1\), bagi 3. Masukkan kembali untuk \(q_2\).</div></div>
+    <div class="b kon" data-s="sym">Jalan pintas <b>simetri</b>: jika kedua pemain sama persis, tebak \(q_1=q_2=q\): \(q=\frac{90-q}{2}\Rightarrow 3q=90\). Lebih cepat, hasil sama.</div>
+    <div class="b cth" data-n="Tadelis 6.2.2" data-s="ex2">\(1-r-2s=-r+s\) dan \(2r+s-1=-r+s\).</div>
+    <div class="b m" data-s="ex2">\[\text{(i)}: 1-2s=s\Rightarrow s=\tfrac13;\qquad \text{(ii)}: 2r-1=-r\Rightarrow r=\tfrac13\]<div class="r">Di sini setiap persamaan kebetulan hanya punya satu variabel setelah suku yang sama dicoret (\(-r\) di kedua sisi (i); \(s\) di kedua sisi (ii)).</div></div>
+    <div class="b pakai" data-s="use"><ul><li>Tadelis §4.2.2 (batas interval), §5.2.2 (\(K/3\), \(K/4\)), §5.2.3 (Cournot), §6.2 (campuran Nash).</li></ul></div>
+    <div class="b coba" data-s="try">\(k_1=\frac{12-k_2}{2}\), \(k_2=\frac{12-k_1}{2}\).<details class="jaw"><summary>lihat jawaban</summary>Simetri: \(k=\frac{12-k}{2}\Rightarrow k=4\) (= \(K/3\)).</details></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 7 ======================= -->
+<section class="scr" id="p7" data-part="Aljabar" data-t="§7 Barisan & limit">
+  <span class="ref"><b>§7 Barisan, limit, interval</b></span>
+  <h2>Ke mana sebuah barisan menuju?</h2>
+  <div class="wrap"><div class="read">
+    <div class="b kon" data-s="a"><b>Barisan</b>: daftar angka \(a_1,a_2,a_3,\dots\). <b>Limit</b> \(\lim_{k\to\infty}a_k=L\): angka-angkanya makin dekat ke \(L\), sedekat apa pun yang kamu mau, asal \(k\) cukup besar. Barisan tidak harus pernah <i>sama dengan</i> \(L\).</div>
+    <div class="b cth" data-n="Tadelis 4.2.2" data-s="ex1">Batas atas Cournot: 45, 33,75, 30,94, … dan batas bawah: 0, 22,5, 28,125, …</div>
+    <div class="b m" data-s="ex1">\[\text{bawah}_{k+1}=\frac{90-\text{atas}_k}{2},\qquad \text{atas}_{k+1}=\frac{90-\text{bawah}_k}{2}\]<div class="r">Aturan rekursif: tiap angka dihitung dari angka sebelumnya.</div></div>
+    <div class="b m" data-s="ex1">\[L=\frac{90-L}{2}\Rightarrow L=30\]<div class="r">Jika barisan menuju \(L\), maka \(L\) harus memenuhi aturannya sendiri (lihat juga titik tetap §14).</div></div>
+    <div class="b cth" data-n="Tadelis latihan 5.7" data-s="ex2">\(\frac{n}{n+1}\) saat \(n\to\infty\).</div>
+    <div class="b m" data-s="ex2">\[\frac{n}{n+1}=1-\frac{1}{n+1}\ \to\ 1-0=1\]<div class="r">\(\frac1{n+1}\) makin kecil tanpa batas. Contoh: \(n=99\): 0,99.</div></div>
+    <div class="b kon" data-s="int"><b>Interval</b>: \([a,b]\) memuat ujungnya (tertutup), \((a,b)\) tidak (terbuka), \((a,b]\) setengah. Himpunan <b>tertutup</b> memuat semua limit dari barisan di dalamnya: \(1,\frac12,\frac13,\dots\) semua di \((0,1]\) tapi menuju 0, yang tidak termasuk → \((0,1]\) tidak tertutup.</div>
+    <div class="b pakai" data-s="use"><ul><li>Tadelis §4.2.2 (interval menyempit ke 30), §5.2.4 (\(\varepsilon\to0\) di Bertrand; "tak ada harga terbesar di bawah 2"), §6.4 (tertutup, kompak).</li></ul></div>
+    <div class="b coba" data-s="try">Limit dari \(\frac12(90-\varepsilon)\varepsilon\) saat \(\varepsilon\to0\)?<details class="jaw"><summary>lihat jawaban</summary>0 (laba Bertrand di \(10+\varepsilon\) menghilang).</details></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 8 ======================= -->
+<section class="scr" id="p8" data-part="Log & peluang" data-t="§8 Logaritma">
+  <span class="ref"><b>§8 Logaritma natural (ln)</b></span>
+  <h2>ln menjawab: "e dipangkatkan berapa?"</h2>
+  <div class="wrap"><div class="read">
+    <div class="b kon" data-s="a">\(\ln x=y\) artinya \(e^y=x\), dengan \(e\approx2{,}718\). Contoh: \(\ln1=0\) (karena \(e^0=1\)), \(\ln e=1\). ln hanya untuk \(x&gt;0\), dan \(\ln x\to-\infty\) saat \(x\to0\).</div>
+    <div class="b kon" data-s="rules">Tiga aturan (dari aturan pangkat): \[\ln(ab)=\ln a+\ln b,\qquad \ln\frac ab=\ln a-\ln b,\qquad \ln(a^k)=k\ln a.\] Turunan: \(\dfrac{d}{dx}\ln x=\dfrac1x\).</div>
+    <div class="b awas" data-s="rules">\(\ln(a+b)\) <b>bukan</b> \(\ln a+\ln b\). Aturannya untuk perkalian, bukan penjumlahan.</div>
+    <div class="b cth" data-n="Tadelis 5.2.2, catatan kaki 5" data-s="ex1">Sederhanakan \(\big[\ln\frac K4+\ln\frac K2\big]-\big[\ln\frac K3+\ln\frac K3\big]\).</div>
+    <div class="b m" data-s="ex1">\[=(\ln K-\ln4)+(\ln K-\ln2)-(\ln K-\ln3)-(\ln K-\ln3)\]<div class="r">Aturan pembagian di setiap suku.</div></div>
+    <div class="b m" data-s="ex1">\[=2\ln3-\ln2-\ln4\]<div class="r">Keempat \(\ln K\) saling hilang (dua plus, dua minus).</div></div>
+    <div class="b m" data-s="ex1">\[=\ln3^2-\ln(2\cdot4)=\ln9-\ln8=\ln\frac98\approx0{,}118\]<div class="r">Aturan pangkat, aturan perkalian, lalu aturan pembagian.</div></div>
+    <div class="b awas" data-s="slip">Buku mencetak 0,051. Itu \(\log_{10}\frac98\) (log basis 10). Di model ini \(\ln\) adalah log natural, jadi jawaban yang konsisten 0,118. Hubungannya: \(\log_{10}x=\frac{\ln x}{\ln10}=\frac{\ln x}{2{,}303}\).</div>
+    <div class="b pakai" data-s="use"><ul><li>Tadelis §5.2.2 (payoff \(\ln k_i+\ln(K-\sum k_j)\)), latihan 5.7.</li></ul></div>
+    <div class="b coba" data-s="try">Tulis \(\ln12-\ln3\) sebagai satu ln.<details class="jaw"><summary>lihat jawaban</summary>\(\ln\frac{12}{3}=\ln4\approx1{,}386\).</details></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 9 ======================= -->
+<section class="scr" id="p9" data-part="Log & peluang" data-t="§9 Σ & rata-rata">
+  <span class="ref"><b>§9 Notasi Σ dan rata-rata berbobot</b></span>
+  <h2>Σ = "jumlahkan semuanya"</h2>
+  <div class="wrap"><div class="read">
+    <div class="b kon" data-s="a">\(\displaystyle\sum_{j=1}^{n}k_j=k_1+k_2+\dots+k_n\). Huruf bawah \(j=1\) = mulai dari mana, atas \(n\) = sampai mana. \(\sum_{s_i\in S_i}\) artinya "untuk setiap anggota \(S_i\)".</div>
+    <div class="b cth" data-n="Tadelis 4.3.5" data-s="ex1">Rata-rata pilihan 1, 5, 18.</div>
+    <div class="b m" data-s="ex1">\[\frac1n\sum_{k=1}^n s_k=\frac13(1+5+18)=\frac{24}{3}=8,\qquad \tfrac34\cdot8=6\]<div class="r">Rata-rata biasa = jumlah dibagi banyaknya.</div></div>
+    <div class="b kon" data-s="w"><b>Rata-rata berbobot</b>: \(\sum_i w_ix_i\) dengan bobot \(w_i\ge0\) dan \(\sum w_i=1\). Rata-rata biasa adalah kasus semua bobot \(\frac1n\). Hasilnya selalu di antara nilai terkecil dan terbesar.</div>
+    <div class="b cth" data-n="Tadelis 6.3" data-s="ex2">Campuran \(\frac12C+\frac12R\) di baris D (payoff 4 dan 3).</div>
+    <div class="b m" data-s="ex2">\[\tfrac12\cdot4+\tfrac12\cdot3=2+1{,}5=3{,}5\]<div class="r">Bobot × nilai, lalu jumlahkan.</div></div>
+    <div class="b pakai" data-s="use"><ul><li>Tadelis §4.3.5 (rata-rata di beauty contest), §5.2.2 (\(\sum k_j\)), §6.1.4 (payoff harapan), §6.3 (dominasi oleh campuran).</li></ul></div>
+    <div class="b coba" data-s="try">\(\sum_{i=1}^{4}i^2\)?<details class="jaw"><summary>lihat jawaban</summary>\(1+4+9+16=30\).</details></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 10 ======================= -->
+<section class="scr" id="p10" data-part="Log & peluang" data-t="§10 Nilai harapan">
+  <span class="ref"><b>§10 Peluang dan nilai harapan</b></span>
+  <h2>Nilai harapan = rata-rata berbobot dengan bobot peluang</h2>
+  <div class="wrap"><div class="read">
+    <div class="b kon" data-s="a">Peluang: angka antara 0 dan 1, semua kemungkinan berjumlah 1. Dua kejadian <b>independen</b> (dua orang mengacak sendiri-sendiri): peluang keduanya terjadi = <b>hasil kali</b> peluangnya.</div>
+    <div class="b kon" data-s="a"><b>Nilai harapan</b> \(E[X]=\sum_x \Pr(x)\cdot x\): rata-rata hasil jika diulang berkali-kali. Simulasi di kanan: rata-rata berjalan mendekati nilai harapan.</div>
+    <div class="b cth" data-n="Tadelis 6.1.4" data-s="ex1">Lawan main R dan P masing-masing ½. Payoff saya dari P: menang (1) melawan R, seri (0) melawan P.</div>
+    <div class="b m" data-s="ex1">\[v_1(P,\sigma_2)=\tfrac12\cdot1+\tfrac12\cdot0+0\cdot(-1)=\tfrac12\]<div class="r">Peluang × payoff untuk tiap kolom, jumlahkan.</div></div>
+    <div class="b cth" data-n="Tadelis 6.2.1" data-s="ex2">Lawan main H dengan peluang \(q\). Saya main H: +1 jika cocok, −1 jika tidak.</div>
+    <div class="b m" data-s="ex2">\[q\cdot1+(1-q)(-1)=q-1+q=2q-1\]<div class="r">Hasilnya fungsi dari \(q\): garis lurus (§2).</div></div>
+    <div class="b cth" data-n="Tadelis latihan 6.1" data-s="ex3">Alex ke O dengan ⅔, Chris ke O dengan ⅓, independen. Peluang tidak bertemu?</div>
+    <div class="b m" data-s="ex3">\[\Pr(O,F)+\Pr(F,O)=\tfrac23\cdot\tfrac23+\tfrac13\cdot\tfrac13=\tfrac49+\tfrac19=\tfrac59\]<div class="r">Independen → kalikan; dua cara berbeda → jumlahkan.</div></div>
+    <div class="b pakai" data-s="use"><ul><li>Tadelis Bab 2 (lotre), §6.1.4 (Definisi 6.5), §6.2 (semua perhitungan campuran), §5.2.1 widget Stag Hunt.</li></ul></div>
+    <div class="b coba" data-s="try">Dadu adil: nilai harapan angka yang keluar?<details class="jaw"><summary>lihat jawaban</summary>\(\frac16(1+2+3+4+5+6)=3{,}5\).</details></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 11 ======================= -->
+<section class="scr" id="p11" data-part="Integral" data-t="§11 Integral = luas">
+  <span class="ref"><b>§11 Integral sebagai luas</b></span>
+  <h2>\(\int_a^b f(x)\,dx\) = luas di bawah kurva dari a ke b</h2>
+  <div class="wrap"><div class="read">
+    <div class="b kon" data-s="a">Bagi daerah di bawah kurva menjadi banyak persegi panjang tipis, jumlahkan luasnya (Σ!). Makin tipis, makin tepat. Limitnya disebut <b>integral</b>. Tanda \(\int\) adalah huruf S panjang ("sum"), \(dx\) = lebar persegi yang sangat tipis.</div>
+    <div class="b kon" data-s="ft"><b>Teorema dasar</b>: cari fungsi \(F\) yang turunannya \(f\) (<b>antiturunan</b>), maka \[\int_a^b f(x)\,dx=F(b)-F(a).\] Aturan antiturunan pangkat (kebalikan §3): \(\int x^n\,dx=\frac{x^{n+1}}{n+1}\) (untuk \(n\neq-1\)); \(\int c\,dx=cx\).</div>
+    <div class="b cth" data-n="pemanasan" data-s="ex1">\(\int_0^1 x\,dx\).</div>
+    <div class="b m" data-s="ex1">\[F(x)=\frac{x^2}{2}\ \Rightarrow\ F(1)-F(0)=\tfrac12-0=\tfrac12\]<div class="r">Cek dengan geometri: segitiga alas 1, tinggi 1: luas \(\frac12\cdot1\cdot1=\frac12\) ✓.</div></div>
+    <div class="b cth" data-n="Tadelis 6.1.2" data-s="ex2">\(\int_{30}^{50}\frac1{20}\,ds\).</div>
+    <div class="b m" data-s="ex2">\[F(s)=\frac{s}{20}\ \Rightarrow\ \frac{50}{20}-\frac{30}{20}=\frac{20}{20}=1\]<div class="r">Luas total sebuah densitas harus 1 (persegi panjang 20 × \(\frac1{20}\)).</div></div>
+    <div class="b cth" data-n="latihan aturan pangkat" data-s="ex3">\(\int_0^2 3x^2\,dx\).</div>
+    <div class="b m" data-s="ex3">\[F(x)=3\cdot\frac{x^3}{3}=x^3\ \Rightarrow\ 2^3-0^3=8\]<div class="r">Cek: \(F'(x)=3x^2\) ✓.</div></div>
+    <div class="b pakai" data-s="use"><ul><li>Tadelis §6.1.2 (CDF = luas di bawah densitas), §6.1.4 catatan kaki 4 (payoff harapan kontinu = integral), lelang bayar-semua.</li></ul></div>
+    <div class="b coba" data-s="try">\(\int_1^3 2x\,dx\)?<details class="jaw"><summary>lihat jawaban</summary>\(x^2\big|_1^3=9-1=8\).</details></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 12 ======================= -->
+<section class="scr" id="p12" data-part="Integral" data-t="§12 PDF & CDF">
+  <span class="ref"><b>§12 Densitas (PDF) dan fungsi distribusi kumulatif (CDF)</b></span>
+  <h2>Peluang = luas di bawah densitas</h2>
+  <div class="wrap"><div class="read">
+    <div class="b kon" data-s="a">Untuk pilihan kontinu, peluang satu titik tepat = 0 (garis tak punya luas). Yang bermakna adalah peluang sebuah <b>interval</b>: \[\Pr\{a\le X\le b\}=\int_a^b f(x)\,dx=F(b)-F(a).\] \(f\) = densitas (PDF), \(F(x)=\Pr\{X\le x\}\) = CDF. Hubungannya: \(F'=f\), dan \(F\) = luas \(f\) dari kiri sampai \(x\).</div>
+    <div class="b cth" data-n="Tadelis 6.1.2" data-s="ex1">Seragam di [30, 50]: peluang memilih antara 35 dan 45?</div>
+    <div class="b m" data-s="ex1">\[F(45)-F(35)=\frac{45-30}{20}-\frac{35-30}{20}=\frac{15-5}{20}=\frac12\]<div class="r">Setengah panjang interval → setengah peluang.</div></div>
+    <div class="b cth" data-n="Tadelis 6.1.4 (lelang bayar-semua)" data-s="ex2">Lawan menawar seragam di [0, 1]. Saya menawar \(s_1\). Payoff harapan?</div>
+    <div class="b m" data-s="ex2">\[\Pr\{s_2&lt;s_1\}=F_2(s_1)=s_1,\qquad \Pr\{s_2&gt;s_1\}=1-s_1\]<div class="r">CDF seragam [0,1] adalah \(F(s)=s\).</div></div>
+    <div class="b m" data-s="ex2">\[E=s_1(1-s_1)+(1-s_1)(-s_1)=0\]<div class="r">Menang: dapat \(1-s_1\); kalah: bayar \(s_1\). Nilai harapan (§10) dengan peluang dari CDF.</div></div>
+    <div class="b pakai" data-s="use"><ul><li>Tadelis §6.1.2 (Definisi 6.3, Gambar 6.1), §6.1.4 (lelang bayar-semua, catatan kaki 5: \(\Pr\{s_1=s_2\}=0\)).</li></ul></div>
+    <div class="b coba" data-s="try">Seragam di [0, 4]: \(f\) = ? dan \(\Pr\{X\le1\}\) = ?<details class="jaw"><summary>lihat jawaban</summary>\(f=\frac14\); \(F(1)=\frac14\).</details></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 13 ======================= -->
+<section class="scr" id="p13" data-part="Matriks" data-t="§13 Matriks & vektor">
+  <span class="ref"><b>§13 Matriks dan vektor</b></span>
+  <h2>Matriks × vektor: baris kali kolom</h2>
+  <div class="wrap"><div class="read">
+    <div class="b kon" data-s="a"><b>Vektor</b> = daftar angka, misalnya \(n=\binom{n_1}{n_2}\) (jumlah individu di kelas 1 dan 2). <b>Matriks</b> = tabel angka \(A=\begin{pmatrix}a_{11}&amp;a_{12}\\a_{21}&amp;a_{22}\end{pmatrix}\); \(a_{ij}\) = baris \(i\), kolom \(j\).</div>
+    <div class="b kon" data-s="mul">\(A\,n\): setiap <b>baris</b> \(A\) dikalikan dengan vektor (kali per pasangan, lalu jumlahkan): \[\begin{pmatrix}a_{11}&amp;a_{12}\\a_{21}&amp;a_{22}\end{pmatrix}\begin{pmatrix}n_1\\n_2\end{pmatrix}=\begin{pmatrix}a_{11}n_1+a_{12}n_2\\a_{21}n_1+a_{22}n_2\end{pmatrix}\]</div>
+    <div class="b cth" data-n="angka saya, gaya Durlauf" data-s="ex1">Populasi: kelas 1 = muda, kelas 2 = dewasa. \(A=\begin{pmatrix}1&amp;1\\0{,}25&amp;1\end{pmatrix}\), \(n(0)=\binom{4}{0}\). Hitung \(n(1)=A\,n(0)\).</div>
+    <div class="b m" data-s="ex1">\[n_1(1)=1\cdot4+1\cdot0=4,\qquad n_2(1)=0{,}25\cdot4+1\cdot0=1\]<div class="r">Baris 1 × vektor, baris 2 × vektor.</div></div>
+    <div class="b m" data-s="ex1">\[n(2)=A\binom41=\binom{4+1}{1+1}=\binom52\]<div class="r">Ulangi. Tekan "langkah" di kanan untuk terus mengulang.</div></div>
+    <div class="b kon" data-s="more">Istilah lain: <b>transpos</b> \(A^\top\) (baris jadi kolom); <b>trace</b> \(\mathrm{tr}A=a_{11}+a_{22}\); <b>determinan</b> \(\det A=a_{11}a_{22}-a_{12}a_{21}\). Untuk \(A\) di atas: tr = 2, det = 1 − 0,25 = 0,75. Vektor baris \(v=(v_1,v_2)\) dikali \(A\) dari kiri: \(vA=(v_1a_{11}+v_2a_{21},\ v_1a_{12}+v_2a_{22})\) (vektor × setiap <b>kolom</b>).</div>
+    <div class="b pakai" data-s="use"><ul><li>Durlauf hlm. 120: \(n(t+1)=A\,n(t)\), matriks proyeksi populasi; matriks \(B\) rasio jenis kelamin.</li><li>Tadelis: matriks payoff hanyalah tabel, bukan objek perkalian.</li></ul></div>
+    <div class="b coba" data-s="try">\(\begin{pmatrix}2&amp;0\\1&amp;3\end{pmatrix}\binom{1}{2}\)?<details class="jaw"><summary>lihat jawaban</summary>\(\binom{2\cdot1+0\cdot2}{1\cdot1+3\cdot2}=\binom27\).</details></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 14 ======================= -->
+<section class="scr" id="p14" data-part="Matriks" data-t="§14 Titik tetap">
+  <span class="ref"><b>§14 Titik tetap</b></span>
+  <h2>\(f(x^*)=x^*\): masukan yang tidak berubah</h2>
+  <div class="wrap"><div class="read">
+    <div class="b kon" data-s="a"><b>Titik tetap</b> fungsi \(f\): nilai \(x^*\) dengan \(f(x^*)=x^*\). Di grafik: tempat kurva \(f\) memotong garis 45° \(y=x\). Cara mencari: selesaikan persamaan \(f(x)=x\), atau ulangi \(x_{k+1}=f(x_k)\) dan lihat ke mana menuju (diagram jaring laba-laba di kanan).</div>
+    <div class="b cth" data-n="Tadelis 4.2 / 5.1" data-s="ex1">Titik tetap respons terbaik \(BR(q)=\frac{90-q}{2}\).</div>
+    <div class="b m" data-s="ex1">\[\frac{90-q}{2}=q\ \Rightarrow\ 90-q=2q\ \Rightarrow\ q^*=30\]<div class="r">Ekuilibrium Nash simetris = strategi yang merupakan respons terbaik terhadap dirinya sendiri = titik tetap BR.</div></div>
+    <div class="b kon" data-s="br">Brouwer: \(f\) kontinu dari [0, 1] ke [0, 1] pasti punya titik tetap. Kakutani: versi untuk korespondensi (keluarannya himpunan). Nash: ekuilibrium = titik tetap kumpulan BR, \(\sigma^*\in BR(\sigma^*)\).</div>
+    <div class="b pakai" data-s="use"><ul><li>Tadelis §4.2.2 (interval menuju 30), §6.4 (Brouwer, Kakutani, Fakta \(\sigma^*\in BR(\sigma^*)\)).</li><li>Durlauf: populasi stasioner \(n=An\) adalah titik tetap (dengan \(\lambda=1\)), lihat §15.</li></ul></div>
+    <div class="b coba" data-s="try">Titik tetap \(f(x)=0{,}5x+0{,}3\)?<details class="jaw"><summary>lihat jawaban</summary>\(0{,}5x+0{,}3=x\Rightarrow x=0{,}6\).</details></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 15 ======================= -->
+<section class="scr" id="p15" data-part="Matriks" data-t="§15 Eigen">
+  <span class="ref"><b>§15 Nilai eigen dan vektor eigen</b></span>
+  <h2>\(A\,w=\lambda\,w\): arah yang hanya diperbesar</h2>
+  <div class="wrap"><div class="read">
+    <div class="b kon" data-s="a">Biasanya \(A\) memutar dan meregangkan vektor. <b>Vektor eigen</b> \(w\) adalah arah khusus yang <b>tidak diputar</b>, hanya dikali angka \(\lambda\) (<b>nilai eigen</b>): \(Aw=\lambda w\). Di populasi: jika komposisi kelas \(w\), tiap tahun semua kelas tumbuh dengan faktor \(\lambda\).</div>
+    <div class="b kon" data-s="char">Cara mencari \(\lambda\) untuk 2×2: selesaikan <b>persamaan karakteristik</b> \[\lambda^2-(\mathrm{tr}A)\,\lambda+\det A=0.\] (Berasal dari \(\det(A-\lambda I)=0\).) Rumus kuadrat: \(\lambda=\frac{\mathrm{tr}\pm\sqrt{\mathrm{tr}^2-4\det}}{2}\).</div>
+    <div class="b cth" data-n="angka saya" data-s="ex1">\(A=\begin{pmatrix}1&amp;1\\0{,}25&amp;1\end{pmatrix}\): tr = 2, det = 0,75.</div>
+    <div class="b m" data-s="ex1">\[\lambda^2-2\lambda+0{,}75=0\ \Rightarrow\ \lambda=\frac{2\pm\sqrt{4-3}}{2}=\frac{2\pm1}{2}\]<div class="r">\(\lambda_1=1{,}5\) (terbesar, "dominan"), \(\lambda_2=0{,}5\).</div></div>
+    <div class="b m" data-s="ex1">\[(A-1{,}5I)w=0:\ (1-1{,}5)w_1+1\cdot w_2=0\Rightarrow w_2=0{,}5\,w_1\Rightarrow w=\binom21\]<div class="r">Baris pertama \(A-\lambda I\) cukup. Cek: \(A\binom21=\binom{3}{1{,}5}=1{,}5\binom21\) ✓. Dinormalkan: \((\frac23,\frac13)\).</div></div>
+    <div class="b kon" data-s="left"><b>Vektor eigen kiri</b> \(v\): \(vA=\lambda v\) (vektor baris di kiri). Untuk \(\lambda=1{,}5\): kolom pertama memberi \(v_1(1-1{,}5)+0{,}25\,v_2=0\Rightarrow v_2=2v_1\Rightarrow v=(1,2)\). Cek: \((1,2)A=(1{,}5,\ 3)=1{,}5\,(1,2)\) ✓.</div>
+    <div class="b kon" data-s="power">Mengapa penting? Ulangi \(n(t+1)=An(t)\) dari titik awal mana pun: arah \(n(t)\) menuju \(w\) dan pertumbuhan tiap tahun menuju \(\lambda_1\). Lihat di kanan.</div>
+    <div class="b pakai" data-s="use"><ul><li>Durlauf hlm. 120–121: \(\lambda\) = laju pertumbuhan (kebugaran) populasi; mutan menginvasi jika \(\lambda(x',x)&gt;1\); \(w\) = distribusi kelas stabil; \(v\) = <b>nilai reproduktif</b> tiap kelas (Fisher).</li><li>Durlauf: polinomial karakteristik \(p(\lambda)=\lambda^2-(a+\frac12)\lambda+(\frac a2-cd)\) untuk \(B\); \(\lambda&gt;1\iff p(1)&lt;0\).</li></ul></div>
+    <div class="b coba" data-s="try">\(\begin{pmatrix}2&amp;0\\0&amp;3\end{pmatrix}\): nilai eigen?<details class="jaw"><summary>lihat jawaban</summary>tr = 5, det = 6: \(\lambda^2-5\lambda+6=0\Rightarrow\lambda=2,3\) (untuk matriks diagonal: angka di diagonal).</details></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 16 ======================= -->
+<section class="scr" id="p16" data-part="Matriks" data-t="§16 Turunan matriks">
+  <span class="ref"><b>§16 Turunan matriks dan kepekaan nilai eigen</b></span>
+  <h2>Turunkan setiap entri; lalu \(\partial\lambda=\frac{v\,(\partial A)\,w}{v\cdot w}\)</h2>
+  <div class="wrap"><div class="read">
+    <div class="b kon" data-s="a">Jika entri matriks bergantung pada \(x\), turunan matriks = matriks berisi turunan <b>setiap entri</b>: \[\frac{\partial}{\partial x}\begin{pmatrix}a(x)&amp;b(x)\\c(x)&amp;d(x)\end{pmatrix}=\begin{pmatrix}a'(x)&amp;b'(x)\\c'(x)&amp;d'(x)\end{pmatrix}.\]</div>
+    <div class="b cth" data-n="pemanasan" data-s="ex1">\(M(t)=\begin{pmatrix}t^2&amp;3t\\1&amp;\ln t\end{pmatrix}\).</div>
+    <div class="b m" data-s="ex1">\[M'(t)=\begin{pmatrix}2t&amp;3\\0&amp;1/t\end{pmatrix}\]<div class="r">§3 untuk \(t^2\), \(3t\), konstanta 1; §8 untuk \(\ln t\).</div></div>
+    <div class="b kon" data-s="sens"><b>Kepekaan nilai eigen</b>: jika \(A\) berubah sedikit, \(\lambda\) berubah sebesar \[\frac{\partial\lambda}{\partial x}=\frac{v\,\frac{\partial A}{\partial x}\,w}{v\cdot w},\] dengan \(w\) vektor eigen kanan, \(v\) kiri (§15), dan \(v\cdot w=v_1w_1+v_2w_2\).</div>
+    <div class="b cth" data-n="angka saya" data-s="ex2">\(A(x)=\begin{pmatrix}1&amp;x\\0{,}25&amp;1\end{pmatrix}\) di \(x=1\): \(w=\binom21\), \(v=(1,2)\).</div>
+    <div class="b m" data-s="ex2">\[\frac{\partial A}{\partial x}=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix},\qquad \frac{\partial A}{\partial x}w=\binom{1}{0}\]<div class="r">Hanya entri \(x\) yang bergantung pada \(x\). Lalu matriks × vektor (§13).</div></div>
+    <div class="b m" data-s="ex2">\[v\binom10=1,\qquad v\cdot w=1\cdot2+2\cdot1=4\ \Rightarrow\ \frac{\partial\lambda}{\partial x}=\frac14\]<div class="r">Cek langsung: \(\lambda(x)=1+\frac12\sqrt x\), turunannya \(\frac1{4\sqrt x}=\frac14\) di \(x=1\) ✓. Widget di kanan mengecek dengan angka.</div></div>
+    <div class="b pakai" data-s="use"><ul><li>Durlauf hlm. 121: \(\frac{\partial B}{\partial x'}\) dihitung entri demi entri, lalu \(v\frac{\partial B}{\partial x'}w\propto\frac{1-2x}{x(1-x)}\); syarat \(\partial\lambda/\partial x'=0\) memberi rasio jenis kelamin ESS \(x=\frac12\) (Düsing–Fisher).</li></ul></div>
+    <div class="b coba" data-s="try">\(\frac{d}{dx}\begin{pmatrix}x^3&amp;\ln x\\5&amp;2x\end{pmatrix}\)?<details class="jaw"><summary>lihat jawaban</summary>\(\begin{pmatrix}3x^2&amp;1/x\\0&amp;2\end{pmatrix}\).</details></div>
+  </div><div class="stage"></div></div>
+</section>
+
+<div class="nav">
+  <button id="prev">◀ mundur</button>
+  <button id="next">lanjut ▶</button>
+  <button id="play">▶ putar otomatis</button>
+  <button id="allb" title="buka semua langkah di layar ini">tampilkan semua</button>
+  <select id="jump"></select>
+  <span class="grow"></span>
+  <a class="mp" href="../Tadelis/Ch01/index.html">Bab 1</a><a class="mp" href="../Tadelis/Ch02/index.html">Bab 2</a><a class="mp" href="../Tadelis/Ch03/index.html">Bab 3</a><a class="mp" href="../Tadelis/Ch04/index.html">Bab 4</a><a class="mp" href="../Tadelis/Ch05/index.html">Bab 5</a><a class="mp" href="../Tadelis/Ch06/index.html">Bab 6</a><a class="mp" href="../Durlauf/index_id.html">Penjelas Leimar</a>
+  <span id="cnt"></span>
+  <button id="theme" title="terang / gelap">☀ / ☾</button>
+</div>
+<script src="../Tadelis/lib/deck.js"></script>
+<script src="../Tadelis/lib/kit.js"></script>
+<script src="primer.js"></script>
+</body>
+</html>

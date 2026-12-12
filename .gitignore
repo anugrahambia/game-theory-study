@@ -1,0 +1,14 @@
+# Copyrighted source books and archives: never publish
+*.pdf
+*.zip
+# Manim render sources and caches (final videos live in ChXX/media)
+_manim/
+# Old versions and backups
+*_v1*.html
+*_v2*.html
+*_v1*.js
+*_v2*.js
+*_v1*.css
+*.bak
+Math/index_before_*.html
+*_before_*

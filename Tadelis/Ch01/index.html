@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tadelis Ch. 1 — The Single-Person Decision Problem</title>
+<style>
+  :root { --bg:#14171c; --card:#1d2128; --fg:#e8e8e8; --mut:#9aa3ad; --acc:#f2b134; --blu:#5aa9e6; --grn:#7bc47f; --red:#e86a5f; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--fg);
+    font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .deck { height:100%; }
+  section { display:none; height:100%; padding:28px 48px 70px; overflow:auto; }
+  section.on { display:flex; flex-direction:column; }
+  .ref { align-self:flex-start; background:#2a2f38; border-left:4px solid var(--acc); padding:4px 12px;
+    font-size:14px; color:var(--mut); border-radius:4px; }
+  .ref b { color:var(--acc); }
+  h1 { font-size:30px; margin:10px 0 6px; }
+  h2 { font-size:26px; margin:10px 0 6px; }
+  .cols { display:grid; grid-template-columns: 1fr 1.25fr; gap:28px; flex:1; min-height:0; align-items:start; }
+  .cols.one { grid-template-columns:1fr; max-width:900px; }
+  video { width:100%; border-radius:8px; background:#000; }
+  .vid-missing { padding:40px; border:1px dashed #444; border-radius:8px; color:var(--mut); text-align:center; }
+  ul { padding-left:20px; margin:6px 0; } li { margin:4px 0; }
+  .tip { background:var(--card); border-radius:8px; padding:10px 14px; margin-top:10px; font-size:15px; }
+  .tip b { color:var(--grn); }
+  .warn b { color:var(--red); }
+  code, .m { font-family:"DejaVu Sans Mono",monospace; background:#262b33; padding:1px 5px; border-radius:4px; }
+  table { border-collapse:collapse; font-size:15px; margin:6px 0; }
+  td,th { border:1px solid #333a44; padding:4px 10px; text-align:left; }
+  th { background:#262b33; }
+  .nav { position:fixed; bottom:0; left:0; right:0; display:flex; align-items:center; gap:14px;
+    padding:10px 20px; background:#0f1115; border-top:1px solid #262b33; font-size:14px; color:var(--mut); }
+  .nav button { background:#262b33; color:var(--fg); border:0; padding:6px 14px; border-radius:5px; cursor:pointer; }
+  .nav button:hover { background:#333a44; }
+  .bar { flex:1; height:4px; background:#262b33; border-radius:2px; }
+  .bar i { display:block; height:100%; background:var(--acc); border-radius:2px; width:0; }
+  select { background:#262b33; color:var(--fg); border:0; padding:5px; border-radius:5px; max-width:320px; }
+  .big { font-size:20px; }
+  @media (max-width:900px){ .cols{grid-template-columns:1fr;} section{padding:18px 18px 70px;} }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- 0 -->
+<section data-t="Title">
+  <span class="ref"><b>Chapter 1</b> · book pp. 3–13 · PDF pp. 10–20 · file: <i>Steven Tadelis_Game Theory and Introduction Chapter 1-6.pdf</i></span>
+  <h1>Chapter 1 — The Single-Person Decision Problem</h1>
+  <div class="cols one">
+    <div class="big">
+      <p>Before games with many players, Tadelis teaches the language for <b>one</b> person making <b>one</b> choice.
+      Everything later in the book (strategies, payoffs, best responses) is built on it.</p>
+      <p><b>How to use this deck:</b> each slide has a yellow tag that tells you which part of the book it covers,
+      with <b>both</b> the printed book page and the PDF page. Read that part of the PDF first, then the slide.
+      If the book's wording is simpler, trust the book.</p>
+      <table>
+        <tr><th>Book section</th><th>Book page</th><th>PDF page</th><th>Slides</th></tr>
+        <tr><td>Intro (breakfast story)</td><td>3–4</td><td>10–11</td><td>1</td></tr>
+        <tr><td>1.1 Actions, Outcomes, and Preferences</td><td>4–5</td><td>11–12</td><td>2</td></tr>
+        <tr><td>1.1.1 Preference Relations (+ axioms, Condorcet)</td><td>5–6</td><td>12–13</td><td>3–5</td></tr>
+        <tr><td>1.1.2 Payoff Functions (+ Prop. 1.1, Fig. 1.1)</td><td>7–9</td><td>14–16</td><td>6–8</td></tr>
+        <tr><td>1.2 The Rational Choice Paradigm (+ Fig. 1.2)</td><td>9–11</td><td>16–18</td><td>9–11</td></tr>
+        <tr><td>1.3 Summary</td><td>11</td><td>18</td><td>12</td></tr>
+        <tr><td>1.4 Exercises 1.1–1.7 (worked solutions)</td><td>11–13</td><td>18–20</td><td>13–19</td></tr>
+      </table>
+      <p style="color:var(--mut);font-size:14px">Keys: ← → or space to move · the menu at the bottom jumps to a slide.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1 -->
+<section data-t="Intro: the breakfast problem">
+  <span class="ref"><b>Chapter opening</b> (before §1.1) · book pp. 3–4 · PDF pp. 10–11</span>
+  <h2>Why start with breakfast?</h2>
+  <div class="cols one">
+    <div>
+      <ul>
+        <li>Choosing breakfast is a <b>decision problem</b>: you pick one option from several.</li>
+        <li>The same structure covers bigger things: a manager approving an R&amp;D project, a politician voting, a student picking a major.</li>
+        <li>Tadelis wants a <b>formal language</b> (sets, relations, functions). It isn't meant to make things harder, only to make ideas <b>precise</b>.</li>
+        <li>The model needs <b>assumptions</b>. Some will feel obvious, others a "leap of faith".</li>
+        <li><b>"Garbage in, garbage out"</b>: conclusions are only as good as the assumptions. Treat the model as a <b>benchmark</b>, not as the truth.</li>
+      </ul>
+      <div class="tip"><b>Read alongside:</b> the last paragraph of p. 3 and the top of p. 4 explain <i>why</i> the assumptions matter. Remember this when the axioms appear.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section data-t="1.1 Three parts of a decision problem">
+  <span class="ref"><b>§1.1 Actions, Outcomes, and Preferences</b> — box "The Decision Problem" · book p. 4 · PDF p. 11</span>
+  <h2>A decision problem = Actions + Outcomes + Preferences</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li><b style="color:var(--blu)">Actions</b> <span class="m">A</span>: everything you <i>can</i> choose.</li>
+        <li><b style="color:var(--grn)">Outcomes</b> <span class="m">X</span>: what <i>results</i> from each action.</li>
+        <li><b style="color:var(--acc)">Preferences</b> <span class="m">≿</span>: how you <i>rank</i> outcomes, best to worst.</li>
+      </ul>
+      <p>Cereal example: <span class="m">A = {a, b}</span> (choose Apple Jacks / Bran Flakes),
+      <span class="m">X = {x, y}</span> (eat Apple Jacks / eat Bran Flakes).</p>
+      <p><span class="m">x ≿ y</span> is read "<b>x is at least as good as y</b>".</p>
+      <div class="tip"><b>Plain English:</b> to decide well, you need to know your options, what each one leads to, and what you like.</div>
+    </div>
+    <video controls preload="metadata" src="media/S01_DecisionProblem.mp4"></video>
+  </div>
+</section>
+
+<!-- 3 -->
+<section data-t="1.1.1 Preference relations">
+  <span class="ref"><b>§1.1.1 Preference Relations</b> — paragraphs 1–4 · book p. 5 · PDF p. 12</span>
+  <h2>Weak vs strict preference, and actions ≠ outcomes</h2>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><th>Symbol</th><th>Read as</th></tr>
+        <tr><td><span class="m">x ≿ y</span></td><td>x is <b>at least as good as</b> y (weak)</td></tr>
+        <tr><td><span class="m">x ≻ y</span></td><td>x is <b>strictly better</b> than y</td></tr>
+        <tr><td><span class="m">x ∼ y</span></td><td>x and y are <b>equally good</b> (indifferent)</td></tr>
+      </table>
+      <ul>
+        <li><b>Drunk friend:</b> the actions ("let him drive" / "order a cab") are physically different from the outcomes ("accident" / "safe home").</li>
+        <li><b>Water bottle:</b> <span class="m">A = [0, 2]</span> gallons, so there are <b>infinitely many</b> actions.</li>
+        <li><b>More is not always better:</b> a pint beats nothing, but a gallon gives you a stomach ache.</li>
+      </ul>
+    </div>
+    <video controls preload="metadata" src="media/S02_ActionsVsOutcomes.mp4"></video>
+  </div>
+</section>
+
+<!-- 4 -->
+<section data-t="Axioms: completeness & transitivity">
+  <span class="ref"><b>§1.1.1</b> — "The Completeness Axiom" (p. 5) and "The Transitivity Axiom" (p. 6) · PDF pp. 12–13 · footnotes 3–4</span>
+  <h2>Rational preferences = complete + transitive</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li><b>Completeness:</b> you can compare <i>any</i> two outcomes (<span class="m">x ≿ y</span> or <span class="m">y ≿ x</span>). No "I can't decide". Footnote 4: Buridan's donkey starves between two identical haystacks.</li>
+        <li><b>Transitivity:</b> if <span class="m">x ≿ y</span> and <span class="m">y ≿ z</span>, then <span class="m">x ≿ z</span>. No loops.</li>
+        <li><b>Violation example:</b> a ≻ b, b ≻ c, c ≻ a. With all three boxes, every box has a better one, so he can't choose.</li>
+        <li>Complete + transitive ⇒ there is always <b>at least one best</b> outcome. Tadelis calls this a <b>rational preference relation</b>.</li>
+      </ul>
+      <div class="tip"><b>Why it matters:</b> without these two axioms, the theory can neither predict nor recommend anything (book p. 6, end of the first block).</div>
+    </div>
+    <video controls preload="metadata" src="media/S03_Transitivity.mp4"></video>
+  </div>
+</section>
+
+<!-- 5 -->
+<section data-t="Remark: Condorcet paradox">
+  <span class="ref"><b>§1.1.1 — Remark</b> (Condorcet, 1785) · book p. 6 · PDF p. 13</span>
+  <h2>Rational people, irrational group</h2>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><th>Roommate</th><th>Ranking</th></tr>
+        <tr><td>1</td><td>a ≻ c ≻ b</td></tr>
+        <tr><td>2</td><td>c ≻ b ≻ a</td></tr>
+        <tr><td>3</td><td>b ≻ a ≻ c</td></tr>
+      </table>
+      <p>Majority vote pair by pair: a beats c (1, 3), c beats b (1, 2), b beats a (2, 3).</p>
+      <p>The group ranking is <b style="color:var(--red)">a ≻ c ≻ b ≻ a</b>, a cycle, so it isn't transitive.</p>
+      <div class="tip"><b>Takeaway:</b> rational individuals don't guarantee a rational group. The book won't analyse group decisions, but keep this in mind (it's relevant to planning and voting).</div>
+    </div>
+    <video controls preload="metadata" src="media/S04_Condorcet.mp4"></video>
+  </div>
+</section>
+
+<!-- 6 -->
+<section data-t="1.1.2 Payoff functions">
+  <span class="ref"><b>§1.1.2 Payoff Functions</b> — lemonade stand and Definition 1.1 · book p. 7 · PDF p. 14</span>
+  <h2>Replace the ranking with numbers</h2>
+  <div class="cols">
+    <div>
+      <p><b>Lemonade stand:</b> low lemons give a profit of $15 − $10 = <b>5</b>; medium $25 − $15 = <b>10</b>; high $35 − $28 = <b>7</b>. So choose <b>medium</b>.</p>
+      <p><b>Definition 1.1:</b> <span class="m">u : X → ℝ</span> represents <span class="m">≿</span> if
+      <span class="m">u(x) ≥ u(y) ⇔ x ≿ y</span>.</p>
+      <ul>
+        <li>Payoffs are <b>ordinal</b>: only the <i>order</i> matters, not the size.</li>
+        <li><span class="m">u(a)=5, u(b)=3</span> and <span class="m">ũ(a)=100, ũ(b)=−237</span> describe the <b>same</b> preference.</li>
+        <li>Like °F and °C: different numbers, same "hotter/colder".</li>
+      </ul>
+      <div class="tip warn"><b>Common mistake:</b> "a payoff of 10 is twice as good as 5" is meaningless here. (Chapter 2 introduces payoffs where size <i>does</i> matter.)</div>
+    </div>
+    <video controls preload="metadata" src="media/S05_PayoffOrdinal.mp4"></video>
+  </div>
+</section>
+
+<!-- 7 -->
+<section data-t="Proposition 1.1 (proof idea)">
+  <span class="ref"><b>§1.1.2 — Proposition 1.1 and Proof</b> · book p. 8 · PDF p. 15 · footnote 6 (A∖B notation)</span>
+  <h2>Finite outcomes ⇒ a payoff function always exists</h2>
+  <div class="cols">
+    <div>
+      <p><b>Proposition 1.1:</b> if <span class="m">X</span> is finite, any rational ≿ can be represented by a payoff function.</p>
+      <p><b>Proof in plain steps ("by construction"):</b></p>
+      <ol>
+        <li>Find the worst outcome(s). Put them, and everything equally bad, in group <span class="m">X₁</span>.</li>
+        <li>Remove <span class="m">X₁</span> (<span class="m">X ∖ X₁</span>) and repeat to get <span class="m">X₂</span>, <span class="m">X₃</span>, …, up to the best group <span class="m">Xₙ</span>.</li>
+        <li>Give each group a number, increasing: <span class="m">u₁ &lt; u₂ &lt; … &lt; uₙ</span>.</li>
+        <li>Every outcome gets its group's number. Done: this <span class="m">u</span> represents ≿.</li>
+      </ol>
+      <div class="tip"><b>Note:</b> completeness and transitivity make the sorting possible. With infinitely many outcomes you need "representation theorems" (Kreps), which the book skips.</div>
+    </div>
+    <video controls preload="metadata" src="media/S06_Proposition11.mp4"></video>
+  </div>
+</section>
+
+<!-- 8 -->
+<section data-t="Figure 1.1 decision tree">
+  <span class="ref"><b>§1.1.2 — decision trees, Figure 1.1</b> · book pp. 8–9 · PDF pp. 15–16</span>
+  <h2>Decision trees</h2>
+  <div class="cols">
+    <div>
+      <p>Breakfast with 4 options: preferences <span class="m">s ≻ a ≻ m ≻ b</span>, payoffs
+      <span class="m">v(s)=4, v(a)=3, v(m)=2, v(b)=1</span>.</p>
+      <ul>
+        <li><b>Decision node:</b> where the player chooses (the root, on the left).</li>
+        <li><b>Branches:</b> the actions.</li>
+        <li><b>Terminal nodes:</b> the ends, with payoffs attached.</li>
+        <li>A rational player "looks down the tree" and takes the branch with the highest payoff: the <b>scone</b>.</li>
+      </ul>
+      <div class="tip"><b>Looking ahead:</b> trees come back in Chapter 2 (with chance) and in Chapter 7 (several players).</div>
+    </div>
+    <video controls preload="metadata" src="media/S07_DecisionTree.mp4"></video>
+  </div>
+</section>
+
+<!-- 9 -->
+<section data-t="1.2 Rational choice assumptions">
+  <span class="ref"><b>§1.2 The Rational Choice Paradigm</b> — box "Rational Choice Assumptions" · book pp. 9–10 · PDF pp. 16–17 · footnote 7</span>
+  <h2>Homo economicus and what he must know</h2>
+  <div class="cols one">
+    <div>
+      <p><b>Homo economicus</b> ("economic man") chooses the action that maximises his payoff. This is the <b>rational choice paradigm</b>, applied to people, firms, committees and nation-states.</p>
+      <p>Four hidden assumptions. The player knows:</p>
+      <table>
+        <tr><th>#</th><th>He knows…</th><th>If he doesn't…</th></tr>
+        <tr><td>1</td><td>all possible actions A</td><td>he may miss the best option</td></tr>
+        <tr><td>2</td><td>all possible outcomes X</td><td rowspan="2">he may mispredict what happens</td></tr>
+        <tr><td>3</td><td>exactly how each action leads to an outcome</td></tr>
+        <tr><td>4</td><td>his own preferences (payoffs)</td><td>he misjudges how it affects his well-being</td></tr>
+      </table>
+      <div class="tip"><b>Honest view (book p. 9 and footnote 7):</b> this is demanding and often unrealistic, but it's a <b>benchmark</b> world where decisions are fully understood.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section data-t="v(a)=u(x(a)), Definition 1.2">
+  <span class="ref"><b>§1.2</b> — payoff over actions and <b>Definition 1.2</b> · book p. 10 · PDF p. 17 · footnote 8</span>
+  <h2>From payoffs over outcomes to payoffs over actions</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>We choose <b>actions</b>, but preferences are about <b>outcomes</b>.</li>
+        <li>If each action leads to exactly one outcome <span class="m">x(a)</span>, define <span class="m">v(a) = u(x(a))</span>, a composite function <span class="m">v = u ∘ x</span> (footnote 8).</li>
+        <li><b>Definition 1.2:</b> a player is rational if he picks <span class="m">a* ∈ A</span> with <span class="m">v(a*) ≥ v(a′)</span> for all <span class="m">a′ ∈ A</span>.</li>
+      </ul>
+      <div class="tip"><b>Plain English:</b> "score each action by the outcome it produces, then pick the top score."</div>
+    </div>
+    <video controls preload="metadata" src="media/S08_PayoffOverActions.mp4"></video>
+  </div>
+</section>
+
+<!-- 11 -->
+<section data-t="Wine example, Figure 1.2">
+  <span class="ref"><b>§1.2 — wine example, Figure 1.2</b> · book pp. 10–11 · PDF pp. 17–18 · footnote 9</span>
+  <h2>Continuous actions: use calculus</h2>
+  <div class="cols">
+    <div>
+      <p>Action <span class="m">a ∈ [0, 1]</span> litres of wine, payoff <span class="m">v(a) = 2a − 4a²</span>.</p>
+      <ol>
+        <li>Derivative: <span class="m">v′(a) = 2 − 8a</span>.</li>
+        <li>Set it to 0: <span class="m">a* = 0.25</span> L (a bit more than two glasses).</li>
+        <li>Footnote 9 checks: <span class="m">v″ = −8 &lt; 0</span> (a maximum), and the ends <span class="m">v(0)=0</span>, <span class="m">v(1)=−2</span> are lower than <span class="m">v(0.25)=0.25</span>.</li>
+      </ol>
+      <div class="tip"><b>Intuition:</b> while the slope is positive, one more sip helps. Stop where the slope hits zero.</div>
+    </div>
+    <video controls preload="metadata" src="media/S09_Wine.mp4"></video>
+  </div>
+</section>
+
+<!-- 12 -->
+<section data-t="1.3 Summary">
+  <span class="ref"><b>§1.3 Summary</b> · book p. 11 · PDF p. 18</span>
+  <h2>Chapter 1 in four lines</h2>
+  <div class="cols one big">
+    <ul>
+      <li>A decision problem = <b>actions, outcomes, preferences</b>.</li>
+      <li>Rational preferences (<b>complete + transitive</b>) always have a best option and can be written as a <b>payoff function</b>.</li>
+      <li>A <b>rational player maximises</b> payoff over his actions.</li>
+      <li>A <b>decision tree</b> is a simple picture of the problem.</li>
+    </ul>
+    <div class="tip"><b>Check yourself:</b> can you explain why the payoff numbers 5 and 3 could be replaced by 100 and −237? If yes, you've understood "ordinal".</div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section data-t="Ex 1.1 Your decision">
+  <span class="ref"><b>§1.4 Exercise 1.1</b> Your Decision · book p. 11 · PDF p. 18</span>
+  <h2>Ex 1.1 — formalise your own decision</h2>
+  <div class="cols one">
+    <div>
+      <p>There's no single answer. Here's a template, using your commute as the example:</p>
+      <ol>
+        <li><b>Actions</b> A = {walk, bike, bus}.</li>
+        <li><b>Outcomes</b> X = {arrive in 35 min and active, arrive in 15 min and sweaty, arrive in 20 min and rested}.</li>
+        <li><b>Preferences:</b> e.g. bike ≻ bus ≻ walk. Payoffs v = 3, 2, 1.</li>
+        <li><b>Tree:</b> one decision node with three branches, ending in payoffs 1, 3 and 2. Choose bike.</li>
+      </ol>
+      <div class="tip"><b>Check:</b> are your preferences complete and transitive? If you can't rank two options, the model doesn't apply (§1.1.1).</div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section data-t="Ex 1.2 Movies">
+  <span class="ref"><b>§1.4 Exercise 1.2</b> Going to the Movies · book pp. 11–12 · PDF pp. 18–19</span>
+  <h2>Ex 1.2 — which movie?</h2>
+  <div class="cols">
+    <div>
+      <p><b>(a)</b> Tree: choose a theatre (Cineclass, 1 mile / Cineblast, 3 miles), then a film. 6 terminal nodes.</p>
+      <p><b>(b)</b> Alphabetical payoffs: Aliens 6, Blade Runner 5, Casablanca 4, Dr. Strangelove 3, Gone with the Wind 2, The Matrix 1, so choose <b>Aliens</b>.</p>
+      <p><b>(c)</b> Subtract 1 per mile: Cineclass films −1, Cineblast films −3.</p>
+      <table>
+        <tr><th>Film</th><th>(b)</th><th>(c)</th></tr>
+        <tr><td>Casablanca</td><td>4</td><td><b>3</b></td></tr><tr><td>Dr. Strangelove</td><td>3</td><td>2</td></tr>
+        <tr><td>Gone with the Wind</td><td>2</td><td>1</td></tr><tr><td>Aliens</td><td>6</td><td><b>3</b></td></tr>
+        <tr><td>Blade Runner</td><td>5</td><td>2</td></tr><tr><td>The Matrix</td><td>1</td><td>−2</td></tr>
+      </table>
+      <div class="tip"><b>Answer:</b> a tie between Aliens and Casablanca, so the choice may change. If you count the <i>round trip</i> (2 and 6 miles), Casablanca (2) beats Aliens (0) and the choice clearly changes.</div>
+    </div>
+    <video controls preload="metadata" src="media/E12_Movies.mp4"></video>
+  </div>
+</section>
+
+<!-- 15 -->
+<section data-t="Ex 1.3 Fruit or candy">
+  <span class="ref"><b>§1.4 Exercise 1.3</b> Fruit or Candy · book p. 12 · PDF p. 19</span>
+  <h2>Ex 1.3 — buy only while the extra value beats the price</h2>
+  <div class="cols">
+    <div>
+      <p><b>(a)</b> Actions = (bananas, candies) with <span class="m">0.50·B + 0.25·C ≤ 1.25</span>:
+      B=0: C=0…5 · B=1: C=0…3 · B=2: C=0…1, giving <b>12 actions</b>.</p>
+      <p><b>(b)</b> Tree: one node with 12 branches. Payoff = value eaten + money left (you "value money").</p>
+      <p><b>(c)</b> Banana 1 ($1.20 &gt; $0.50) ✓, banana 2 ($0.60 &gt; $0.50) ✓, banana 3 ($0.30) ✗; candy 1 ($0.40 &gt; $0.25) ✓, candy 2 ($0.20) ✗.
+      Best is <b>2 bananas + 1 candy</b>, costing $1.25 for a value of $2.20, more than keeping $1.25. So <b>yes, spend it all</b>.</p>
+      <p><b>(d)</b> Candy at $0.30: B=0: C=0…4 · B=1: C=0…2 · B=2: C=0, giving <b>9 actions</b>. Best: (2, 0) = 1.80 + 0.25 = $2.05, tied with (1, 1) = 1.60 + 0.45 = $2.05. You <b>no longer spend everything</b>.</p>
+    </div>
+    <video controls preload="metadata" src="media/E13_FruitCandy.mp4"></video>
+  </div>
+</section>
+
+<!-- 16 -->
+<section data-t="Ex 1.4 Alcohol (θ)">
+  <span class="ref"><b>§1.4 Exercise 1.4</b> Alcohol Consumption · book p. 12 · PDF p. 19 · builds on the wine example (p. 10)</span>
+  <h2>Ex 1.4 — v(a) = θa − 4a²</h2>
+  <div class="cols">
+    <div>
+      <p>First-order condition: <span class="m">θ − 8a = 0 ⇒ a* = θ/8</span> (and <span class="m">v″ = −8 &lt; 0</span>).</p>
+      <p><b>(a)</b> The largest θ is 6, so the largest optimum is 6/8 = <b>0.75 L</b>. Any amount above 0.75 L is too much for everyone.</p>
+      <p><b>(b)</b> θ = 1: <b>0.125 L</b>; θ = 4: <b>0.5 L</b>.</p>
+      <p><b>(c)</b> <span class="m">a* = θ/8</span> increases with θ, and smaller people have a smaller θ, so they should drink less.</p>
+      <p><b>(d)</b> No. The maximum optimum, 0.75 L, is below 1 L.</p>
+    </div>
+    <video controls preload="metadata" src="media/E14_Theta.mp4"></video>
+  </div>
+</section>
+
+<!-- 17 -->
+<section data-t="Ex 1.5 Buying a car">
+  <span class="ref"><b>§1.4 Exercise 1.5</b> Buying a Car · book pp. 12–13 · PDF pp. 19–20</span>
+  <h2>Ex 1.5 — turn preferences into dollars</h2>
+  <div class="cols">
+    <div>
+      <p><b>(a)</b> All 5 cars are under $12,000, so all 5 are possible (plus "buy nothing" if you allow it).</p>
+      <p><b>(b)</b> Model rank (LeSabre 0 → Camry 4), worth $999 per step, plus $500 per newer year:
+      <span class="m">value = 999·rank + 500·(year − 2000) − price</span>.</p>
+      <table>
+        <tr><th>Car</th><th>Value</th></tr>
+        <tr><td>Camry 2001</td><td><b>−6,004</b></td></tr><tr><td>Corolla 2002</td><td>−6,352</td></tr>
+        <tr><td>Impreza 2000</td><td>−6,693</td></tr><tr><td>Civic 2000</td><td>−8,216</td></tr>
+        <tr><td>LeSabre 2001</td><td>−8,325</td></tr>
+      </table>
+      <p>So Camry ≻ Corolla ≻ Impreza ≻ Civic ≻ LeSabre.</p>
+      <p><b>(c)</b> Tree with payoffs 5, 4, 3, 2, 1: choose the <b>Camry 2001</b>. <b>(d)</b> Yes. Any numbers in the same order work (the payoffs are ordinal, §1.1.2).</p>
+    </div>
+    <video controls preload="metadata" src="media/E15_Cars.mp4"></video>
+  </div>
+</section>
+
+<!-- 18 -->
+<section data-t="Ex 1.6 Fruit trees">
+  <span class="ref"><b>§1.4 Exercise 1.6</b> Fruit Trees · book p. 13 · PDF p. 20</span>
+  <h2>Ex 1.6 — pick at most two trees</h2>
+  <div class="cols">
+    <div>
+      <p><b>(a)</b> 10 actions: none; A, P or O alone; AA, PP, OO, AP, AO or PO.</p>
+      <p><b>(b)</b> Net saving per tree: apple 130 − 100 = <b>30</b>, pear 145 − 120 = <b>25</b>, orange 90 − 70 = <b>20</b>. Add them up for pairs.</p>
+      <p><b>(c)</b> Best: <b>two apple trees</b>, saving 60.</p>
+      <p><b>(d)</b> The second tree of the same kind saves half: AA = 30 + (65 − 100) = −5, OO = −5, PP = −22.5.
+      Best: <b>apple + pear</b>, saving 55.</p>
+    </div>
+    <video controls preload="metadata" src="media/E16_FruitTrees.mp4"></video>
+  </div>
+</section>
+
+<!-- 19 -->
+<section data-t="Ex 1.7 City parks">
+  <span class="ref"><b>§1.4 Exercise 1.7</b> City Parks · book p. 13 · PDF p. 20</span>
+  <h2>Ex 1.7 — a corner solution</h2>
+  <div class="cols">
+    <div>
+      <p><b>(a)</b> The cap is 5% of $20M, so <span class="m">c ∈ [0, 1,000,000]</span>.</p>
+      <p><b>(b)</b> <span class="m">v(c) = √(400c) − c/80</span>, so <span class="m">v′ = 10/√c − 1/80 = 0</span>, giving <span class="m">√c = 800</span> and <b>c* = $640,000</b>, inside the cap.</p>
+      <p><b>(c)</b> <span class="m">v(c) = √(1600c) − c/80</span>, so <span class="m">20/√c = 1/80</span>, giving c = $2,560,000. That's <b>above the cap</b>. The payoff still rises up to the cap, so spend the <b>maximum, $1,000,000</b>. The action set is unchanged.</p>
+      <div class="tip"><b>Lesson (footnote 9, p. 11):</b> always check the boundaries. When the unconstrained optimum is outside A, the best action sits on the edge.</div>
+    </div>
+    <video controls preload="metadata" src="media/E17_Parks.mp4"></video>
+  </div>
+</section>
+
+</div>
+
+<div class="nav">
+  <button id="prev">← Prev</button>
+  <select id="jump"></select>
+  <div class="bar"><i id="prog"></i></div>
+  <span id="cnt"></span>
+  <button id="next">Next →</button>
+</div>
+
+<script>
+  const S = [...document.querySelectorAll("section")];
+  const jump = document.getElementById("jump");
+  S.forEach((s, i) => jump.add(new Option(`${i}. ${s.dataset.t}`, i)));
+  let cur = 0;
+  function show(i) {
+    cur = Math.max(0, Math.min(S.length - 1, i));
+    S.forEach((s, k) => {
+      s.classList.toggle("on", k === cur);
+      if (k !== cur) s.querySelectorAll("video").forEach(v => v.pause());
+    });
+    jump.value = cur;
+    document.getElementById("cnt").textContent = `${cur} / ${S.length - 1}`;
+    document.getElementById("prog").style.width = (100 * cur / (S.length - 1)) + "%";
+    history.replaceState(null, "", "#" + cur);
+  }
+  document.getElementById("prev").onclick = () => show(cur - 1);
+  document.getElementById("next").onclick = () => show(cur + 1);
+  jump.onchange = () => show(+jump.value);
+  document.addEventListener("keydown", e => {
+    if (e.target.tagName === "VIDEO" || e.target.tagName === "SELECT") return;
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+    if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  });
+  document.querySelectorAll("video").forEach(v => v.addEventListener("error", () => {
+    const d = document.createElement("div"); d.className = "vid-missing";
+    d.textContent = "Animation not rendered yet: " + v.getAttribute("src");
+    v.replaceWith(d);
+  }));
+  show(parseInt(location.hash.slice(1)) || 0);
+</script>
+</body>
+</html>

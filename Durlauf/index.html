@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leimar explainer: Game theory and biology (English)</title>
+<link rel="stylesheet" href="../Tadelis/lib/katex.min.css">
+<link rel="preload" href="../Tadelis/lib/fonts/KaTeX_Main-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../Tadelis/lib/fonts/KaTeX_Math-Italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../Tadelis/lib/fonts/KaTeX_Size1-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../Tadelis/lib/fonts/KaTeX_Size2-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../Tadelis/lib/deck.css">
+<link rel="stylesheet" href="../Math/primer.css">
+<link rel="stylesheet" href="explainer.css">
+<script defer src="../Tadelis/lib/katex.min.js"></script>
+<script defer src="../Tadelis/lib/contrib/auto-render.min.js"></script>
+<script>try{const t=localStorage.getItem("tadelis-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<div id="err"></div>
+<div id="tl"></div>
+
+<!-- ======================= 0 START ======================= -->
+<section class="scr" id="e0" data-part="Start" data-t="How to use this explainer">
+  <span class="ref"><b>Olof Leimar, "game theory and biology"</b> · Durlauf &amp; Blume (eds.), <i>Game Theory</i>, 2010 · pp. 119–124 (text), 125–126 (references) · entry 12 of 37</span>
+  <h1>Game theory and biology, explained slowly</h1>
+  <div class="wrap"><div class="read">
+    <div class="b kon">This explainer is for <b>your own study</b>, not a presentation. It follows <b>the article's own order</b>: six sections, paragraph by paragraph. Each screen gives the article's text, then the concept, the logic and the math step by step. Press <b>→</b> (or Space) to open the next box, <b>Shift + →</b> to change screen. The figure on the right can be dragged and clicked. <b>EN · ID</b> (or key <b>L</b>) switches to Indonesian at the same spot.</div>
+    <div class="b kon">Box types:
+      <ul>
+        <li><b style="color:var(--pur)">FROM THE ARTICLE</b>: Leimar's own words, with the book page.</li>
+        <li><b style="color:var(--teal)">CONCEPT</b>: what a term means, in plain words. <b style="color:var(--acc)">THE LOGIC</b>: the "because… therefore…" chain.</li>
+        <li><b style="color:var(--acc)">STEP n</b>: one algebra move per box, with the reason (green).</li>
+        <li><b style="color:var(--blu)">EXAMPLE</b>: concrete numbers. <b style="color:var(--grn)">MY EXPLANATION</b>: something I added, <b>not in the article</b>.</li>
+        <li><b style="color:var(--pur)">LINKS</b>: connections to Tadelis, the math primer, or other entries of the Durlauf book.</li>
+        <li><b style="color:#e98bb5">TRY IT</b>: an exercise with a hidden answer. <b style="color:var(--grn)">IN SHORT</b>: a one-to-two sentence summary.</li>
+      </ul></div>
+    <div class="b log">The whole article in one sentence: <b>in nature, the "payoff" of a behaviour is how many genes get passed on, and that depends on what other animals do; so evolution is a game.</b> Section ② shows the math through the sex ratio; sections ③–⑥ apply the idea to four topics.</div>
+    <div class="b kait">Math used (all in the <a class="pr" href="../Math/index.html#0">math primer</a>, Indonesian): weighted averages <a class="pr" href="../Math/index.html#9">§9</a>, expected value <a class="pr" href="../Math/index.html#10">§10</a>, matrix × vector <a class="pr" href="../Math/index.html#13">§13</a>, eigenvalues &amp; eigenvectors <a class="pr" href="../Math/index.html#15">§15</a>, derivatives &amp; eigenvalue sensitivity <a class="pr" href="../Math/index.html#3">§3</a>, <a class="pr" href="../Math/index.html#16">§16</a>. Presentation version: <a class="pr" href="talk/index.html">talk/index.html</a>.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 1 ======================= -->
+<section class="scr" id="e1" data-part="① Introduction" data-t="What game theory does in biology">
+  <span class="ref"><b>① Introduction, paragraph 1</b> · p. 119</span>
+  <h2>Game theory = the branch of evolutionary theory for <i>interactions</i> between individuals</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="119" data-s="map">In biology, game theory is a branch of evolutionary theory that is particularly suited to the study of interactions between individuals. The evolution of animal fighting behaviour was among the first applications and it was in this context that Maynard Smith and Price (1973) developed the concept of an <b>evolutionarily stable strategy (ESS)</b>. Cooperative interactions (Trivers, 1971) and signalling interactions (Grafen, 1991), such as when males signal their quality to females, are examples of other important areas of application.</div>
+    <div class="b verb" data-p="119" data-s="map">There is an overlap of ideas between economics and biology, which has been quite noticeable since the 1970s and, in a few instances, earlier (Sigmund, 2005). In the early 21st century, the interchange takes the form of a joint exploration of theoretical and empirical issues by biologists and economists (Hammerstein and Hagen, 2005).</div>
+    <div class="b kon" data-s="ess"><b>ESS (evolutionarily stable strategy)</b>: a strategy that, if <b>almost everyone</b> in the population uses it, <b>cannot be invaded</b> by a rare mutant using some other strategy. "Stable" means natural selection itself removes every such mutant.</div>
+    <div class="b m" data-s="ess">\[u(x^*,x^*)&gt;u(y,x^*)\quad\text{for every mutant } y\neq x^*\]<div class="r">Condition 1. \(u(a,b)\) = payoff of strategy \(a\) when the opponent (the population) plays \(b\). A mutant \(y\) almost always meets residents \(x^*\), so what matters is the payoff against \(x^*\).</div></div>
+    <div class="b m" data-s="ess">\[\text{if } u(y,x^*)=u(x^*,x^*):\quad u(x^*,y)&gt;u(y,y)\]<div class="r">Condition 2 (tie-breaker). If the mutant does equally well against residents, look at the rare meetings: residents must do better against the mutant than the mutant does against itself.</div></div>
+    <div class="b me" data-s="ess">The classic example from Maynard Smith (not discussed in the article): the <b>Hawk–Dove</b> game. Hawks always fight; Doves retreat when attacked. Prize \(V\), injury cost \(C\). If \(V&lt;C\), the ESS is a population with share of Hawks \(p^*=V/C\). Move \(p\) on the right: Hawk and Dove payoffs become equal exactly at \(p^*\).</div>
+    <div class="b m" data-s="ess">\[u(H)=p\tfrac{V-C}{2}+(1-p)V,\qquad u(D)=p\cdot0+(1-p)\tfrac V2\]<div class="r">Weighted average (<a class="pr" href="../Math/index.html#9">primer §9</a>): with probability \(p\) you meet a Hawk, with \(1-p\) a Dove.</div></div>
+    <div class="b m" data-s="ess">\[u(H)=u(D)\ \Rightarrow\ p\tfrac{V-C}{2}+(1-p)\tfrac V2=0\ \Rightarrow\ p^*=\frac VC\]<div class="r">Subtract \(u(D)\) from both sides; the term \((1-p)\frac V2\) stays on the left. Multiply by 2: \(p(V-C)+(1-p)V=0\Rightarrow V-pC=0\).</div></div>
+    <div class="b kait" data-s="ess"><ul><li>Condition 1 says \(x^*\) is a best response to itself: a <b>symmetric Nash equilibrium</b> (Tadelis §5.1, p. 80). ESS = Nash + an extra stability condition.</li><li>"Equal payoffs in the mix" = the indifference rule of mixed Nash (Tadelis §6.2).</li><li>Other entry in the Durlauf book: "learning and evolution in games: ESS" (p. 199).</li></ul></div>
+    <div class="b coba" data-s="ess">Hawk–Dove with \(V=4\), \(C=10\). Share of Hawks at the ESS? And if \(V&gt;C\)?<details class="jaw"><summary>show answer</summary>\(p^*=4/10=0.4\). If \(V\ge C\), Hawk always does better (\(\frac{V-C}2\ge0\)), so the ESS is all Hawks.</details></div>
+    <div class="b ints">Game theory entered biology through animal fighting and the ESS concept: a strategy that mutants cannot invade.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 2 ======================= -->
+<section class="scr" id="e2" data-part="① Introduction" data-t="Strategies, fitness, two ways to meet">
+  <span class="ref"><b>① Introduction, paragraph 2</b> · p. 119</span>
+  <h2>Who are the players, what are the strategies, what is the payoff?</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="119" data-s="tab">Strategies in games inspired by biology can represent particular behaviour patterns, including rules about which behaviour to perform in which circumstance. Other aspects of an individual's <b>phenotype</b> can also be viewed as the result of strategic choice. A <b>life-history strategy</b> specifies choices that have major impact on an individual's course of life, for instance, whether to become a male or a female or, for certain insects, whether or not to develop wings. Interactions between individuals are modelled as games where the payoffs represent <b>Darwinian fitness</b>.</div>
+    <div class="b sym" data-s="tab"><b>Phenotype</b> = the visible traits (size, shape, behaviour). <b>Fitness</b> = an individual's contribution to the next generation (roughly: number of surviving offspring, or copies of its genes).</div>
+    <div class="b log" data-s="tab">Animals do not "choose" like people. What happens: genes producing a strategy with higher fitness become more common in the next generation. So the population <b>behaves as if</b> it chose the best strategy. That is why the language of game theory (players, strategies, payoffs) still fits.</div>
+    <div class="b verb" data-p="119" data-s="rm"><b>Random matching</b> of players drawn from a large population is one common game model, which was used to study fighting behaviour (Maynard Smith and Price, 1973; Maynard Smith and Parker, 1976). <b>'Playing the field'</b> (Maynard Smith, 1982) is a more general modelling approach, where the payoff to an individual adopting a particular strategy depends on <b>some average property of the population</b>.</div>
+    <div class="b kon" data-s="rm"><b>Random matching</b>: each round you meet <b>one</b> randomly drawn opponent. Your expected payoff = the average payoff against each type of opponent, weighted by its share of the population.</div>
+    <div class="b m" data-s="rm">\[u(i)=\sum_j p_j\,u(i,j)\]<div class="r">\(p_j\) = share of strategy \(j\) in the population = probability your opponent plays \(j\) (<a class="pr" href="../Math/index.html#10">primer §10</a>, expected value).</div></div>
+    <div class="b cth" data-n="Hawk–Dove, V = 2, C = 4" data-s="rm">30% Hawks (\(p=0.3\)). Payoffs of Hawk and Dove?</div>
+    <div class="b m" data-s="rm">\[u(H)=0.3\cdot\tfrac{2-4}{2}+0.7\cdot2=-0.3+1.4=1.1\]<div class="r">Against a Hawk: \(\frac{V-C}2=-1\); against a Dove: \(V=2\).</div></div>
+    <div class="b m" data-s="rm">\[u(D)=0.3\cdot0+0.7\cdot\tfrac22=0.7\]<div class="r">\(1.1&gt;0.7\): Hawks spread until \(p=V/C=0.5\).</div></div>
+    <div class="b kon" data-s="pf"><b>Playing the field</b>: there is no particular "opponent". Your payoff depends on an aggregate number, e.g. the <b>share of males</b> in the population. Its form is \(u(i)=f(i,\ \text{population average})\), not necessarily an average over pairwise meetings.</div>
+    <div class="b kait" data-s="pf"><ul><li>Random matching = an ordinary 2-player matrix game (Tadelis §3.2), played over and over with random opponents.</li><li>Playing the field = "population games" in the entry <i>deterministic evolutionary dynamics</i> (Durlauf p. 78). Like the <i>Tragedy of the Commons</i> (Tadelis §5.2.2): the payoff depends on everyone's total use.</li></ul></div>
+    <div class="b coba" data-s="rm">Still \(V=2,C=4\). What are \(u(H)\) and \(u(D)\) at \(p=0.8\)? Who spreads?<details class="jaw"><summary>show answer</summary>\(u(H)=0.8(-1)+0.2(2)=-0.4\); \(u(D)=0.2(1)=0.2\). Doves do better; the share of Hawks falls back to 0.5.</details></div>
+    <div class="b ints">Strategy = a behaviour or a life choice; payoff = fitness. The opponent can be one random individual, or the whole population through some average.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 3 ======================= -->
+<section class="scr" id="e3" data-part="① Introduction" data-t="The sex-ratio puzzle">
+  <span class="ref"><b>① Introduction, paragraph 3</b> · pp. 119–120</span>
+  <h2>Why is game theory needed? Example: why males : females ≈ 50 : 50</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="119" data-s="loop">Game theory is needed for situations where <b>payoffs to strategies depend on the state of a population</b>, and this state in turn <b>depends on the strategies that are present</b>. For matching of players drawn from a population, the distribution of opposing strategies is of course given by the population distribution, but there are other reasons why the distribution of strategies influences expected payoffs.</div>
+    <div class="b log" data-s="loop">This is a feedback loop: strategies → population make-up → payoffs → selection changes strategies → … If payoffs did <b>not</b> depend on the population, plain optimisation would do ("find the best"). Because they do, "the best" shifts as the population shifts, and we look for a point where everything is consistent: an <b>equilibrium</b>.</div>
+    <div class="b verb" data-p="119" data-s="sex">A 'playing-the-field' example is the choice by an individual, or by its mother, to develop into a male or a female. The two sexes occur in roughly equal proportions in many species. This observation intrigued Darwin, who was unable to provide a satisfactory explanation, writing that 'I formerly thought that when a tendency to produce the two sexes in equal numbers was advantageous to the species, it would follow from natural selection, but I now see that the whole problem is so intricate that it is safer to leave its solution to the future' (Darwin, 1874, pp 399).</div>
+    <div class="b verb" data-p="119–120" data-s="sex">The solution to the problem was found by Düsing (1884; see also Edwards, 2000, and Fisher, 1930), and rested on the principle that, in <b>diploid</b> sexual organisms, the total genetic contribution to offspring by all males in a generation <b>must equal</b> the contribution by all females in the same generation. This gives a <b>reproductive advantage to the rarer sex</b> in the passing of genes to future generations.</div>
+    <div class="b sym" data-s="sex"><b>Diploid</b>: each individual has two sets of genes, one from the mother and one from the father. So every offspring gets <b>exactly half</b> of its genes from one father and half from one mother.</div>
+    <div class="b m" data-s="sex">\[\underbrace{N_m\cdot(\text{offspring per male})}_{\text{all offspring, counted via fathers}}=\underbrace{N_f\cdot(\text{offspring per female})}_{\text{all offspring, counted via mothers}}\]<div class="r">Every offspring has exactly one father and one mother, so both ways of counting give the same total. \(N_m,N_f\) = number of males, females.</div></div>
+    <div class="b m" data-s="sex">\[\frac{\text{offspring per male}}{\text{offspring per female}}=\frac{N_f}{N_m}\]<div class="r">Divide both sides by \(N_m\cdot(\text{offspring per female})\).</div></div>
+    <div class="b cth" data-n="my numbers" data-s="sex">100 females, 25 males, 300 offspring. Each female has on average \(300/100=3\) offspring; each male \(300/25=12\). Ratio \(12/3=4=100/25\) ✓. One <span class="km">son</span> will give his mother 4× as many grandchildren as one <span class="kf">daughter</span>.</div>
+    <div class="b log" data-s="sex">Males rare → sons more "valuable" → mothers inclined to make sons get more grandchildren → the "make sons" gene spreads → more males → the advantage shrinks. The same works in reverse. The only resting point: <b>50 : 50</b>, where a son and a daughter are worth the same.</div>
+    <div class="b verb" data-p="120" data-s="sex">The payoffs to a mother from producing a son or a daughter must then depend on the population sex ratio, and this dependence can result in an evolutionary equilibrium at an even sex ratio (see below). The idea arose before the development of the concept of an ESS by Maynard Smith and Price (1973), but it can be regarded as <b>the first instance of game-theoretical reasoning in biology</b>.</div>
+    <div class="b kait" data-s="sex"><ul><li>50 : 50 is the point where no mother gains by changing her mix of offspring: the Nash equilibrium idea (Tadelis §5.1). Section ② proves it with matrices.</li></ul></div>
+    <div class="b coba" data-s="sex">60 males, 40 females. A son is worth how many daughters? Which gene spreads?<details class="jaw"><summary>show answer</summary>\(N_f/N_m=40/60\approx0.67\). A son is worth 0.67 daughters, so the "more daughters" gene spreads.</details></div>
+    <div class="b ints">Every offspring has one father and one mother, so the rarer sex has more offspring per individual. Selection pushes the ratio to 50 : 50.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 4 ======================= -->
+<section class="scr" id="e4" data-part="② Reproductive value" data-t="Class-structured population: n(t+1) = A n(t)">
+  <span class="ref"><b>② Payoffs, reproductive value, and evolutionary dynamics, paragraph 1</b> · p. 120</span>
+  <h2>The tool: the population as a vector, one generation as a matrix product</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="120" data-s="cyc">Class-structured populations in discrete time (Caswell, 2001) are often used as settings for evolutionary analysis. The classes or states are properties like female and male, and time might be measured in years. Let \(n_i(t)\) denote the number of individuals in state \(i\) at time \(t\). We can write a deterministic population dynamics as</div>
+    <div class="b m" data-s="cyc">\[n(t+1)=A\,n(t)\]<div class="r">\(n=(n_f,n_m)\) = the vector of class sizes. \(A\) = the <b>population projection matrix</b>.</div></div>
+    <div class="b verb" data-p="120" data-s="cyc">The elements \(a_{ij}\) of \(A\) can depend on \(n\) and on the strategies that are present in the population. They represent <b>per capita genetic contributions</b> of individuals in state \(j\) to state \(i\), in terms of offspring or individual survival.</div>
+    <div class="b kon" data-s="cyc">How to read \(a_{ij}\): <b>column \(j\) = from</b>, <b>row \(i\) = to</b>. E.g. \(a_{mf}\) (row \(m\), column \(f\)) = how many males one female "produces" per time step.</div>
+    <div class="b cth" data-n="my made-up numbers" data-s="it">\(A=\begin{pmatrix}0.4&amp;0.8\\0.6&amp;0.3\end{pmatrix}\), start \(n(0)=(100,50)\): 100 females, 50 males.</div>
+    <div class="b m" data-s="it">\[n_f(1)=0.4\cdot100+0.8\cdot50=40+40=80\]<div class="r">Row 1 × vector: multiply pairwise, then add (<a class="pr" href="../Math/index.html#13">primer §13</a>). New females from females (40) + from males (40).</div></div>
+    <div class="b m" data-s="it">\[n_m(1)=0.6\cdot100+0.3\cdot50=60+15=75\]<div class="r">Row 2, same rule.</div></div>
+    <div class="b m" data-s="it">\[n(2)=A\,n(1)=\binom{0.4\cdot80+0.8\cdot75}{0.6\cdot80+0.3\cdot75}=\binom{92}{70.5}\]<div class="r">Repeat with the new vector. Share of females: 0.667 → 0.516 → 0.566 → … Press ▶ on the right to see where it goes.</div></div>
+    <div class="b verb" data-p="120" data-s="it">A common evolutionary analysis is to determine a <b>stationary</b> \(n\) for the case where all individuals use a strategy \(x\) and to examine whether rare mutants with strategy \(x'\) would <b>increase in number</b> in such a population.</div>
+    <div class="b log" data-s="it">This is the core recipe of all of section ②: (1) build a resident population that stands still (neither grows nor shrinks); (2) add a few mutants; (3) compute whether they grow. If no mutant can grow, \(x\) is an equilibrium (ESS).</div>
+    <div class="b coba" data-s="it">With the \(A\) above and \(n(0)=(10,10)\), compute \(n(1)\).<details class="jaw"><summary>show answer</summary>\(n_f=4+8=12\), \(n_m=6+3=9\). So \(n(1)=(12,9)\).</details></div>
+    <div class="b ints">\(n(t+1)=A\,n(t)\): column = from which class, row = to which class. One multiplication = one generation.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 5 ======================= -->
+<section class="scr" id="e5" data-part="② Reproductive value" data-t="Eigenvalues and eigenvectors">
+  <span class="ref"><b>② Extra tool</b> · used on pp. 120–121 · <span class="tag t-me"></span> the article assumes you know it</span>
+  <h2>In the long run: the shape settles (\(w\)), the growth settles (\(\lambda\))</h2>
+  <div class="wrap"><div class="read">
+    <div class="b me" data-s="it">The article says "leading eigenvalue" and "leading eigenvector" without explaining them. On the previous screen the share of females stopped changing at 0.554 and the total was multiplied by 1.045 each step. Those two numbers are the eigenvector and the eigenvalue.</div>
+    <div class="b kon" data-s="it"><b>Eigenvector</b> \(w\): a vector that, multiplied by \(A\), <b>only grows or shrinks</b> without changing direction (its mix stays the same). <b>Eigenvalue</b> \(\lambda\): the multiplying factor. \[A\,w=\lambda\,w\]</div>
+    <div class="b kon" data-s="poly">Finding \(\lambda\) for a 2×2 matrix \(\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\): solve the quadratic (<a class="pr" href="../Math/index.html#15">primer §15</a>) \[\lambda^2-(a+d)\lambda+(ad-bc)=0.\] \(a+d\) = trace (sum of the diagonal), \(ad-bc\) = determinant.</div>
+    <div class="b m" data-s="poly">\[\lambda^2-(0.4+0.3)\lambda+(0.4\cdot0.3-0.8\cdot0.6)=\lambda^2-0.7\lambda-0.36=0\]<div class="r">Plug in the example matrix.</div></div>
+    <div class="b m" data-s="poly">\[\lambda=\frac{0.7\pm\sqrt{0.49+1.44}}{2}=\frac{0.7\pm1.389}{2}\ \Rightarrow\ \lambda_1=1.045,\ \ \lambda_2=-0.345\]<div class="r">Quadratic formula. The <b>leading eigenvalue</b> = the largest one: \(\lambda_1=1.045\).</div></div>
+    <div class="b m" data-s="poly">\[(0.4-1.045)w_f+0.8\,w_m=0\ \Rightarrow\ w_m=0.806\,w_f\]<div class="r">First row of \((A-\lambda I)w=0\). Take \(w_f=1\): \(w=(1,\ 0.806)\), share female \(=1/1.806=0.554\) ✓ matches the simulation.</div></div>
+    <div class="b log" data-s="it">Why does the population always head to \(w\)? Any starting vector = a mix \(c_1w_1+c_2w_2\). After \(t\) steps: \(c_1\lambda_1^t w_1+c_2\lambda_2^t w_2\). Since \(|\lambda_2|=0.345&lt;1.045\), the second term becomes tiny compared with the first. What remains: the shape \(w_1\), multiplied by \(\lambda_1\) each step.</div>
+    <div class="b kon" data-s="poly">What \(\lambda\) means for evolution: \(\lambda&gt;1\) → the group grows; \(\lambda&lt;1\) → it shrinks; \(\lambda=1\) → it stands still. So: <b>a group of mutants spreads exactly when the leading eigenvalue of their matrix exceeds 1</b>.</div>
+    <div class="b coba" data-s="poly">Eigenvalues of \(\begin{pmatrix}0.5&amp;0.5\\0.5&amp;0.5\end{pmatrix}\)?<details class="jaw"><summary>show answer</summary>\(\lambda^2-\lambda+0=0\Rightarrow\lambda=1\) or \(0\). Leading = 1 (stationary population), eigenvector \((1,1)\).</details></div>
+    <div class="b ints">Leading eigenvalue \(\lambda\) = long-run growth rate; eigenvector \(w\) = long-run composition. A mutant wins ⇔ \(\lambda&gt;1\).</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 6 ======================= -->
+<section class="scr" id="e6" data-part="② Reproductive value" data-t="The sex-ratio model: matrix A">
+  <span class="ref"><b>② paragraph 2</b> · p. 120</span>
+  <h2>Applying the recipe to the sex ratio</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="120" data-s="f">Let us apply this scheme to the just mentioned sex ratio problem. Suppose that a mother can determine the sex of her offspring and that females in the population produce a son with probability \(x\) and a daughter with probability \(1-x\). For non-overlapping generations, the dynamics \(n(t+1)=An(t)\) can be written as</div>
+    <div class="b m" data-s="all">\[\begin{pmatrix}n_f(t+1)\\n_m(t+1)\end{pmatrix}=\begin{pmatrix}0.5(1-x)b&amp;0.5(1-x)bq\\0.5\,x\,b&amp;0.5\,x\,bq\end{pmatrix}\begin{pmatrix}n_f(t)\\n_m(t)\end{pmatrix}\]<div class="r">The article's main equation on p. 120.</div></div>
+    <div class="b sym" data-s="all">\(x\) = probability of a son (the mother's strategy) · \(b\) = number of offspring of a <span class="kf">female</span> · \(bq\) = number of offspring of a <span class="km">male</span> · factor \(0.5\) = "accounts for the genetic shares of the parents in their offspring".</div>
+    <div class="b sym" data-s="all"><b>Non-overlapping generations</b>: parents die after breeding (like annual insects). So there is no "survival" term; every entry comes from offspring.</div>
+    <div class="b log" data-s="f"><b>Column 1 (from one female)</b>: she has \(b\) offspring. A fraction \(1-x\) are daughters, \(x\) sons. Times 0.5 because only half of each offspring's genes come from her. So to females: \(0.5(1-x)b\); to males: \(0.5\,x\,b\).</div>
+    <div class="b log" data-s="m"><b>Column 2 (from one male)</b>: he has \(bq\) offspring. Their sex is decided by his <b>mates</b> (females, who use \(x\)). So to females: \(0.5(1-x)bq\); to males: \(0.5\,x\,bq\).</div>
+    <div class="b me" data-s="half">Why does 0.5 make sense? We count "genetic contribution", not "number of offspring". Each offspring counts half for its mother and half for its father, so in total each offspring is counted exactly once.</div>
+    <div class="b cth" data-n="move x on the right" data-s="all">For \(x=0.3\) and the values of \(b,q\) derived on the next screen, all four entries are computed on the right. Notice: columns 1 and 2 have the same pattern (\(1-x\) on top, \(x\) below), only multiplied by \(b\) or \(bq\).</div>
+    <div class="b coba" data-s="all">If \(x=0.5\), \(b=2\), \(q=1\), write the matrix.<details class="jaw"><summary>show answer</summary>Every entry is \(0.5\cdot0.5\cdot2=0.5\): \(\begin{pmatrix}0.5&amp;0.5\\0.5&amp;0.5\end{pmatrix}\), with \(\lambda=1\).</details></div>
+    <div class="b ints">Each column = the genetic contribution of one individual: number of offspring × share of each sex × ½.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 7 ======================= -->
+<section class="scr" id="e7" data-part="② Reproductive value" data-t="q = (1−x)/x and b = 1/(1−x)">
+  <span class="ref"><b>② paragraph 2 (continued)</b> · p. 120 · <span class="tag t-me"></span> the steps here are not printed in the article</span>
+  <h2>Two conditions: males and females total the same, and the population stands still</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="120" data-s="q">Because the reproductive output of all males must equal that of all females, it follows that \(q=n_f(t)/n_m(t)\) and thus that \(q=(1-x)/x\).</div>
+    <div class="b m" data-s="q">\[n_m\cdot bq=n_f\cdot b\ \Rightarrow\ q=\frac{n_f}{n_m}\]<div class="r">Düsing's idea from screen 4 (every offspring has one father and one mother). Divide both sides by \(n_m b\).</div></div>
+    <div class="b m" data-s="q">\[\frac{n_m}{n_f}=\frac{x}{1-x}\ \Rightarrow\ q=\frac{n_f}{n_m}=\frac{1-x}{x}\]<div class="r">Non-overlapping generations: today's adults = last generation's offspring, born in the ratio males : females \(=x:(1-x)\).</div></div>
+    <div class="b cth" data-n="x = 0.3" data-s="q">\(q=0.7/0.3=2.33\). Only 30% are males, so each male has 2.33× as many offspring as each female.</div>
+    <div class="b verb" data-p="120" data-s="b">In a stationary population, \(b=1/(1-x)\) must hold, which could come about through a dependence of \(b\) on the total population size.</div>
+    <div class="b m" data-s="b">\[A=b\begin{pmatrix}0.5(1-x)&amp;0.5\frac{(1-x)^2}{x}\\0.5\,x&amp;0.5(1-x)\end{pmatrix}\]<div class="r">Plug in \(q=\frac{1-x}{x}\): top right \(0.5(1-x)\cdot\frac{1-x}{x}\); bottom right \(0.5\,x\cdot\frac{1-x}{x}=0.5(1-x)\).</div></div>
+    <div class="b m" data-s="b">\[A\binom{1-x}{x}=b\binom{0.5(1-x)^2+0.5(1-x)^2}{0.5x(1-x)+0.5x(1-x)}=b(1-x)\binom{1-x}{x}\]<div class="r">Try the vector \(w=(1-x,\,x)\) (share female, share male). The result is \(w\) times \(b(1-x)\), so \(w\) is an eigenvector with \(\lambda=b(1-x)\).</div></div>
+    <div class="b m" data-s="b">\[\lambda=b(1-x)=1\ \Rightarrow\ b=\frac1{1-x}\]<div class="r">Stationary ⇔ \(\lambda=1\). (The other eigenvalue is 0, because the determinant \(=0.25b^2[(1-x)^2-(1-x)^2]=0\).)</div></div>
+    <div class="b sym" data-s="b">"Through a dependence of \(b\) on the total population size" = <b>density dependence</b>: if the population is too crowded, each female has fewer offspring, until exactly \(b=1/(1-x)\). We do not need the mechanism, only that the resident population stands still.</div>
+    <div class="b verb" data-p="120" data-s="B">Introducing the matrix \(B(x',x)\) (below), the population projection matrix for a stationary population is \(A=B(x,x)\) and the stationary \(n=(n_f,n_m)\) is proportional to the leading eigenvector, \(w=(1-x,\,x)\), of this \(A\).</div>
+    <div class="b m" data-s="B">\[B(x',x)=\frac12\begin{pmatrix}\dfrac{1-x'}{1-x}&amp;\dfrac{1-x}{x}\\[2mm]\dfrac{x'}{1-x}&amp;1\end{pmatrix}\]<div class="r">This is \(A\) with \(b=\frac1{1-x}\) and \(q=\frac{1-x}x\). Check top left: \(0.5(1-x)\cdot\frac1{1-x}=\frac12\cdot\frac{1-x}{1-x}\) ✓. Bottom right: \(0.5\,x\cdot\frac1{1-x}\cdot\frac{1-x}x=\frac12\) ✓.</div></div>
+    <div class="b m" data-s="B">\[B(x,x)\,w=\tfrac12\binom{(1-x)+(1-x)}{x+x}=\binom{1-x}{x}=w\]<div class="r">Row 1: \(\frac12[\frac{1-x}{1-x}(1-x)+\frac{1-x}{x}x]\). Row 2: \(\frac12[\frac{x}{1-x}(1-x)+x]\). So \(\lambda=1\) ✓.</div></div>
+    <div class="b coba" data-s="B">For \(x=0.25\), compute \(q\), \(b\) and the matrix \(B(x,x)\).<details class="jaw"><summary>show answer</summary>\(q=3\), \(b=4/3\). \(B=\frac12\begin{pmatrix}1&amp;3\\1/3&amp;1\end{pmatrix}=\begin{pmatrix}0.5&amp;1.5\\0.167&amp;0.5\end{pmatrix}\).</details></div>
+    <div class="b ints">The two conditions fix \(q=\frac{1-x}x\) and \(b=\frac1{1-x}\). The result is \(B(x,x)\): a stationary resident population with composition \(w=(1-x,x)\).</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 8 ======================= -->
+<section class="scr" id="e8" data-part="② Reproductive value" data-t="Enter the mutant: B(x′, x)">
+  <span class="ref"><b>② paragraph 2 (continued)</b> · pp. 120–121</span>
+  <h2>The mutant changes only the female column</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="120" data-s="mut">Suppose a mutant gene causes a female to adopt the sex ratio strategy \(x'\), but has no effect in a male. As long as the mutant gene is rare, only the strategy of <b>heterozygous mutant females</b> needs to be taken into account, and the dynamics of the mutant sub-population can be written as \(n'(t+1)=A'n'(t)\) with \(A'=B(x',x)\).</div>
+    <div class="b sym" data-s="mut"><b>Heterozygous</b>: carrying one copy of the mutant gene and one ordinary copy. \(n'=(n'_f,n'_m)\) = numbers of females and males carrying the mutant gene.</div>
+    <div class="b log" data-s="mut">Why only heterozygotes? A rare mutant almost always mates with a resident. Offspring of mutant × resident carry at most <b>one</b> copy. Carriers of two copies need two mutants to mate, which almost never happens.</div>
+    <div class="b log" data-s="col1"><b>Column 1 changes</b>: carrier females use \(x'\), so their offspring are \(1-x'\) daughters and \(x'\) sons. The number of offspring stays \(b=\frac1{1-x}\) (set by the resident population). The factor ½ is now the probability of passing the mutant gene to an offspring.</div>
+    <div class="b log" data-s="col2"><b>Column 2 stays</b>: carrier males mate with <b>resident</b> females, who use \(x\). The gene has no effect in males. So the male column is exactly the residents'.</div>
+    <div class="b m" data-s="col1">\[B(x',x)=\frac12\begin{pmatrix}\color{orange}{\dfrac{1-x'}{1-x}}&amp;\dfrac{1-x}{x}\\[2mm]\color{orange}{\dfrac{x'}{1-x}}&amp;1\end{pmatrix}\]<div class="r">Only the \(x'\) in column 1 (orange) differs from \(B(x,x)\). Every other \(x\) belongs to the residents.</div></div>
+    <div class="b verb" data-p="121" data-s="lam">The mutant can invade if \(\lambda(x',x)&gt;1\) holds for the leading eigenvalue \(\lambda(x',x)\) of \(B(x',x)\).</div>
+    <div class="b log" data-s="lam">This is step (3) of the recipe: residents stand still (\(\lambda=1\)), and we ask whether the mutant sub-population grows (\(\lambda&gt;1\)) or dies out (\(\lambda&lt;1\)). While the mutant is rare, its environment (\(b,q\)) is set by the residents, so its dynamics are <b>linear</b>: one matrix is enough.</div>
+    <div class="b coba" data-s="col1">Write \(B(x',x)\) for residents \(x=0.5\) and mutant \(x'=0.8\).<details class="jaw"><summary>show answer</summary>\(\frac12\begin{pmatrix}0.2/0.5&amp;1\\0.8/0.5&amp;1\end{pmatrix}=\begin{pmatrix}0.2&amp;0.5\\0.8&amp;0.5\end{pmatrix}\). Trace 0.7, det \(0.1-0.4=-0.3\): \(\lambda^2-0.7\lambda-0.3=0\Rightarrow\lambda=1\). Neutral!</details></div>
+    <div class="b ints">A rare mutant = the resident matrix with a different female column, \(B(x',x)\). The question: is its leading eigenvalue above 1?</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 9 ======================= -->
+<section class="scr" id="e9" data-part="② Reproductive value" data-t="λ > 1 ⇔ V > 1">
+  <span class="ref"><b>② "direct computation"</b> · p. 121 · <span class="tag t-me"></span> the article only prints the result; these are the steps</span>
+  <h2>When is \(\lambda(x',x)&gt;1\)? One trick: look at \(p(1)\)</h2>
+  <div class="wrap"><div class="read">
+    <div class="b sym" data-s="p">For short, write \(B(x',x)=\begin{pmatrix}a&amp;c\\d&amp;\frac12\end{pmatrix}\) with \[a=\frac{1-x'}{2(1-x)},\quad c=\frac{1-x}{2x},\quad d=\frac{x'}{2(1-x)}.\]</div>
+    <div class="b m" data-s="p">\[p(\lambda)=\lambda^2-\left(a+\tfrac12\right)\lambda+\left(\tfrac a2-cd\right)\]<div class="r">The 2×2 characteristic equation from screen 6: trace \(=a+\frac12\), determinant \(=\frac a2-cd\). Eigenvalues = roots of \(p(\lambda)=0\).</div></div>
+    <div class="b log" data-s="p">The trick: \(p\) is a parabola opening upwards. If \(p(1)&lt;0\), the point \(\lambda=1\) lies <b>between</b> the two roots, so the larger root is \(&gt;1\). We never need to compute the roots, only the sign of \(p(1)\).</div>
+    <div class="b m" data-s="p">\[p(1)=1-a-\tfrac12+\tfrac a2-cd=\tfrac12-\tfrac a2-cd=\tfrac12\left(1-a-2cd\right)\]<div class="r">Put \(\lambda=1\), then factor out \(\frac12\).</div></div>
+    <div class="b m" data-s="p">\[2cd=2\cdot\frac{1-x}{2x}\cdot\frac{x'}{2(1-x)}=\frac{x'}{2x}\]<div class="r">\((1-x)\) cancels top and bottom.</div></div>
+    <div class="b m" data-s="p">\[a+2cd=\frac12\frac{1-x'}{1-x}+\frac12\frac{x'}{x}\equiv V(x',x)\ \Rightarrow\ p(1)=\tfrac12\bigl(1-V(x',x)\bigr)\]<div class="r">We name the bracket \(V(x',x)\). It is the payoff function the article introduces later (screen 13).</div></div>
+    <div class="b m" data-s="p">\[\lambda(x',x)&gt;1\iff p(1)&lt;0\iff V(x',x)&gt;1\]<div class="r">The converse holds too: since \(V\ge a\), if \(V&lt;1\) then \(a&lt;1\), the vertex is at \(\frac{a+1/2}{2}&lt;1\), so both roots are \(&lt;1\).</div></div>
+    <div class="b cth" data-n="x = 0.3, x′ = 0.45" data-s="p">\(V=\frac12\cdot\frac{0.55}{0.7}+\frac12\cdot\frac{0.45}{0.3}=0.393+0.75=1.143&gt;1\), so \(p(1)=-0.071&lt;0\) and \(\lambda=1.061&gt;1\): the mutant invades. Move the sliders on the right to see the parabola.</div>
+    <div class="b kait" data-s="p"><ul><li>2×2 eigenvalues and the characteristic equation: <a class="pr" href="../Math/index.html#15">primer §15</a>.</li><li>Inequalities and signs: <a class="pr" href="../Math/index.html#1">primer §1</a>.</li></ul></div>
+    <div class="b coba" data-s="p">Compute \(V\) for \(x=0.6\), \(x'=0.5\). Does the mutant invade?<details class="jaw"><summary>show answer</summary>\(V=\frac12\cdot\frac{0.5}{0.4}+\frac12\cdot\frac{0.5}{0.6}=0.625+0.417=1.042&gt;1\). Yes: with too many males, a mutant making fewer sons wins.</details></div>
+    <div class="b ints">The hard question "is \(\lambda&gt;1\)?" becomes the easy question "is \(V(x',x)&gt;1\)?".</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 10 ======================= -->
+<section class="scr" id="e10" data-part="② Reproductive value" data-t="Result: x = 0.5 (and a misprint)">
+  <span class="ref"><b>② result</b> · p. 121</span>
+  <h2>The mutant invades ⇔ \((x'-x)(1-2x)&gt;0\), so the equilibrium is \(x=0.5\)</h2>
+  <div class="wrap"><div class="read">
+    <div class="b m" data-s="inv">\[V-1=\tfrac12\Bigl(\frac{1-x'}{1-x}-1\Bigr)+\tfrac12\Bigl(\frac{x'}{x}-1\Bigr)\]<div class="r">Write \(1=\frac12+\frac12\) and subtract one half from each term.</div></div>
+    <div class="b m" data-s="inv">\[=\tfrac12\,\frac{x-x'}{1-x}+\tfrac12\,\frac{x'-x}{x}\]<div class="r">\(\frac{1-x'}{1-x}-\frac{1-x}{1-x}=\frac{x-x'}{1-x}\); \(\frac{x'}{x}-\frac xx=\frac{x'-x}{x}\).</div></div>
+    <div class="b m" data-s="inv">\[=\tfrac12(x'-x)\Bigl(\frac1x-\frac1{1-x}\Bigr)=\tfrac12\,(x'-x)\,\frac{1-2x}{x(1-x)}\]<div class="r">Factor out \((x'-x)\) (first term: \(x-x'=-(x'-x)\)). Then \(\frac1x-\frac1{1-x}=\frac{(1-x)-x}{x(1-x)}\).</div></div>
+    <div class="b m" data-s="inv">\[\text{the mutant invades}\iff(x'-x)(1-2x)&gt;0\]<div class="r">\(\frac{1}{2x(1-x)}\) is always positive for \(0&lt;x&lt;1\), so only these two factors decide the sign of \(V-1\).</div></div>
+    <div class="b log" data-s="inv">Read the signs:<ul><li>\(x&lt;0.5\) (too few males): \(1-2x&gt;0\), so we need \(x'&gt;x\): mutants making <b>more sons</b> win.</li><li>\(x&gt;0.5\) (too many males): \(1-2x&lt;0\), so we need \(x'&lt;x\): mutants making <b>fewer sons</b> win.</li><li>\(x=0.5\): \(1-2x=0\), so no mutant can invade.</li></ul></div>
+    <div class="b verb" data-p="121" data-s="evo">Direct computation of the leading eigenvalue shows that a mutant with \(x'&gt;x\) can invade if \(x&lt;0.5\) and one with \(x'&lt;x\) can invade if \(x'&gt;0.5\) [sic], resulting in an evolutionary equilibrium at \(x=0.5\).</div>
+    <div class="b salah" data-s="pip">The book prints "if \(x'&gt;0.5\)". The algebra above gives "if <b>\(x&gt;0.5\)</b>" (the residents, not the mutant). Counter-example: \(x=0.7\), \(x'=0.4\): \((x'-x)(1-2x)=(-0.3)(-0.4)=0.12&gt;0\), so the mutant invades although \(x'&lt;0.5\). On the map at right, red cells are the cases the printed sentence misses.</div>
+    <div class="b me" data-s="evo">A subtle detail: exactly at \(x=0.5\), \(V(x',0.5)=(1-x')+x'=1\) for <b>every</b> \(x'\). Mutants are <b>neutral</b> (\(\lambda=1\)), not losers. Why is 0.5 still called an equilibrium? Because as soon as the population drifts a little away from 0.5, the mutants pushing back towards 0.5 win (the "evolve" button at right). Such a point is called <b>convergence stable</b>.</div>
+    <div class="b coba" data-s="inv">Residents \(x=0.45\). Which mutant invades: \(x'=0.40\) or \(x'=0.50\)?<details class="jaw"><summary>show answer</summary>\(1-2x=0.1&gt;0\), so we need \(x'&gt;0.45\): only \(x'=0.50\).</details></div>
+    <div class="b ints">A mutant always wins if it pushes the sex ratio towards 0.5. So evolution stops at 0.5: Düsing's argument, now with matrices.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 11 ======================= -->
+<section class="scr" id="e11" data-part="② Reproductive value" data-t="Reproductive value v">
+  <span class="ref"><b>② paragraph 3</b> · p. 121</span>
+  <h2>Reproductive value: how "valuable" one individual of each class is</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="121" data-s="v">The reproductive value of state \(i\) is defined as the \(i\)th component of the leading <b>'left eigenvector'</b> \(v\) of the stationary population projection matrix \(A=B(x,x)\), that is, \(v\) is the leading eigenvector of the <b>transpose</b> of \(A\). It is convenient to normalize \(v\) so that its scalar product \(v\cdot w\) with the leading eigenvector \(w\) equals 1. For our sex ratio problem we have \(v=\frac12\bigl(\frac1{1-x},\ \frac1x\bigr)\).</div>
+    <div class="b kon" data-s="v"><b>Left eigenvector</b>: \(v\) sits on the <b>left</b> of the matrix, \(v\,A=\lambda v\). Same thing as an ordinary eigenvector of \(A^\top\) (rows ↔ columns swapped). Same eigenvalue; different vector.</div>
+    <div class="b log" data-s="v">The difference in meaning: \(w\) (right) answers "<b>how many</b> of each class in the long run?". \(v\) (left) answers "<b>how valuable</b> is one individual of each class for the future?". \(w\) follows the columns ("from"), \(v\) sums along the rows ("to"), looking back.</div>
+    <div class="b m" data-s="chk">\[(vB)_1=v_f\cdot\tfrac12+v_m\cdot\tfrac12\tfrac{x}{1-x}=\tfrac{1}{4(1-x)}+\tfrac{1}{4(1-x)}=\tfrac{1}{2(1-x)}=v_f\ ✓\]<div class="r">Row vector × column 1 of \(B(x,x)\). \(v_m\cdot\frac{x}{2(1-x)}=\frac1{2x}\cdot\frac{x}{2(1-x)}\).</div></div>
+    <div class="b m" data-s="chk">\[(vB)_2=v_f\cdot\tfrac12\tfrac{1-x}{x}+v_m\cdot\tfrac12=\tfrac1{4x}+\tfrac1{4x}=\tfrac1{2x}=v_m\ ✓\]<div class="r">× column 2. So \(vB=v\) with \(\lambda=1\).</div></div>
+    <div class="b m" data-s="chk">\[v\cdot w=\tfrac12\tfrac{1}{1-x}(1-x)+\tfrac12\tfrac1x\,x=\tfrac12+\tfrac12=1\ ✓\]<div class="r">The normalisation the article asks for.</div></div>
+    <div class="b verb" data-p="121" data-s="v">The reproductive value of state \(i\) can be interpreted as being proportional to the <b>expected genetic contribution to future generations</b> of an individual in state \(i\).</div>
+    <div class="b cth" data-n="x = 0.3" data-s="v">\(v_f=\frac{0.5}{0.7}=0.714\), \(v_m=\frac{0.5}{0.3}=1.667\). Males are rare, so one male is worth 2.33 females, the same as \(q\). Move \(x\) on the right.</div>
+    <div class="b log" data-s="v">This is the precise version of Düsing's argument: the rarer sex has the higher reproductive value. At \(x=0.5\): \(v_f=v_m=1\), both equally valuable.</div>
+    <div class="b coba" data-s="v">For \(x=0.8\), compute \(v_f\), \(v_m\). Which is worth more?<details class="jaw"><summary>show answer</summary>\(v_f=0.5/0.2=2.5\), \(v_m=0.5/0.8=0.625\). Females (the rare sex) are worth 4× as much.</details></div>
+    <div class="b ints">\(v\) = the future value of one individual per class. The rarer class is worth more.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 12 ======================= -->
+<section class="scr" id="e12" data-part="② Reproductive value" data-t="V(x′, x): as if mothers maximise">
+  <span class="ref"><b>② paragraph 3 (continued)</b> · p. 121</span>
+  <h2>From \(\lambda\) to the "payoff function" \(V(x',x)\)</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="121" data-s="d">The eigenvectors \(v\) and \(w\) can be used to investigate how the leading eigenvalue depends on \(x'\) near \(x'=x\). It is easy to show that \[\frac{\partial\lambda(x',x)}{\partial x'}=\frac{\partial\bigl(v\,B(x',x)\,w\bigr)}{\partial x'}\] holds at \(x'=x\) (for example, Caswell, 2001), and this result can be used to identify evolutionary equilibria.</div>
+    <div class="b kon" data-s="d">This is the eigenvalue sensitivity formula (<a class="pr" href="../Math/index.html#16">primer §16</a>): \(\partial\lambda=\frac{v\,(\partial B)\,w}{v\cdot w}\). Because \(v\cdot w=1\), the denominator disappears. Meaning: <b>for small mutations, just look at \(v\,B\,w\)</b>; no eigenvalue computation needed.</div>
+    <div class="b verb" data-p="121" data-s="d">If a mutation has an effect in only one of the states, like the females in our example, there is further simplification in that only one column of \(B(x',x)\) depends on \(x'\).</div>
+    <div class="b m" data-s="d">\[v\,B\,w=\underbrace{(v\cdot\text{col}_1)}_{\text{depends on } x'}\,w_f+\underbrace{(v\cdot\text{col}_2)}_{\text{fixed}}\,w_m\]<div class="r">\(Bw=\text{col}_1 w_f+\text{col}_2 w_m\) (matrix × vector = combination of columns), then multiply by \(v\).</div></div>
+    <div class="b m" data-s="d">\[v\cdot\text{col}_1=\tfrac{1}{2(1-x)}\cdot\tfrac{1-x'}{2(1-x)}+\tfrac1{2x}\cdot\tfrac{x'}{2(1-x)}=\frac{V(x',x)}{2(1-x)}\]<div class="r">Factor out \(\frac1{2(1-x)}\): what remains is \(\frac12\frac{1-x'}{1-x}+\frac12\frac{x'}{x}=V\).</div></div>
+    <div class="b m" data-s="d">\[v\,B\,w=\frac{V}{2(1-x)}\cdot(1-x)+\tfrac1{2x}\cdot x=\tfrac12V(x',x)+\tfrac12\]<div class="r">\(w_f=1-x\); column 2 gives \(v\cdot\text{col}_2=\frac1{2x}\) and \(w_m=x\). Check: at \(x'=x\), \(V=1\), so \(vBw=1=\lambda\) ✓.</div></div>
+    <div class="b m" data-s="d">\[\frac{\partial\lambda}{\partial x'}\Big|_{x'=x}=\frac12\,\frac{\partial V}{\partial x'}\]<div class="r">The constant \(\frac12\) vanishes when differentiated. So the direction of selection = the direction in which \(V\) rises.</div></div>
+    <div class="b verb" data-p="121" data-s="V">It follows that evolutionary change through small mutational steps in the sex ratio example can be described <b>as if females were selected to maximize the expected reproductive value per offspring</b>, given by \[V(x',x)=\tfrac12\,\frac{1-x'}{1-x}+\tfrac12\,\frac{x'}{x}.\]</div>
+    <div class="b log" data-s="V">Read \(V\) as an expected value (<a class="pr" href="../Math/index.html#10">primer §10</a>): with probability \(1-x'\) the offspring is a daughter, worth \(v_f=\frac{1}{2(1-x)}\); with probability \(x'\) a son, worth \(v_m=\frac1{2x}\). \(V=(1-x')v_f+x'v_m\). So <b>reproductive value = the "utility" of each kind of offspring</b>, and the mother maximises expected utility.</div>
+    <div class="b m" data-s="V">\[\frac{\partial V}{\partial x'}=\tfrac12\Bigl(\frac1x-\frac1{1-x}\Bigr)=\frac{1-2x}{2x(1-x)}\]<div class="r">\(V\) is linear in \(x'\): its derivative is a constant. Positive if \(x&lt;0.5\) (more sons is better), negative if \(x&gt;0.5\), zero exactly at \(x=0.5\).</div></div>
+    <div class="b verb" data-p="121" data-s="V">Payoff functions having this form were introduced by Shaw and Mohler (1953), in what may have been the first worked out game-theoretical argument in biology. As we have seen, analysis of such payoff functions <b>corresponds to</b> an analysis of mutant invasion in a stationary population.</div>
+    <div class="b kait" data-s="V"><ul><li>\(V\) is linear in \(x'\), exactly like the payoff of a mixed strategy. At the equilibrium \(x=0.5\) the mother is <b>indifferent</b> between sons and daughters: the indifference rule of mixed Nash (Tadelis §6.2).</li><li>Expected payoff of a mixed strategy: Tadelis §6.1.4.</li><li>Matrix derivatives and \(\partial\lambda\): <a class="pr" href="../Math/index.html#16">primer §16</a>.</li></ul></div>
+    <div class="b coba" data-s="V">For \(x=0.25\): what is \(V\) with all daughters (\(x'=0\)) and with all sons (\(x'=1\))?<details class="jaw"><summary>show answer</summary>\(V(0,0.25)=\frac12\cdot\frac1{0.75}=0.667\); \(V(1,0.25)=\frac12\cdot\frac1{0.25}=2\). All sons is far better.</details></div>
+    <div class="b ints">For small mutations, evolution acts as if mothers maximise \(V\) = the expected reproductive value of their offspring. Reproductive value plays the role of utility.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 13 ======================= -->
+<section class="scr" id="e13" data-part="② Reproductive value" data-t="Meaning, limits, explicit dynamics">
+  <span class="ref"><b>② paragraph 4</b> · p. 121</span>
+  <h2>Reproductive value ≈ utility, but only in a stable world</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="121" data-s="stab">The concept of reproductive value was introduced by Fisher (1930) and plays an important role in the very successful field of sex ratio theory (Charnov, 1982; Pen and Weissing, 2002), as well as in evolutionary theory in general. The concept is useful to represent payoffs in games played in populations in <b>stationary environments</b>. Reproductive value can be regarded as a <b>Darwinian representation of the concept of utility in economics</b>.</div>
+    <div class="b kait" data-s="stab"><ul><li>Utility as payoff: Tadelis Ch. 1 (§1.1.2, payoff functions).</li></ul></div>
+    <div class="b verb" data-p="121" data-s="cyc">For populations exposed to <b>large-scale environmental fluctuations</b>, as well as for those with <b>limit-cycle or chaotic attractors</b> of the population dynamics, concepts similar to reproductive value have proven less useful. In such situations, one needs the more general approach of explicitly considering evolutionary dynamics for populations of players of strategies.</div>
+    <div class="b log" data-s="cyc">Why does it fail? \(v\) and \(w\) come from <b>one</b> matrix \(B(x,x)\) of a population that <b>stands still</b>. If the population goes up and down (cycles) or never repeats (chaos), there is no fixed matrix, so no single \(v\) to use as the "price" of each class. Click the three buttons on the right.</div>
+    <div class="b me" data-s="cyc">Toy model on the right: \(N_{t+1}=rN_t(1-N_t)\) (the logistic map). \(r=2.8\): settles at one point. \(r=3.2\): jumps between two values (cycle). \(r=3.9\): chaos. Not in the article; I use it only to show what the three words mean.</div>
+    <div class="b verb" data-p="121" data-s="ad">There are several influential approaches to the study of evolutionary dynamics in biology (Nowak and Sigmund, 2004), ranging from <b>replicator dynamics</b> and <b>adaptive dynamics</b> (Metz, Nisbet and Geritz, 1992; Metz et al., 1996; Hofbauer and Sigmund, 1998) to the traditional modelling styles of <b>population genetics</b> and <b>quantitative genetics</b> (Rice, 2004). These approaches make different assumptions about such things as the underlying genetics and the rate and distribution of mutation. Recent years have seen an increasing emphasis on explicitly dynamical treatments in evolutionary theory.</div>
+    <div class="b me" data-s="ad"><b>Replicator dynamics</b>: a strategy's share grows in proportion to how far its payoff is above the average, \(\dot p_i=p_i\,(u_i-\bar u)\). <b>Adaptive dynamics</b>: the trait \(x\) creeps in the direction of the mutant-fitness slope, \(\dot x=k\,\frac{\partial\lambda}{\partial x'}\big|_{x'=x}\). That is exactly the derivative from the previous screen!</div>
+    <div class="b m" data-s="ad">\[\dot x=k\cdot\tfrac12\cdot\frac{1-2x}{2x(1-x)}\]<div class="r">Adaptive dynamics for the sex ratio. Positive below 0.5, negative above: \(x\) always moves to 0.5 (curves on the right).</div></div>
+    <div class="b kait" data-s="ad"><ul><li>Replicator dynamics: entry <i>deterministic evolutionary dynamics</i> (Durlauf p. 78).</li></ul></div>
+    <div class="b ints">Reproductive value is a neat Darwinian utility, provided the population is stationary. If not, the dynamics must be modelled directly.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 14 ======================= -->
+<section class="scr" id="e14" data-part="③ Mixed strategies" data-t="Are there mixed strategies in nature?">
+  <span class="ref"><b>③ Are there mixed strategies in nature?</b> · p. 122</span>
+  <h2>A mixed population: dice, genes, or information?</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="122" data-s="mix">Biologists have wondered how individuals, as players of a game, come to play one strategy or another. For life-history strategies, involving choices between alternative phenotypes, a population containing a mixture of phenotypes could be the result of <b>randomization at the level of an individual</b>, which corresponds to a mixed strategy, or there could be a <b>genetic polymorphism of pure strategies</b> (Maynard Smith, 1982).</div>
+    <div class="b verb" data-p="122" data-s="cond">These two possibilities can be contrasted with a third, where individuals (or their parents) use <b>information about themselves or their local environment</b> to make life-history choices, which could correspond to a <b>conditional strategy in a Bayesian game</b>. The general question is related to the issue of <b>purification</b> of mixed strategy equilibria in game theory.</div>
+    <div class="b kon" data-s="mix">Three ways to get a population with, say, 30% small males:<ul><li><b>Mixed strategy</b>: every individual "rolls a die" and becomes small with probability 0.3.</li><li><b>Genetic polymorphism</b>: 30% of individuals carry a "small" gene, 70% a "large" gene; each plays a pure strategy.</li><li><b>Conditional strategy</b>: every individual looks at its own state (e.g. growth rate) and chooses accordingly.</li></ul></div>
+    <div class="b log" data-s="mix">From the outside, all three look <b>the same</b>: 30% small males. The difference is the <i>cause</i>: is the outcome random, inherited, or state-dependent? That is why biologists have to investigate, not just count shares.</div>
+    <div class="b me" data-s="pur"><b>Purification</b> (Harsanyi): a mixed equilibrium can be read as a population of players each using a <b>pure</b> strategy based on slightly different private information. Example: growth rate \(g\) uniform on \([0,1]\). The rule "become a jack if \(g&gt;0.7\)" gives exactly 30% jacks, with no dice.</div>
+    <div class="b m" data-s="pur">\[\Pr(\text{jack})=\Pr(g&gt;t)=1-t\ \Rightarrow\ t=1-0.3=0.7\]<div class="r">For a uniform distribution, the probability above a threshold \(t\) = the length of \([t,1]\) (<a class="pr" href="../Math/index.html#12">primer §12</a>, CDF).</div></div>
+    <div class="b verb" data-p="122" data-s="cond">This question has been asked, for instance, about the phenomenon of <b>alternative reproductive strategies</b> (Gross, 1996; Shuster and Wade, 2003), like the <b>jack and hooknose</b> males in coho salmon (Gross, 1985) or the winged and wingless males in fig wasps (Hamilton, 1979). Since there are likely to be a number of factors that influence the relative success of reproductive alternatives and could be known to a developing individual – for instance, its juvenile growth rate and thus its potential adult size – one might expect some form of conditional strategy to evolve. This expectation agrees with the observation that conditional determination is <b>common</b> (Gross, 1996).</div>
+    <div class="b sym" data-s="cond"><b>Jack</b>: a small salmon male that matures early and sneaks fertilisations. <b>Hooknose</b>: a large male with a hooked jaw that fights for females.</div>
+    <div class="b verb" data-p="122" data-s="gen">There are also instances of genetic determination of reproductive alternatives (Shuster and Wade, 2003) but, somewhat surprisingly, <b>there is as yet no empirically confirmed case of a mixed strategy of this kind</b>. Perhaps it has been difficult for evolution to construct a well-functioning randomization device, leaving genetic polymorphism as a more easily achieved evolutionary outcome.</div>
+    <div class="b kait" data-s="gen"><ul><li>Mixed strategies: Tadelis §6.1 (p. 102). Bayesian games: Tadelis Ch. 12.</li><li>Durlauf entries: <i>mixed strategy equilibrium</i> (p. 235), <i>purification</i> (p. 279).</li></ul></div>
+    <div class="b coba" data-s="pur">Growth uniform on \([0,1]\). Which threshold gives 20% jacks?<details class="jaw"><summary>show answer</summary>\(1-t=0.2\Rightarrow t=0.8\): become a jack if \(g&gt;0.8\).</details></div>
+    <div class="b ints">A mix in a population is usually not the result of dice. Conditional strategies are the most common; a true mixed strategy has never been confirmed.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 15 ======================= -->
+<section class="scr" id="e15" data-part="④ Cooperation" data-t="Cooperation among genes, kin selection">
+  <span class="ref"><b>④ Evolution of cooperation, paragraph 1</b> · pp. 122–123</span>
+  <h2>Why do thousands of genes in one body cooperate?</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="122" data-s="lev">Among the various applications of game theory in biology, the evolution of cooperation is <b>by far the most studied issue</b>. This great interest is based on the belief that cooperation has played a crucial role in the evolution of biological organization, from the structure of chromosomes, cells and organisms to the level of animal societies.</div>
+    <div class="b verb" data-p="122" data-s="lev">An extreme form of cooperation is that of the genes operating in an organism. Several thousand genes coordinate and direct cellular activities that in the main serve the well-being of their organism.</div>
+    <div class="b verb" data-p="122" data-s="ham"><b>Kin selection</b> (Hamilton, 1964), which predicts that agents have an evolutionary interest in assisting their genetic relatives, <b>cannot be the main explanation</b> for this cooperation, since the different genes in an organism are typically not closely related by descent (except for a given gene in one cell and its copies in other cells).</div>
+    <div class="b me" data-s="ham"><b>Hamilton's rule</b> (not written in the article): help a relative if \[r\,B&gt;C\] \(r\) = relatedness (probability the relative carries a copy of the same gene: sibling ½, cousin ⅛), \(B\) = benefit to the recipient, \(C\) = cost to the helper.</div>
+    <div class="b m" data-s="ham">\[\text{sibling: } \tfrac12B&gt;C\iff B&gt;2C\]<div class="r">Help a sibling if the benefit is more than twice the cost. Move \(r\), \(B\), \(C\) on the right.</div></div>
+    <div class="b log" data-s="ham">Why does this not apply to genes within one body? Gene A (eye colour) and gene B (a digestive enzyme) are <b>different</b> genes: not copies of each other, so "relatedness" is not why they cooperate.</div>
+    <div class="b verb" data-p="122–123" data-s="lev">It is instead <b>division of labour</b> that is the principle that unites the parts of an organism into a common interest, of sufficient strength to make it evolutionarily unprofitable for any one gene to abandon its role in the organism for its own advantage. There are of course exceptions, in the form of <b>selfish genetic elements</b>, but these represent a minority of cases (Burt and Trivers, 2006).</div>
+    <div class="b log" data-s="lev">All genes in a body can only be passed on through the same body (the same sperm or eggs). So their fates are tied: a "cheating" gene harms the body and its own chances. This shared interest makes cooperation stable.</div>
+    <div class="b coba" data-s="ham">Helping a cousin (\(r=\frac18\)) at cost \(C=1\). Minimum benefit?<details class="jaw"><summary>show answer</summary>\(\frac18B&gt;1\Rightarrow B&gt;8\).</details></div>
+    <div class="b ints">Cooperation among the genes of a body is explained by division of labour and a shared fate, not by relatedness.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 16 ======================= -->
+<section class="scr" id="e16" data-part="④ Cooperation" data-t="Prisoner's Dilemma and tit for tat">
+  <span class="ref"><b>④ paragraph 2</b> · p. 123</span>
+  <h2>Direct reciprocity: tit for tat</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="123" data-s="pd">Trivers (1971) and Axelrod and Hamilton (1981) promoted the idea that many of the features of the interactions between organisms would find an explanation in the <b>give and take of direct reciprocation</b>. In particular, the strategy of <b>tit for tat</b> (Axelrod and Hamilton, 1981) for the <b>repeated Prisoner's Dilemma</b> game was thought to represent a general mechanism for reciprocity in cooperative interactions and received much attention from biologists.</div>
+    <div class="b kon" data-s="pd"><b>Prisoner's Dilemma</b> (PD): two players, each Cooperates (C) or Defects (D). Payoffs \(T&gt;R&gt;P&gt;S\): <b>T</b>emptation (I D, you C), <b>R</b>eward (CC), <b>P</b>unishment (DD), <b>S</b>ucker (I C, you D). Standard numbers: \(T=5,R=3,P=1,S=0\).</div>
+    <div class="b log" data-s="pd">Played once: whatever the opponent does, D is better (5 &gt; 3 and 1 &gt; 0). D <b>strictly dominates</b>, so the outcome is (D, D) = 1 each, although (C, C) = 3 is better for both. That is the dilemma.</div>
+    <div class="b kon" data-s="d"><b>Tit for tat (TFT)</b>: cooperate in the first round, then <b>copy the opponent's previous move</b>. Nice (never defects first), retaliatory, and forgiving.</div>
+    <div class="b me" data-s="d">Does TFT resist an ALLD mutant (always defect)? Suppose after each round there is another round with probability \(\delta\).</div>
+    <div class="b m" data-s="d">\[1+\delta+\delta^2+\dots=\frac1{1-\delta}\]<div class="r">Geometric series: the expected number of rounds. (Let \(S=1+\delta+\delta^2+\dots\); then \(S-\delta S=1\).)</div></div>
+    <div class="b m" data-s="d">\[u(\text{TFT},\text{TFT})=\frac{R}{1-\delta},\qquad u(\text{ALLD},\text{TFT})=T+\frac{\delta P}{1-\delta}\]<div class="r">TFT vs TFT: R every round. ALLD vs TFT: T in round 1, then TFT retaliates, so P forever: \(\delta P+\delta^2P+\dots=\frac{\delta P}{1-\delta}\).</div></div>
+    <div class="b m" data-s="d">\[\frac{R}{1-\delta}\ge T+\frac{\delta P}{1-\delta}\iff R\ge T(1-\delta)+\delta P\iff \delta\ge\frac{T-R}{T-P}\]<div class="r">Multiply by \(1-\delta&gt;0\), move the \(\delta\) terms to one side. Standard numbers: \(\delta\ge\frac{5-3}{5-1}=0.5\).</div></div>
+    <div class="b log" data-s="d">If interactions repeat often enough (\(\delta\ge0.5\)), defectors cannot invade a TFT population. That was the theory's appeal.</div>
+    <div class="b kait" data-s="d"><ul><li>PD and strict dominance: Tadelis §3.1.1, §4.1.1–4.1.2. Repeated games: Tadelis Ch. 10; Durlauf <i>repeated games</i> (p. 286).</li><li>The geometric series is not in the primer yet; the step above contains its proof.</li></ul></div>
+    <div class="b coba" data-s="d">With \(T=4,R=3,P=1\), what is the minimum \(\delta\) for TFT to resist ALLD?<details class="jaw"><summary>show answer</summary>\(\delta\ge\frac{4-3}{4-1}=\frac13\).</details></div>
+    <div class="b ints">In theory, TFT makes cooperation stable if interactions repeat often enough.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 17 ======================= -->
+<section class="scr" id="e17" data-part="④ Cooperation" data-t="What the evidence says">
+  <span class="ref"><b>④ paragraph 2 (continued)</b> · p. 123</span>
+  <h2>Beautiful theory, weak evidence</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="123" data-s="ev">On the whole, this form of direct reciprocity has subsequently <b>failed to be supported by empirical observation</b>. Two reasons for this failure have been proposed (Hammerstein, 2003).</div>
+    <div class="b verb" data-p="123" data-s="r1">One is that the <b>structure of real biological interactions differs</b> in important ways from the original theoretical assumptions of a repeated game.</div>
+    <div class="b me" data-s="r1">For example: animals rarely meet the same partner again and again with exactly the same choice each round; payoffs change; partners can be switched.</div>
+    <div class="b verb" data-p="123" data-s="r2">The other is that the proposed strategies, like tit for tat, are <b>unlikely to be reached</b> by evolutionary change in real organisms, because they correspond to unlikely behavioural mechanisms.</div>
+    <div class="b me" data-s="r2">TFT needs recognising individuals, remembering their last move and retaliating precisely. Such mechanisms are costly and rare in animals.</div>
+    <div class="b verb" data-p="123" data-s="ok">In contrast to reciprocity, both the influence of genetic relatedness through <b>kin selection</b> (Hamilton, 1964) and the presence of <b>direct fitness benefits</b> to cooperating individuals have relatively strong empirical support. <b>Division of labour</b> and the direct advantages of the <b>trading of benefits</b> between agents are likely to be crucial ingredients in the explanation of cooperation between independent organisms. The idea of a <b>market</b>, where exchanges take place, is thus relevant in both biology and economics (Noe and Hammerstein, 1994).</div>
+    <div class="b log" data-s="ok">The message: cooperation in nature is more often explained by "I gain directly" or "you are my relative" than by "I repay your kindness from yesterday". Biological markets: partners can be chosen, so the "price" of cooperation is set by supply and demand, just as in economics.</div>
+    <div class="b ints">Direct reciprocity (TFT) is not supported by evidence. Kin selection, direct benefits, division of labour and biological markets are.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 18 ======================= -->
+<section class="scr" id="e18" data-part="⑤ Signalling" data-t="The handicap principle">
+  <span class="ref"><b>⑤ Evolution of signalling, paragraph 1</b> · p. 123</span>
+  <h2>A signal can only be trusted if it is costly</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="123" data-s="h">Signals are found in a wide variety of biological contexts, for instance in aggressive interactions, parent–offspring interactions, and in connection with mate choice. There is now a fairly well developed set of theories about biological signals (Maynard Smith and Harper, 2003). One of the most influential ideas in the field is Zahavi's <b>handicap principle</b> (Zahavi, 1975). It states that a signal can reliably indicate high quality of the signaller <b>only if the signal is costly</b>, to the extent that it does not pay low-quality individuals to display the signal.</div>
+    <div class="b verb" data-p="123" data-s="h">The idea can be seen as a non-mathematical version of Spence's signalling theory (Spence, 1973; 1974), but, because biologists, including Zahavi, were unaware of Spence's work in economics, Zahavi's principle remained controversial in biology until <b>Grafen (1991)</b> provided a game-theoretical justification. The turn of events illustrates that biologists might have benefited from being more aware of theoretical developments in economics.</div>
+    <div class="b me" data-s="m">A small Spence-style model (not in the article): males are of high (H) or low (L) quality. Females choose a male with signal \(s\); the benefit of being chosen is \(B\). Signal cost per unit is \(c_H\) for good males and \(c_L\) for poor ones, with \(c_L&gt;c_H\) (the signal is harder for the weak).</div>
+    <div class="b m" data-s="m">\[\text{good male gains: } B-c_Hs\ge0\iff s\le\frac B{c_H}\]<div class="r">Add \(c_Hs\) to both sides, divide by \(c_H&gt;0\).</div></div>
+    <div class="b m" data-s="m">\[\text{poor male loses: } B-c_Ls&lt;0\iff s&gt;\frac B{c_L}\]<div class="r">Same steps with \(c_L\).</div></div>
+    <div class="b m" data-s="m">\[\frac B{c_L}&lt;s\le\frac B{c_H}\]<div class="r">Both at once: an "honest" signal. This interval is non-empty only if \(c_L&gt;c_H\). Example \(B=6,c_H=0.8,c_L=2\): \(3&lt;s\le7.5\).</div></div>
+    <div class="b log" data-s="m">The cost is the <b>core</b> of the signal, not a side effect. If the signal were cheap for everyone (\(c_L\le c_H\)), poor males would use it too and females could not tell them apart. Drag \(c_L\) down to \(c_H\) on the right: the honest band disappears.</div>
+    <div class="b kait" data-s="m"><ul><li>Spence's job market: education as a signal (Tadelis Ch. 16). Durlauf <i>cheap talk</i> (p. 38) is the opposite case: costless signals.</li><li>Inequalities: <a class="pr" href="../Math/index.html#1">primer §1</a>.</li></ul></div>
+    <div class="b coba" data-s="m">\(B=10\), \(c_H=1\), \(c_L=4\). Range of honest signals?<details class="jaw"><summary>show answer</summary>\(10/4=2.5&lt;s\le10\).</details></div>
+    <div class="b ints">A costly signal is honest because only high quality can afford it.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 19 ======================= -->
+<section class="scr" id="e19" data-part="⑤ Signalling" data-t="Stalk-eyed flies">
+  <span class="ref"><b>⑤ paragraph 2</b> · pp. 123–124</span>
+  <h2>Example: stalk-eyed flies</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="123" data-s="fly">An example where Zahavi's handicap principle could apply is female mate choice in <b>stalk-eyed flies</b> (David et al., 2000). Males of stalk-eyed flies have long eye stalks, increasing the distance between their eyes, which is likely to be an encumbrance in their day-to-day life. A high level of nutrition, but also the possession of genes for high phenotypic quality, cause males to develop longer eye stalks.</div>
+    <div class="b verb" data-p="123" data-s="fly">Female stalk-eyed flies prefer to mate with males with eyes that are far apart, and in this way their male offspring have a greater chance of receiving genes for long eye stalks.</div>
+    <div class="b log" data-s="fly">The chain: good genes + good nutrition → long stalks (costly, hence honest) → females choose long stalks → their offspring get the good genes. Females "read" gene quality through a signal that cannot be faked.</div>
+    <div class="b verb" data-p="123–124" data-s="var">Female choice will act to <b>reduce genetic variation</b> in males, but if a sufficiently broad range of genetic loci can influence eye-stalk length, because they have a general effect on the phenotypic quality of a male, processes like <b>deleterious mutation</b> could maintain a substantial amount of genetic variation.</div>
+    <div class="b log" data-s="var">The puzzle: if females always choose the best, all males soon carry the best genes, differences vanish, and choosing becomes pointless. The answer: thousands of genes affect "quality", and at every one of them harmful mutations keep arising. Choice removes variation, mutation adds it back. The two balance.</div>
+    <div class="b me" data-s="var">My toy model: each generation, variation \(\sigma^2\) is reduced by a fraction \(k\) through female choice and increased by \(\mu\) through mutation: \(\sigma^2_{t+1}=(1-k)\sigma^2_t+\mu\).</div>
+    <div class="b m" data-s="var">\[\sigma^{2*}=(1-k)\sigma^{2*}+\mu\ \Rightarrow\ k\,\sigma^{2*}=\mu\ \Rightarrow\ \sigma^{2*}=\frac{\mu}{k}\]<div class="r">Fixed point (<a class="pr" href="../Math/index.html#14">primer §14</a>): the value that no longer changes. As long as \(\mu&gt;0\), variation never runs out.</div></div>
+    <div class="b verb" data-p="124" data-s="var">In this way, signalling theory can explain the evolution of <b>elaborate male ornaments</b>, together with a mating preference for these ornaments in females, illustrating the power of game-theoretical arguments to increase our understanding of biological phenomena.</div>
+    <div class="b ints">Long eye stalks = a costly, honest signal. Constant mutation keeps female choice worthwhile.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 20 ======================= -->
+<section class="scr" id="e20" data-part="⑥ Learning" data-t="The producer–scrounger game">
+  <span class="ref"><b>⑥ Learning</b> · p. 124</span>
+  <h2>Not only genes: animals also learn</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="124" data-s="ps">Viewing strategies as genetically coded entities on which natural selection operates, with evolutionarily stable strategies as endpoints of evolutionary change, is not the only game-theoretical perspective that is of relevance in biology. For many categories of behaviour, <b>learning</b> or similar adjustment processes are important in shaping the distribution of strategies in a population. For instance, when animals search for food or locate suitable living quarters, they may have the opportunity to evaluate the relative success of different options and to adjust their behaviour accordingly.</div>
+    <div class="b verb" data-p="124" data-s="ps">A well-studied example is the so-called <b>producer–scrounger game</b>, for which there are experiments with birds that forage in groups on the ground (Barnard and Sibley, 1981; Giraldeau and Caraco, 2000). The game is played by a group of foragers and consists of a number of rounds. In each round an individual can choose between two behavioural options. <b>Producers</b> search for and utilize new food sources, and <b>scroungers</b> exploit food found by producers.</div>
+    <div class="b verb" data-p="124" data-s="ps">The game presupposes that the activities of producing and scrounging are <b>incompatible and cannot be performed simultaneously</b>, which is experimentally supported (Coolen, Giraldeau and Lavoie, 2001). The payoffs to the options, measured as the <b>expected food intake per round</b>, depend on the frequencies of the options in the group. For instance, scrounging is most profitable to an individual if no one else scrounges and yields a lower payoff with more scrounging in the group.</div>
+    <div class="b sym" data-s="m">A standard model not printed in the article: \(G\) birds, a share \(p\) scrounge. Each producer finds one food patch per round; the finder eats a share \(a\) first, the remaining \(1-a\) is split equally between the finder and the \(pG\) scroungers.</div>
+    <div class="b m" data-s="m">\[u_P=a+\frac{1-a}{1+pG},\qquad u_S=(1-p)G\cdot\frac{1-a}{1+pG}\]<div class="r">Producer: finder's share + one portion of the rest. Scrounger: joins all \((1-p)G\) producers' finds, getting one portion at each.</div></div>
+    <div class="b m" data-s="m">\[a(1+pG)+(1-a)=(1-p)G(1-a)\]<div class="r">Equilibrium: \(u_P=u_S\). Multiply both sides by \(1+pG\).</div></div>
+    <div class="b m" data-s="m">\[1+apG=G-aG-pG+apG\]<div class="r">Expand: left \(a+apG+1-a\); right \((G-pG)(1-a)\).</div></div>
+    <div class="b m" data-s="m">\[1=G(1-a)-pG\ \Rightarrow\ p^*=1-a-\frac1G\]<div class="r">\(apG\) cancels on both sides; solve for \(p\). Example \(a=0.3,G=10\): \(p^*=0.6\).</div></div>
+    <div class="b verb" data-p="124" data-s="m">By specifying the details of the model, one can compute an equilibrium probability of scrounging at which the payoffs to producing and scrounging are <b>equal</b>. This equilibrium is influenced by parameters like expected search times and the amount of food found in a new location.</div>
+    <div class="b log" data-s="m">Left of \(p^*\): scrounging pays more, so the share of scroungers rises. Right of \(p^*\): producing pays more, so it falls. The group is pulled to \(p^*\) from both sides. Move \(a\) (finder's share): the bigger \(a\), the fewer scroungers.</div>
+    <div class="b kait" data-s="m"><ul><li>Equal payoffs at the mix = the indifference condition of a mixed equilibrium (Tadelis §6.2), and also the mixed Hawk–Dove ESS on screen 2.</li><li>Solving equations: <a class="pr" href="../Math/index.html#1">primer §1</a>.</li></ul></div>
+    <div class="b coba" data-s="m">\(a=0.2\), \(G=5\). What is \(p^*\)?<details class="jaw"><summary>show answer</summary>\(1-0.2-0.2=0.6\).</details></div>
+    <div class="b ints">The payoff from scrounging falls as more birds scrounge, so there is a balance point \(p^*\) where both options pay the same.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 21 ======================= -->
+<section class="scr" id="e21" data-part="⑥ Learning" data-t="Finches find it in a few days">
+  <span class="ref"><b>⑥ Learning (continued)</b> · p. 124</span>
+  <h2>Learning, not evolution, brings the group to equilibrium</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="124" data-s="sim">It has been experimentally verified that groups of <b>spice finches converge on such an equilibrium over a period of a few days</b> of foraging (Mottley and Giraldeau, 2000; Giraldeau and Caraco, 2000).</div>
+    <div class="b log" data-s="sim">A few days is far too fast for genetic evolution (which needs many generations). So what adjusts is each bird's <b>behaviour</b>, through experience: try, see the result, repeat what pays.</div>
+    <div class="b me" data-s="sim">Simulation on the right: each day every bird compares the intake of the two options the day before and shifts a little toward the better one. This simple rule is enough to bring the group to \(p^*\). Press ▶.</div>
+    <div class="b verb" data-p="124" data-s="sim">It is not known precisely which rules are used by individuals in these experiments to modify their behaviour, but such rules are likely to play an important role in shaping behaviour in many animals, <b>including humans</b>. The study of these kinds of adjustments of behaviour could therefore represent an important area of overlap between biology and economics.</div>
+    <div class="b kait" data-s="sim"><ul><li>Durlauf: <i>learning and evolution in games: adaptive heuristics</i> (p. 178).</li><li>"See also" at the end of the article: deterministic evolutionary dynamics; adaptive heuristics; ESS; mixed strategy equilibrium; purification.</li></ul></div>
+    <div class="b ints">An equilibrium can be reached through learning within days, not only through natural selection over many generations.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 22 ======================= -->
+<section class="scr" id="e22" data-part="Wrap-up" data-t="The whole article on one page">
+  <span class="ref"><b>Summary</b> · pp. 119–124</span>
+  <h2>The chain of logic through the whole article</h2>
+  <div class="wrap"><div class="read">
+    <div class="b ints">① <b>Why a game?</b> Payoffs (fitness) depend on the population, and the population depends on the strategies. First example: the sex ratio. The rarer sex does better, so it balances at 50 : 50.</div>
+    <div class="b ints">② <b>The math.</b> \(n(t+1)=An(t)\) → stationary residents \(B(x,x)\) → mutant \(B(x',x)\) → invades ⇔ \(\lambda&gt;1\) ⇔ \(V&gt;1\) ⇔ \((x'-x)(1-2x)&gt;0\) → \(x=0.5\). Reproductive value \(v\) turns this into "mothers maximise \(V\)": reproductive value = Darwinian utility (only in stationary environments).</div>
+    <div class="b ints">③ <b>Mixed strategies?</b> Mixes in nature are usually conditional (using information), sometimes genetic, never yet shown to be random.</div>
+    <div class="b ints">④ <b>Cooperation.</b> Genes in a body: division of labour. Between organisms: TFT (reciprocity) is not supported; kin selection, direct benefits and markets are.</div>
+    <div class="b ints">⑤ <b>Signalling.</b> Honest signals must be costly (Zahavi ≈ Spence, proved by Grafen). Stalk-eyed flies; mutation maintains variation.</div>
+    <div class="b ints">⑥ <b>Learning.</b> Producer–scrounger: equal payoffs at \(p^*\); spice finches reach it within days by learning.</div>
+    <div class="b log">The common thread: <b>equilibrium = nobody can gain by changing</b>, whether "the one changing" is a mutant (②, ⑤), a gene in a body (④), or a learning bird (⑥). It is the same Nash idea as in Tadelis, with fitness in place of utility.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 23 ======================= -->
+<section class="scr" id="e23" data-part="Wrap-up" data-t="Check yourself">
+  <span class="ref"><b>Check yourself</b> · click a question to see the answer</span>
+  <h2>Do you really understand it? Try to answer without looking</h2>
+  <div class="cols quiz">
+    <div>
+      <details><summary><b>1.</b> What is the difference between "random matching" and "playing the field"?</summary><div class="ans">Random matching: the payoff is set by one random opponent (expected value = weighted average). Playing the field: the payoff is set by an aggregate number of the population, e.g. the share of males.</div></details>
+      <details><summary><b>2.</b> Why does the rarer sex do better?</summary><div class="ans">Every offspring has one father and one mother, so \(N_m\cdot\)(offspring per male) \(=N_f\cdot\)(offspring per female). With fewer males, each male has more offspring.</div></details>
+      <details><summary><b>3.</b> In \(n(t+1)=An(t)\), what does \(a_{mf}\) mean?</summary><div class="ans">Row \(m\), column \(f\): the contribution of one female to the male class in one time step.</div></details>
+      <details><summary><b>4.</b> What does the leading eigenvalue \(\lambda\) mean for a mutant?</summary><div class="ans">The long-run growth rate of the mutant sub-population. \(\lambda&gt;1\): the mutant spreads; \(\lambda&lt;1\): it dies out.</div></details>
+      <details><summary><b>5.</b> Why is \(q=(1-x)/x\)?</summary><div class="ans">Total offspring of males = total offspring of females, so \(q=n_f/n_m\); generations do not overlap, so \(n_m/n_f=x/(1-x)\).</div></details>
+      <details><summary><b>6.</b> Why does only the first column of \(B(x',x)\) contain \(x'\)?</summary><div class="ans">The mutant gene acts only in females. Carrier males mate with resident females, who use \(x\).</div></details>
+    </div>
+    <div>
+      <details><summary><b>7.</b> Show that \(\lambda&gt;1\iff V&gt;1\).</summary><div class="ans">\(p(1)=\frac12(1-a-2cd)=\frac12(1-V)\). The parabola opens upwards, so \(p(1)&lt;0\) ⇔ 1 lies between the roots ⇔ the larger root is \(&gt;1\).</div></details>
+      <details><summary><b>8.</b> Residents \(x=0.7\). Which mutant invades, \(x'=0.6\) or \(0.8\)?</summary><div class="ans">\((x'-x)(1-2x)&gt;0\) with \(1-2x=-0.4\): we need \(x'&lt;0.7\), so \(x'=0.6\).</div></details>
+      <details><summary><b>9.</b> What is the misprint on p. 121?</summary><div class="ans">"\(x'&lt;x\) can invade if \(x'&gt;0.5\)" should read "if \(x&gt;0.5\)".</div></details>
+      <details><summary><b>10.</b> What does \(V(x',x)\) mean in words?</summary><div class="ans">The expected reproductive value per offspring: \((1-x')v_f+x'v_m\). For small mutations, evolution acts as if mothers maximise \(V\).</div></details>
+      <details><summary><b>11.</b> When is reproductive value not useful?</summary><div class="ans">When the population is not stationary: large environmental fluctuations, limit cycles, or chaotic dynamics.</div></details>
+      <details><summary><b>12.</b> Why must an honest signal be costly?</summary><div class="ans">So that it does not pay low quality: \(B/c_L&lt;s\le B/c_H\), possible only if \(c_L&gt;c_H\).</div></details>
+      <details><summary><b>13.</b> Why does a producer–scrounger group stop at \(p^*\)?</summary><div class="ans">Below \(p^*\) scrounging pays more, above \(p^*\) producing pays more; at \(p^*\) both pay the same, so nobody wants to switch.</div></details>
+    </div>
+  </div>
+</section>
+
+<div class="nav">
+  <button id="prev">◀ back</button>
+  <button id="next">next ▶</button>
+  <button id="play">▶ auto-play</button>
+  <button id="allb" title="open every step on this screen">show whole screen</button>
+  <select id="jump"></select>
+  <span class="grow"></span>
+  <a class="mp" href="../Math/index.html">Math primer (ID)</a><a class="mp" href="talk/index.html">Presentation</a>
+  <span id="cnt"></span>
+  <button id="lng" title="English / Bahasa Indonesia (key L)">EN · ID</button>
+  <button id="theme" title="light / dark">☀ / ☾</button>
+</div>
+<script src="../Tadelis/lib/deck.js"></script>
+<script src="../Tadelis/lib/kit.js"></script>
+<script src="explainer.js"></script>
+</body>
+</html>

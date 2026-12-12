@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="id" data-theme="dark" data-lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penjelas Leimar: Teori permainan dan biologi (Bahasa Indonesia)</title>
+<link rel="stylesheet" href="../Tadelis/lib/katex.min.css">
+<link rel="preload" href="../Tadelis/lib/fonts/KaTeX_Main-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../Tadelis/lib/fonts/KaTeX_Math-Italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../Tadelis/lib/fonts/KaTeX_Size1-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../Tadelis/lib/fonts/KaTeX_Size2-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../Tadelis/lib/deck.css">
+<link rel="stylesheet" href="../Math/primer.css">
+<link rel="stylesheet" href="explainer.css">
+<script defer src="../Tadelis/lib/katex.min.js"></script>
+<script defer src="../Tadelis/lib/contrib/auto-render.min.js"></script>
+<script>try{const t=localStorage.getItem("tadelis-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<div id="err"></div>
+<div id="tl"></div>
+
+<!-- ======================= 0 MULAI ======================= -->
+<section class="scr" id="e0" data-part="Mulai" data-t="Cara memakai penjelas ini">
+  <span class="ref"><b>Olof Leimar, "game theory and biology"</b> · Durlauf &amp; Blume (ed.), <i>Game Theory</i>, 2010 · hlm. 119–124 (teks), 125–126 (pustaka) · entri ke-12 dari 37</span>
+  <h1>Teori permainan dan biologi, dijelaskan pelan-pelan</h1>
+  <div class="wrap"><div class="read">
+    <div class="b kon">Ini penjelas untuk <b>kamu sendiri</b>, bukan bahan presentasi. Urutannya <b>sama persis dengan artikel</b>: enam bagian, paragraf demi paragraf. Setiap layar memuat isi artikel (diterjemahkan), lalu konsep, logika, dan matematikanya langkah demi langkah. Tekan <b>→</b> (atau Spasi) untuk membuka kotak berikutnya, <b>Shift + →</b> untuk pindah layar. Gambar di kanan bisa digeser dan diklik.</div>
+    <div class="b kon">Jenis kotak:
+      <ul>
+        <li><b style="color:var(--pur)">ISI ARTIKEL</b>: apa yang ditulis Leimar (terjemahan saya, tidak kata per kata), dengan nomor halaman buku.</li>
+        <li><b style="color:var(--teal)">KONSEP</b>: arti istilah dengan kata sederhana. <b style="color:var(--acc)">LOGIKANYA</b>: rantai "karena… maka…".</li>
+        <li><b style="color:var(--acc)">LANGKAH n</b>: satu gerakan aljabar per kotak, dengan alasannya (hijau).</li>
+        <li><b style="color:var(--blu)">CONTOH</b>: angka konkret. <b style="color:var(--grn)">PENJELASAN SAYA</b>: tambahan dari saya, <b>tidak ada di artikel</b>.</li>
+        <li><b style="color:var(--pur)">KAITAN</b>: hubungan ke Tadelis, primer matematika, atau entri lain di buku Durlauf.</li>
+        <li><b style="color:#e98bb5">COBA SENDIRI</b>: latihan, jawabannya tersembunyi. <b style="color:var(--grn)">INTINYA</b>: ringkasan satu-dua kalimat.</li>
+      </ul></div>
+    <div class="b log">Satu kalimat untuk seluruh artikel: <b>di alam, "payoff" sebuah perilaku = berapa banyak gen yang diwariskan, dan itu bergantung pada apa yang dilakukan hewan lain. Karena itu evolusi adalah permainan.</b> Bagian ② menunjukkan matematikanya lewat rasio kelamin; bagian ③–⑥ memakai ide itu untuk empat topik.</div>
+    <div class="b kait">Matematika yang dipakai (semuanya ada di <a class="pr" href="../Math/index.html#0">primer matematika</a>): rata-rata berbobot <a class="pr" href="../Math/index.html#9">§9</a>, nilai harapan <a class="pr" href="../Math/index.html#10">§10</a>, matriks × vektor <a class="pr" href="../Math/index.html#13">§13</a>, nilai &amp; vektor eigen <a class="pr" href="../Math/index.html#15">§15</a>, turunan &amp; kepekaan λ <a class="pr" href="../Math/index.html#3">§3</a>, <a class="pr" href="../Math/index.html#16">§16</a>. Versi presentasi: <a class="pr" href="talk/index_id.html">talk/index_id.html</a>.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 1 ======================= -->
+<section class="scr" id="e1" data-part="① Pendahuluan" data-t="Apa yang dikerjakan teori permainan di biologi">
+  <span class="ref"><b>① Pendahuluan, paragraf 1</b> · hlm. 119</span>
+  <h2>Teori permainan = cabang teori evolusi untuk <i>interaksi</i> antarindividu</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="119" data-s="map">Di biologi, teori permainan adalah cabang teori evolusi yang sangat cocok untuk mempelajari interaksi antarindividu. Penerapan pertamanya adalah evolusi perilaku berkelahi hewan; di situlah Maynard Smith dan Price (1973) mengembangkan konsep <b>strategi stabil secara evolusi (ESS)</b>. Kerja sama (Trivers, 1971) dan sinyal (Grafen, 1991), misalnya jantan yang memberi sinyal kualitasnya kepada betina, adalah bidang penting lainnya.</div>
+    <div class="b verb" data-p="119" data-s="map">Ada tumpang tindih ide antara ekonomi dan biologi sejak 1970-an (Sigmund, 2005). Di awal abad ke-21 keduanya bersama-sama menjelajahi soal teori dan empiris (Hammerstein dan Hagen, 2005).</div>
+    <div class="b kon" data-s="ess"><b>ESS (evolutionarily stable strategy)</b>: strategi yang, kalau <b>hampir semua</b> anggota populasi memakainya, <b>tidak bisa disusupi</b> oleh mutan langka yang memakai strategi lain. "Stabil" artinya: seleksi alam sendiri yang membuang setiap mutan.</div>
+    <div class="b m" data-s="ess">\[u(x^*,x^*)&gt;u(y,x^*)\quad\text{untuk setiap mutan } y\neq x^*\]<div class="r">Syarat 1. \(u(a,b)\) = payoff strategi \(a\) jika lawannya (populasinya) memakai \(b\). Mutan \(y\) hampir selalu bertemu residen \(x^*\), jadi yang penting payoff melawan \(x^*\).</div></div>
+    <div class="b m" data-s="ess">\[\text{jika } u(y,x^*)=u(x^*,x^*):\quad u(x^*,y)&gt;u(y,y)\]<div class="r">Syarat 2 (pemecah seri). Kalau mutan sama baiknya melawan residen, lihat pertemuan yang jarang: residen harus lebih baik melawan mutan daripada mutan melawan sesamanya.</div></div>
+    <div class="b me" data-s="ess">Contoh klasik dari Maynard Smith (tidak dibahas di artikel): permainan <b>Elang–Merpati</b>. Elang selalu berkelahi, Merpati mundur jika diserang. Hadiah \(V\), biaya luka \(C\). Jika \(V&lt;C\), ESS-nya adalah populasi dengan porsi Elang \(p^*=V/C\). Geser \(p\) di kanan: payoff Elang dan Merpati menjadi sama tepat di \(p^*\).</div>
+    <div class="b m" data-s="ess">\[u(E)=p\tfrac{V-C}{2}+(1-p)V,\qquad u(M)=p\cdot0+(1-p)\tfrac V2\]<div class="r">Rata-rata berbobot (<a class="pr" href="../Math/index.html#9">primer §9</a>): dengan peluang \(p\) bertemu Elang, \(1-p\) bertemu Merpati.</div></div>
+    <div class="b m" data-s="ess">\[u(E)=u(M)\ \Rightarrow\ p\tfrac{V-C}{2}+(1-p)\tfrac V2=0\ \Rightarrow\ p^*=\frac VC\]<div class="r">Kurangi kedua sisi dengan \(u(M)\); suku \((1-p)\frac V2\) tersisa di kiri. Kalikan 2: \(p(V-C)+(1-p)V=0\Rightarrow V-pC=0\).</div></div>
+    <div class="b kait" data-s="ess"><ul><li>Syarat 1 berarti \(x^*\) adalah respons terbaik terhadap dirinya sendiri, yaitu <b>ekuilibrium Nash simetris</b> (Tadelis §5.1, hlm. 80). ESS = Nash + syarat stabilitas tambahan.</li><li>"Payoff sama di campuran" = aturan indiferen Nash campuran (Tadelis §6.2).</li><li>Entri lain di buku Durlauf: "learning and evolution in games: ESS" (hlm. 199).</li></ul></div>
+    <div class="b coba" data-s="ess">Elang–Merpati dengan \(V=4\), \(C=10\). Berapa porsi Elang di ESS? Jika \(V&gt;C\)?<details class="jaw"><summary>lihat jawaban</summary>\(p^*=4/10=0.4\). Jika \(V\ge C\), Elang selalu lebih baik (\(\frac{V-C}2\ge0\)), jadi ESS = semua Elang.</details></div>
+    <div class="b ints">Teori permainan masuk biologi lewat perkelahian hewan dan konsep ESS: strategi yang tidak bisa disusupi mutan.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 2 ======================= -->
+<section class="scr" id="e2" data-part="① Pendahuluan" data-t="Strategi, fitness, dua cara bertemu">
+  <span class="ref"><b>① Pendahuluan, paragraf 2</b> · hlm. 119</span>
+  <h2>Siapa pemainnya, apa strateginya, apa payoff-nya?</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="119" data-s="tab">Strategi dalam permainan biologi bisa berupa pola perilaku, termasuk aturan "lakukan apa dalam keadaan apa". Aspek lain dari <b>fenotipe</b> individu juga bisa dilihat sebagai hasil pilihan strategis. <b>Strategi riwayat hidup</b> menentukan pilihan besar dalam hidup, misalnya menjadi jantan atau betina, atau (pada serangga tertentu) menumbuhkan sayap atau tidak. Interaksi dimodelkan sebagai permainan dengan payoff berupa <b>fitness Darwinian</b>.</div>
+    <div class="b sym" data-s="tab"><b>Fenotipe</b> = sifat yang tampak (ukuran, bentuk, perilaku). <b>Fitness</b> = sumbangan individu ke generasi berikutnya (kira-kira: jumlah keturunan yang bertahan, atau salinan gennya).</div>
+    <div class="b log" data-s="tab">Hewan tidak "memilih" seperti manusia. Yang terjadi: gen yang menghasilkan strategi dengan fitness lebih tinggi menjadi lebih banyak di generasi berikutnya. Jadi populasi <b>berperilaku seolah-olah</b> memilih strategi terbaik. Itulah sebabnya bahasa teori permainan (pemain, strategi, payoff) tetap cocok.</div>
+    <div class="b verb" data-p="119" data-s="rm">Salah satu model umum adalah <b>pasangan acak</b> (random matching) dari populasi besar, dipakai untuk perilaku berkelahi (Maynard Smith dan Price, 1973; Maynard Smith dan Parker, 1976). <b>"Melawan seluruh populasi"</b> (playing the field; Maynard Smith, 1982) lebih umum: payoff strategi bergantung pada <b>suatu sifat rata-rata populasi</b>.</div>
+    <div class="b kon" data-s="rm"><b>Pasangan acak</b>: tiap ronde kamu bertemu <b>satu</b> lawan yang diambil acak. Payoff harapanmu = rata-rata payoff melawan setiap jenis lawan, dibobot porsinya di populasi.</div>
+    <div class="b m" data-s="rm">\[u(i)=\sum_j p_j\,u(i,j)\]<div class="r">\(p_j\) = porsi strategi \(j\) di populasi = peluang lawanmu memakai \(j\) (<a class="pr" href="../Math/index.html#10">primer §10</a>, nilai harapan).</div></div>
+    <div class="b cth" data-n="Elang–Merpati, V = 2, C = 4" data-s="rm">30% Elang (\(p=0.3\)). Payoff Elang dan Merpati?</div>
+    <div class="b m" data-s="rm">\[u(E)=0.3\cdot\tfrac{2-4}{2}+0.7\cdot2=-0.3+1.4=1.1\]<div class="r">Melawan Elang: \(\frac{V-C}2=-1\); melawan Merpati: \(V=2\).</div></div>
+    <div class="b m" data-s="rm">\[u(M)=0.3\cdot0+0.7\cdot\tfrac22=0.7\]<div class="r">\(1.1&gt;0.7\): Elang menyebar sampai \(p=V/C=0.5\).</div></div>
+    <div class="b kon" data-s="pf"><b>Melawan seluruh populasi</b>: tidak ada "lawan" tertentu. Payoff-mu bergantung pada angka agregat, misalnya <b>porsi jantan</b> di populasi. Bentuknya \(u(i)=f(i,\ \text{rata-rata populasi})\), tidak harus rata-rata dari pertemuan berpasangan.</div>
+    <div class="b kait" data-s="pf"><ul><li>Pasangan acak = permainan matriks 2 pemain biasa (Tadelis §3.2), dimainkan berulang dengan lawan acak.</li><li>Melawan seluruh populasi = "population games" di entri <i>deterministic evolutionary dynamics</i> (Durlauf hlm. 78). Mirip <i>Tragedy of the Commons</i> (Tadelis §5.2.2): payoff bergantung pada total pemakaian semua orang.</li></ul></div>
+    <div class="b coba" data-s="rm">Masih \(V=2,C=4\). Berapa \(u(E)\) dan \(u(M)\) jika \(p=0.8\)? Siapa yang menyebar?<details class="jaw"><summary>lihat jawaban</summary>\(u(E)=0.8(-1)+0.2(2)=-0.4\); \(u(M)=0.2(1)=0.2\). Merpati lebih untung, porsi Elang turun kembali ke 0.5.</details></div>
+    <div class="b ints">Strategi = perilaku atau pilihan hidup; payoff = fitness. Lawan bisa satu individu acak, atau seluruh populasi lewat suatu rata-rata.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 3 ======================= -->
+<section class="scr" id="e3" data-part="① Pendahuluan" data-t="Teka-teki rasio kelamin">
+  <span class="ref"><b>① Pendahuluan, paragraf 3</b> · hlm. 119–120</span>
+  <h2>Mengapa butuh teori permainan? Contoh: kenapa jantan : betina ≈ 50 : 50</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="119" data-s="loop">Teori permainan dibutuhkan untuk situasi di mana <b>payoff strategi bergantung pada keadaan populasi</b>, dan keadaan itu sendiri <b>bergantung pada strategi yang ada</b>. Pada pasangan acak, sebaran lawan jelas ditentukan oleh sebaran populasi, tapi ada alasan lain mengapa sebaran strategi memengaruhi payoff harapan.</div>
+    <div class="b log" data-s="loop">Ini lingkaran umpan balik: strategi → komposisi populasi → payoff → seleksi mengubah strategi → … Jika payoff <b>tidak</b> bergantung pada populasi, cukup optimasi biasa ("cari yang terbaik"). Karena bergantung, "yang terbaik" berubah seiring populasi berubah, dan kita mencari titik di mana semuanya konsisten: <b>ekuilibrium</b>.</div>
+    <div class="b verb" data-p="119" data-s="sex">Contoh "melawan seluruh populasi": pilihan individu (atau induknya) untuk menjadi jantan atau betina. Kedua jenis kelamin muncul dalam porsi kira-kira sama pada banyak spesies. Darwin bingung: "dulu saya kira … akan mengikuti seleksi alam, tapi sekarang saya lihat masalahnya begitu rumit sehingga lebih aman menyerahkan solusinya ke masa depan" (Darwin, 1874).</div>
+    <div class="b verb" data-p="119–120" data-s="sex">Solusinya ditemukan Düsing (1884; juga Fisher, 1930): pada organisme seksual <b>diploid</b>, total sumbangan genetik semua jantan ke keturunan dalam satu generasi <b>harus sama</b> dengan total sumbangan semua betina. Ini memberi <b>keuntungan reproduksi kepada jenis kelamin yang lebih langka</b>.</div>
+    <div class="b sym" data-s="sex"><b>Diploid</b>: tiap individu punya dua set gen, satu dari ibu dan satu dari ayah. Jadi setiap anak mendapat <b>tepat separuh</b> gennya dari seorang ayah dan separuh dari seorang ibu.</div>
+    <div class="b m" data-s="sex">\[\underbrace{N_m\cdot(\text{anak per jantan})}_{\text{semua anak, dihitung lewat ayahnya}}=\underbrace{N_f\cdot(\text{anak per betina})}_{\text{semua anak, dihitung lewat ibunya}}\]<div class="r">Tiap anak punya tepat satu ayah dan satu ibu, jadi dua cara menghitung memberi jumlah yang sama. \(N_m,N_f\) = banyaknya jantan, betina.</div></div>
+    <div class="b m" data-s="sex">\[\frac{\text{anak per jantan}}{\text{anak per betina}}=\frac{N_f}{N_m}\]<div class="r">Bagi kedua sisi dengan \(N_m\cdot(\text{anak per betina})\).</div></div>
+    <div class="b cth" data-n="angka saya" data-s="sex">100 betina, 25 jantan, 300 anak. Setiap betina rata-rata punya \(300/100=3\) anak; setiap jantan \(300/25=12\) anak. Rasio \(12/3=4=100/25\) ✓. Seekor <span class="km">anak jantan</span> akan memberi induknya 4× lebih banyak cucu daripada seekor <span class="kf">anak betina</span>.</div>
+    <div class="b log" data-s="sex">Jantan langka → anak jantan lebih "berharga" → induk yang cenderung melahirkan jantan mendapat lebih banyak cucu → gen "lahirkan jantan" menyebar → jantan makin banyak → keuntungannya mengecil. Hal yang sama berlaku terbalik. Satu-satunya titik diam: <b>50 : 50</b>, di mana anak jantan dan anak betina sama nilainya.</div>
+    <div class="b verb" data-p="120" data-s="sex">Jadi payoff seorang induk dari menghasilkan anak jantan atau betina bergantung pada rasio kelamin populasi, dan ketergantungan ini bisa menghasilkan ekuilibrium evolusi pada rasio seimbang. Ide ini muncul sebelum konsep ESS, tapi bisa dianggap <b>penalaran teori permainan pertama di biologi</b>.</div>
+    <div class="b kait" data-s="sex"><ul><li>50 : 50 adalah titik di mana tak ada induk yang untung dengan mengubah campuran anaknya: ide ekuilibrium Nash (Tadelis §5.1). Bagian ② membuktikannya dengan matriks.</li></ul></div>
+    <div class="b coba" data-s="sex">60 jantan, 40 betina. Anak jantan bernilai berapa kali anak betina? Gen apa yang akan menyebar?<details class="jaw"><summary>lihat jawaban</summary>\(N_f/N_m=40/60\approx0.67\). Anak jantan bernilai 0.67× anak betina, jadi gen "lebih banyak anak betina" menyebar.</details></div>
+    <div class="b ints">Setiap anak punya satu ayah dan satu ibu, jadi jenis kelamin yang langka punya lebih banyak anak per individu. Seleksi mendorong rasio ke 50 : 50.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 4 ======================= -->
+<section class="scr" id="e4" data-part="② Nilai reproduktif" data-t="Populasi berkelas: n(t+1) = A n(t)">
+  <span class="ref"><b>② Payoff, nilai reproduktif, dan dinamika evolusi, paragraf 1</b> · hlm. 120</span>
+  <h2>Alatnya: populasi sebagai vektor, satu generasi sebagai perkalian matriks</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="120" data-s="cyc">Populasi berstruktur kelas dalam waktu diskrit (Caswell, 2001) sering dipakai untuk analisis evolusi. Kelas atau keadaan adalah sifat seperti betina dan jantan; waktu bisa diukur dalam tahun. Misalkan \(n_i(t)\) adalah banyaknya individu dalam keadaan \(i\) pada waktu \(t\). Dinamika populasi deterministik ditulis</div>
+    <div class="b m" data-s="cyc">\[n(t+1)=A\,n(t)\]<div class="r">\(n=(n_f,n_m)\) = vektor jumlah tiap kelas. \(A\) = <b>matriks proyeksi populasi</b>.</div></div>
+    <div class="b verb" data-p="120" data-s="cyc">Elemen \(a_{ij}\) dari \(A\) bisa bergantung pada \(n\) dan pada strategi yang ada di populasi. Elemen itu menyatakan <b>sumbangan genetik per kapita</b> individu dalam keadaan \(j\) ke keadaan \(i\), lewat keturunan atau lewat bertahan hidup.</div>
+    <div class="b kon" data-s="cyc">Cara membaca \(a_{ij}\): <b>kolom \(j\) = dari</b>, <b>baris \(i\) = ke</b>. Misalnya \(a_{mf}\) (baris \(m\), kolom \(f\)) = berapa jantan "dihasilkan" oleh satu betina dalam satu langkah waktu.</div>
+    <div class="b cth" data-n="angka karangan saya" data-s="it">\(A=\begin{pmatrix}0.4&amp;0.8\\0.6&amp;0.3\end{pmatrix}\), awal \(n(0)=(100,50)\): 100 betina, 50 jantan.</div>
+    <div class="b m" data-s="it">\[n_f(1)=0.4\cdot100+0.8\cdot50=40+40=80\]<div class="r">Baris 1 × vektor: kalikan berpasangan, lalu jumlahkan (<a class="pr" href="../Math/index.html#13">primer §13</a>). Betina baru dari betina (40) + dari jantan (40).</div></div>
+    <div class="b m" data-s="it">\[n_m(1)=0.6\cdot100+0.3\cdot50=60+15=75\]<div class="r">Baris 2, aturan yang sama.</div></div>
+    <div class="b m" data-s="it">\[n(2)=A\,n(1)=\binom{0.4\cdot80+0.8\cdot75}{0.6\cdot80+0.3\cdot75}=\binom{92}{70.5}\]<div class="r">Ulangi dengan vektor yang baru. Porsi betina: 0.667 → 0.516 → 0.566 → … Tekan ▶ di kanan untuk melihat ke mana arahnya.</div></div>
+    <div class="b verb" data-p="120" data-s="it">Analisis evolusi yang umum: tentukan \(n\) yang <b>stasioner</b> ketika semua individu memakai strategi \(x\), lalu periksa apakah mutan langka dengan strategi \(x'\) akan <b>bertambah</b> di populasi seperti itu.</div>
+    <div class="b log" data-s="it">Ini resep inti seluruh bagian ②: (1) bangun populasi residen yang diam (tidak tumbuh, tidak menyusut); (2) masukkan sedikit mutan; (3) hitung apakah mutan itu tumbuh. Jika tak ada mutan yang bisa tumbuh, \(x\) adalah ekuilibrium (ESS).</div>
+    <div class="b coba" data-s="it">Dengan \(A\) di atas dan \(n(0)=(10,10)\), hitung \(n(1)\).<details class="jaw"><summary>lihat jawaban</summary>\(n_f=4+8=12\), \(n_m=6+3=9\). Jadi \(n(1)=(12,9)\).</details></div>
+    <div class="b ints">\(n(t+1)=A\,n(t)\): kolom = dari kelas mana, baris = ke kelas mana. Satu perkalian = satu generasi.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 5 ======================= -->
+<section class="scr" id="e5" data-part="② Nilai reproduktif" data-t="Nilai eigen dan vektor eigen">
+  <span class="ref"><b>② Alat tambahan</b> · dipakai di hlm. 120–121 · <span class="tag t-me"></span> artikel menganggap kamu sudah tahu</span>
+  <h2>Dalam jangka panjang: bentuknya menetap (\(w\)), pertumbuhannya menetap (\(\lambda\))</h2>
+  <div class="wrap"><div class="read">
+    <div class="b me" data-s="it">Artikel memakai kata "nilai eigen utama" dan "vektor eigen utama" tanpa menjelaskannya. Di layar sebelumnya, porsi betina berhenti berubah di 0.554 dan total populasi dikali 1.045 setiap langkah. Dua angka itulah vektor eigen dan nilai eigen.</div>
+    <div class="b kon" data-s="it"><b>Vektor eigen</b> \(w\): vektor yang, jika dikalikan \(A\), <b>hanya membesar atau mengecil</b> tanpa berubah arah (campurannya tetap). <b>Nilai eigen</b> \(\lambda\): faktor pengalinya. \[A\,w=\lambda\,w\]</div>
+    <div class="b kon" data-s="poly">Mencari \(\lambda\) untuk matriks 2×2 \(\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\): selesaikan persamaan kuadrat (<a class="pr" href="../Math/index.html#15">primer §15</a>) \[\lambda^2-(a+d)\lambda+(ad-bc)=0.\] \(a+d\) = trace (jumlah diagonal), \(ad-bc\) = determinan.</div>
+    <div class="b m" data-s="poly">\[\lambda^2-(0.4+0.3)\lambda+(0.4\cdot0.3-0.8\cdot0.6)=\lambda^2-0.7\lambda-0.36=0\]<div class="r">Masukkan entri matriks contoh.</div></div>
+    <div class="b m" data-s="poly">\[\lambda=\frac{0.7\pm\sqrt{0.49+1.44}}{2}=\frac{0.7\pm1.389}{2}\ \Rightarrow\ \lambda_1=1.045,\ \ \lambda_2=-0.345\]<div class="r">Rumus abc. <b>Nilai eigen utama</b> = yang terbesar: \(\lambda_1=1.045\).</div></div>
+    <div class="b m" data-s="poly">\[(0.4-1.045)w_f+0.8\,w_m=0\ \Rightarrow\ w_m=0.806\,w_f\]<div class="r">Baris pertama dari \((A-\lambda I)w=0\). Ambil \(w_f=1\): \(w=(1,\ 0.806)\), porsi betina \(=1/1.806=0.554\) ✓ sama dengan simulasi.</div></div>
+    <div class="b log" data-s="it">Mengapa populasi selalu menuju \(w\)? Vektor awal apa pun = campuran \(c_1w_1+c_2w_2\). Setelah \(t\) langkah: \(c_1\lambda_1^t w_1+c_2\lambda_2^t w_2\). Karena \(|\lambda_2|=0.345&lt;1.045\), suku kedua menjadi sangat kecil dibanding suku pertama. Yang tersisa: bentuk \(w_1\), dikali \(\lambda_1\) per langkah.</div>
+    <div class="b kon" data-s="poly">Arti \(\lambda\) bagi evolusi: \(\lambda&gt;1\) → kelompok itu tumbuh; \(\lambda&lt;1\) → menyusut; \(\lambda=1\) → diam. Jadi: <b>sekelompok mutan menyebar tepat ketika nilai eigen utama matriks mereka lebih dari 1</b>.</div>
+    <div class="b coba" data-s="poly">Nilai eigen \(\begin{pmatrix}0.5&amp;0.5\\0.5&amp;0.5\end{pmatrix}\)?<details class="jaw"><summary>lihat jawaban</summary>\(\lambda^2-\lambda+0=0\Rightarrow\lambda=1\) atau \(0\). Utama = 1 (populasi diam), vektor eigen \((1,1)\).</details></div>
+    <div class="b ints">Nilai eigen utama \(\lambda\) = laju pertumbuhan jangka panjang; vektor eigen \(w\) = komposisi jangka panjang. Mutan menang ⇔ \(\lambda&gt;1\).</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 6 ======================= -->
+<section class="scr" id="e6" data-part="② Nilai reproduktif" data-t="Model rasio kelamin: matriks A">
+  <span class="ref"><b>② paragraf 2</b> · hlm. 120</span>
+  <h2>Menerapkan resepnya pada rasio kelamin</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="120" data-s="f">Misalkan seorang induk betina bisa menentukan jenis kelamin anaknya, dan betina di populasi menghasilkan anak jantan dengan peluang \(x\) dan anak betina dengan peluang \(1-x\). Untuk generasi yang tidak tumpang tindih, dinamikanya:</div>
+    <div class="b m" data-s="all">\[\begin{pmatrix}n_f(t+1)\\n_m(t+1)\end{pmatrix}=\begin{pmatrix}0.5(1-x)b&amp;0.5(1-x)bq\\0.5\,x\,b&amp;0.5\,x\,bq\end{pmatrix}\begin{pmatrix}n_f(t)\\n_m(t)\end{pmatrix}\]<div class="r">Persamaan utama artikel di hlm. 120.</div></div>
+    <div class="b sym" data-s="all">\(x\) = peluang anak jantan (strategi induk) · \(b\) = banyaknya anak seekor <span class="kf">betina</span> · \(bq\) = banyaknya anak seekor <span class="km">jantan</span> · faktor \(0.5\) = bagian genetik induk dalam anaknya.</div>
+    <div class="b sym" data-s="all"><b>Generasi tidak tumpang tindih</b>: induk mati setelah bereproduksi (seperti serangga tahunan). Jadi tidak ada suku "bertahan hidup"; semua isi matriks berasal dari anak.</div>
+    <div class="b log" data-s="f"><b>Kolom 1 (dari seekor betina)</b>: ia punya \(b\) anak. Sebagian \(1-x\) betina, sebagian \(x\) jantan. Dikali 0.5 karena hanya separuh gen anak berasal darinya. Jadi ke betina: \(0.5(1-x)b\); ke jantan: \(0.5\,x\,b\).</div>
+    <div class="b log" data-s="m"><b>Kolom 2 (dari seekor jantan)</b>: ia punya \(bq\) anak. Jenis kelamin anak-anaknya ditentukan oleh <b>pasangannya</b> (betina, yang memakai \(x\)). Jadi ke betina: \(0.5(1-x)bq\); ke jantan: \(0.5\,x\,bq\).</div>
+    <div class="b me" data-s="half">Mengapa 0.5 masuk akal? Yang dihitung bukan "jumlah anak" tapi "sumbangan genetik". Seekor anak dihitung separuh untuk ibunya dan separuh untuk ayahnya. Dengan begitu, setiap anak dihitung tepat satu kali secara total.</div>
+    <div class="b cth" data-n="geser x di kanan" data-s="all">Untuk \(x=0.3\) dan nilai \(b,q\) yang akan kita turunkan di layar berikut, keempat entri dihitung di kanan. Perhatikan: kolom 1 dan kolom 2 punya pola sama (\(1-x\) di atas, \(x\) di bawah), hanya dikali \(b\) atau \(bq\).</div>
+    <div class="b coba" data-s="all">Jika \(x=0.5\), \(b=2\), \(q=1\), tulis matriksnya.<details class="jaw"><summary>lihat jawaban</summary>Semua entri \(0.5\cdot0.5\cdot2=0.5\): \(\begin{pmatrix}0.5&amp;0.5\\0.5&amp;0.5\end{pmatrix}\), dengan \(\lambda=1\).</details></div>
+    <div class="b ints">Setiap kolom = sumbangan genetik satu individu: banyaknya anak × porsi tiap jenis kelamin × ½.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 7 ======================= -->
+<section class="scr" id="e7" data-part="② Nilai reproduktif" data-t="q = (1−x)/x dan b = 1/(1−x)">
+  <span class="ref"><b>② paragraf 2 (lanjutan)</b> · hlm. 120 · <span class="tag t-me"></span> langkah-langkah di sini tidak dicetak di artikel</span>
+  <h2>Dua syarat: jantan dan betina sama totalnya, dan populasi diam</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="120" data-s="q">Karena total keturunan semua jantan harus sama dengan total keturunan semua betina, maka \(q=n_f(t)/n_m(t)\), dan dengan demikian \(q=(1-x)/x\).</div>
+    <div class="b m" data-s="q">\[n_m\cdot bq=n_f\cdot b\ \Rightarrow\ q=\frac{n_f}{n_m}\]<div class="r">Ide Düsing dari layar 4 (setiap anak punya satu ayah dan satu ibu). Bagi kedua sisi dengan \(n_m b\).</div></div>
+    <div class="b m" data-s="q">\[\frac{n_m}{n_f}=\frac{x}{1-x}\ \Rightarrow\ q=\frac{n_f}{n_m}=\frac{1-x}{x}\]<div class="r">Generasi tak tumpang tindih: orang dewasa sekarang = anak-anak generasi lalu, yang lahir dengan rasio jantan : betina \(=x:(1-x)\).</div></div>
+    <div class="b cth" data-n="x = 0.3" data-s="q">\(q=0.7/0.3=2.33\). Jantan hanya 30%, jadi tiap jantan punya 2.33× lebih banyak anak daripada tiap betina.</div>
+    <div class="b verb" data-p="120" data-s="b">Dalam populasi stasioner, \(b=1/(1-x)\) harus berlaku, yang bisa terjadi lewat ketergantungan \(b\) pada ukuran total populasi.</div>
+    <div class="b m" data-s="b">\[A=b\begin{pmatrix}0.5(1-x)&amp;0.5\frac{(1-x)^2}{x}\\0.5\,x&amp;0.5(1-x)\end{pmatrix}\]<div class="r">Masukkan \(q=\frac{1-x}{x}\): kanan atas \(0.5(1-x)\cdot\frac{1-x}{x}\); kanan bawah \(0.5\,x\cdot\frac{1-x}{x}=0.5(1-x)\).</div></div>
+    <div class="b m" data-s="b">\[A\binom{1-x}{x}=b\binom{0.5(1-x)^2+0.5(1-x)^2}{0.5x(1-x)+0.5x(1-x)}=b(1-x)\binom{1-x}{x}\]<div class="r">Coba vektor \(w=(1-x,\,x)\) (porsi betina, porsi jantan). Hasilnya \(w\) dikali \(b(1-x)\), jadi \(w\) adalah vektor eigen dengan \(\lambda=b(1-x)\).</div></div>
+    <div class="b m" data-s="b">\[\lambda=b(1-x)=1\ \Rightarrow\ b=\frac1{1-x}\]<div class="r">Populasi diam ⇔ \(\lambda=1\). (Nilai eigen lainnya 0, karena determinan \(=0.25b^2[(1-x)^2-(1-x)^2]=0\).)</div></div>
+    <div class="b sym" data-s="b">"Lewat ketergantungan \(b\) pada ukuran populasi" = <b>kepadatan</b>: jika populasi terlalu padat, tiap betina punya lebih sedikit anak, sampai pas \(b=1/(1-x)\). Kita tidak perlu tahu mekanismenya, cukup tahu bahwa populasi residen diam.</div>
+    <div class="b verb" data-p="120" data-s="B">Dengan matriks \(B(x',x)\) (di bawah), matriks proyeksi populasi stasioner adalah \(A=B(x,x)\), dan \(n=(n_f,n_m)\) yang stasioner sebanding dengan vektor eigen utama \(w=(1-x,\,x)\).</div>
+    <div class="b m" data-s="B">\[B(x',x)=\frac12\begin{pmatrix}\dfrac{1-x'}{1-x}&amp;\dfrac{1-x}{x}\\[2mm]\dfrac{x'}{1-x}&amp;1\end{pmatrix}\]<div class="r">Ini \(A\) dengan \(b=\frac1{1-x}\) dan \(q=\frac{1-x}x\). Cek kiri atas: \(0.5(1-x)\cdot\frac1{1-x}=\frac12\cdot\frac{1-x}{1-x}\) ✓. Kanan bawah: \(0.5\,x\cdot\frac1{1-x}\cdot\frac{1-x}x=\frac12\) ✓.</div></div>
+    <div class="b m" data-s="B">\[B(x,x)\,w=\tfrac12\binom{(1-x)+(1-x)}{x+x}=\binom{1-x}{x}=w\]<div class="r">Baris 1: \(\frac12[\frac{1-x}{1-x}(1-x)+\frac{1-x}{x}x]\). Baris 2: \(\frac12[\frac{x}{1-x}(1-x)+x]\). Jadi \(\lambda=1\) ✓.</div></div>
+    <div class="b coba" data-s="B">Untuk \(x=0.25\), hitung \(q\), \(b\), dan matriks \(B(x,x)\).<details class="jaw"><summary>lihat jawaban</summary>\(q=3\), \(b=4/3\). \(B=\frac12\begin{pmatrix}1&amp;3\\1/3&amp;1\end{pmatrix}=\begin{pmatrix}0.5&amp;1.5\\0.167&amp;0.5\end{pmatrix}\).</details></div>
+    <div class="b ints">Dua syarat mengunci \(q=\frac{1-x}x\) dan \(b=\frac1{1-x}\). Hasilnya \(B(x,x)\): populasi residen yang diam, dengan komposisi \(w=(1-x,x)\).</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 8 ======================= -->
+<section class="scr" id="e8" data-part="② Nilai reproduktif" data-t="Masuknya mutan: B(x′, x)">
+  <span class="ref"><b>② paragraf 2 (lanjutan)</b> · hlm. 120–121</span>
+  <h2>Mutan hanya mengubah kolom betina</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="120" data-s="mut">Misalkan gen mutan membuat betina memakai rasio kelamin \(x'\), tapi tidak berpengaruh pada jantan. Selama gen mutan langka, hanya strategi <b>betina mutan heterozigot</b> yang perlu diperhitungkan, dan dinamika subpopulasi mutan ditulis \(n'(t+1)=A'n'(t)\) dengan \(A'=B(x',x)\).</div>
+    <div class="b sym" data-s="mut"><b>Heterozigot</b>: membawa satu salinan gen mutan dan satu salinan gen biasa. \(n'=(n'_f,n'_m)\) = banyaknya betina dan jantan yang membawa gen mutan.</div>
+    <div class="b log" data-s="mut">Mengapa hanya heterozigot? Mutan langka hampir selalu kawin dengan residen. Anak dari mutan × residen membawa paling banyak <b>satu</b> salinan. Pembawa dua salinan butuh dua mutan kawin, yang hampir tak pernah terjadi.</div>
+    <div class="b log" data-s="col1"><b>Kolom 1 berubah</b>: betina pembawa gen memakai \(x'\), jadi porsi anaknya \(1-x'\) betina dan \(x'\) jantan. Banyaknya anak tetap \(b=\frac1{1-x}\) (ditentukan oleh populasi residen). Faktor ½ sekarang = peluang gen mutan diwariskan ke seorang anak.</div>
+    <div class="b log" data-s="col2"><b>Kolom 2 tetap</b>: jantan pembawa gen kawin dengan betina <b>residen</b>, yang memakai \(x\). Gen tidak berpengaruh pada jantan. Jadi kolom jantan persis sama dengan residen.</div>
+    <div class="b m" data-s="col1">\[B(x',x)=\frac12\begin{pmatrix}\color{orange}{\dfrac{1-x'}{1-x}}&amp;\dfrac{1-x}{x}\\[2mm]\color{orange}{\dfrac{x'}{1-x}}&amp;1\end{pmatrix}\]<div class="r">Hanya \(x'\) di kolom 1 (oranye) yang berbeda dari \(B(x,x)\). Semua \(x\) lainnya milik residen.</div></div>
+    <div class="b verb" data-p="121" data-s="lam">Mutan bisa menginvasi jika \(\lambda(x',x)&gt;1\) untuk nilai eigen utama \(\lambda(x',x)\) dari \(B(x',x)\).</div>
+    <div class="b log" data-s="lam">Ini langkah (3) dari resep: residen diam (\(\lambda=1\)), dan kita bertanya apakah subpopulasi mutan tumbuh (\(\lambda&gt;1\)) atau punah (\(\lambda&lt;1\)). Selama mutan langka, lingkungannya (\(b,q\)) ditentukan oleh residen, sehingga dinamikanya <b>linear</b>: cukup satu matriks.</div>
+    <div class="b coba" data-s="col1">Tulis \(B(x',x)\) untuk residen \(x=0.5\) dan mutan \(x'=0.8\).<details class="jaw"><summary>lihat jawaban</summary>\(\frac12\begin{pmatrix}0.2/0.5&amp;1\\0.8/0.5&amp;1\end{pmatrix}=\begin{pmatrix}0.2&amp;0.5\\0.8&amp;0.5\end{pmatrix}\). Trace 0.7, det \(0.1-0.4=-0.3\): \(\lambda^2-0.7\lambda-0.3=0\Rightarrow\lambda=1\). Netral!</details></div>
+    <div class="b ints">Mutan langka = matriks \(B(x',x)\) yang sama dengan residen kecuali kolom betina. Pertanyaannya: apakah nilai eigen utamanya lebih dari 1?</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 9 ======================= -->
+<section class="scr" id="e9" data-part="② Nilai reproduktif" data-t="λ > 1 ⇔ V > 1">
+  <span class="ref"><b>② "perhitungan langsung"</b> · hlm. 121 · <span class="tag t-me"></span> artikel hanya menulis hasilnya; ini langkah-langkahnya</span>
+  <h2>Kapan \(\lambda(x',x)&gt;1\)? Satu trik: lihat \(p(1)\)</h2>
+  <div class="wrap"><div class="read">
+    <div class="b sym" data-s="p">Supaya ringkas, tulis \(B(x',x)=\begin{pmatrix}a&amp;c\\d&amp;\frac12\end{pmatrix}\) dengan \[a=\frac{1-x'}{2(1-x)},\quad c=\frac{1-x}{2x},\quad d=\frac{x'}{2(1-x)}.\]</div>
+    <div class="b m" data-s="p">\[p(\lambda)=\lambda^2-\left(a+\tfrac12\right)\lambda+\left(\tfrac a2-cd\right)\]<div class="r">Persamaan karakteristik 2×2 dari layar 6: trace \(=a+\frac12\), determinan \(=\frac a2-cd\). Nilai eigen = akar-akar \(p(\lambda)=0\).</div></div>
+    <div class="b log" data-s="p">Trik: \(p\) adalah parabola yang terbuka ke atas. Jika \(p(1)&lt;0\), titik \(\lambda=1\) berada <b>di antara</b> dua akar, jadi akar terbesar \(&gt;1\). Kita tidak perlu menghitung akarnya sama sekali, cukup tanda \(p(1)\).</div>
+    <div class="b m" data-s="p">\[p(1)=1-a-\tfrac12+\tfrac a2-cd=\tfrac12-\tfrac a2-cd=\tfrac12\left(1-a-2cd\right)\]<div class="r">Masukkan \(\lambda=1\), lalu keluarkan faktor \(\frac12\).</div></div>
+    <div class="b m" data-s="p">\[2cd=2\cdot\frac{1-x}{2x}\cdot\frac{x'}{2(1-x)}=\frac{x'}{2x}\]<div class="r">\((1-x)\) di atas dan bawah saling coret.</div></div>
+    <div class="b m" data-s="p">\[a+2cd=\frac12\frac{1-x'}{1-x}+\frac12\frac{x'}{x}\equiv V(x',x)\ \Rightarrow\ p(1)=\tfrac12\bigl(1-V(x',x)\bigr)\]<div class="r">Isi kurungnya diberi nama \(V(x',x)\). Ini fungsi payoff yang nanti disebut artikel (layar 13).</div></div>
+    <div class="b m" data-s="p">\[\lambda(x',x)&gt;1\iff p(1)&lt;0\iff V(x',x)&gt;1\]<div class="r">Arah sebaliknya juga benar: karena \(V\ge a\), jika \(V&lt;1\) maka \(a&lt;1\), puncak parabola di \(\frac{a+1/2}{2}&lt;1\), sehingga kedua akar \(&lt;1\).</div></div>
+    <div class="b cth" data-n="x = 0.3, x′ = 0.45" data-s="p">\(V=\frac12\cdot\frac{0.55}{0.7}+\frac12\cdot\frac{0.45}{0.3}=0.393+0.75=1.143&gt;1\), jadi \(p(1)=-0.071&lt;0\) dan \(\lambda=1.061&gt;1\): mutan menginvasi. Geser di kanan untuk melihat parabolanya.</div>
+    <div class="b kait" data-s="p"><ul><li>Nilai eigen 2×2 dan persamaan karakteristik: <a class="pr" href="../Math/index.html#15">primer §15</a>.</li><li>Pertidaksamaan dan tanda: <a class="pr" href="../Math/index.html#1">primer §1</a>.</li></ul></div>
+    <div class="b coba" data-s="p">Hitung \(V\) untuk \(x=0.6\), \(x'=0.5\). Apakah mutan menginvasi?<details class="jaw"><summary>lihat jawaban</summary>\(V=\frac12\cdot\frac{0.5}{0.4}+\frac12\cdot\frac{0.5}{0.6}=0.625+0.417=1.042&gt;1\). Ya: saat jantan terlalu banyak, mutan dengan lebih sedikit anak jantan menang.</details></div>
+    <div class="b ints">Pertanyaan sulit "apakah \(\lambda&gt;1\)?" berubah menjadi pertanyaan mudah "apakah \(V(x',x)&gt;1\)?".</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 10 ======================= -->
+<section class="scr" id="e10" data-part="② Nilai reproduktif" data-t="Hasilnya: x = 0.5 (dan salah cetak)">
+  <span class="ref"><b>② hasil</b> · hlm. 121</span>
+  <h2>Mutan menginvasi ⇔ \((x'-x)(1-2x)&gt;0\), jadi ekuilibriumnya \(x=0.5\)</h2>
+  <div class="wrap"><div class="read">
+    <div class="b m" data-s="inv">\[V-1=\tfrac12\Bigl(\frac{1-x'}{1-x}-1\Bigr)+\tfrac12\Bigl(\frac{x'}{x}-1\Bigr)\]<div class="r">Tulis \(1=\frac12+\frac12\) dan kurangi satu setengah dari tiap suku.</div></div>
+    <div class="b m" data-s="inv">\[=\tfrac12\,\frac{x-x'}{1-x}+\tfrac12\,\frac{x'-x}{x}\]<div class="r">\(\frac{1-x'}{1-x}-\frac{1-x}{1-x}=\frac{x-x'}{1-x}\); \(\frac{x'}{x}-\frac xx=\frac{x'-x}{x}\).</div></div>
+    <div class="b m" data-s="inv">\[=\tfrac12(x'-x)\Bigl(\frac1x-\frac1{1-x}\Bigr)=\tfrac12\,(x'-x)\,\frac{1-2x}{x(1-x)}\]<div class="r">Keluarkan \((x'-x)\) (suku pertama: \(x-x'=-(x'-x)\)). Lalu \(\frac1x-\frac1{1-x}=\frac{(1-x)-x}{x(1-x)}\).</div></div>
+    <div class="b m" data-s="inv">\[\text{mutan menginvasi}\iff(x'-x)(1-2x)&gt;0\]<div class="r">\(\frac{1}{2x(1-x)}\) selalu positif untuk \(0&lt;x&lt;1\), jadi tanda \(V-1\) hanya ditentukan oleh dua faktor ini.</div></div>
+    <div class="b log" data-s="inv">Baca tandanya:<ul><li>\(x&lt;0.5\) (jantan terlalu sedikit): \(1-2x&gt;0\), jadi perlu \(x'&gt;x\): mutan yang membuat <b>lebih banyak jantan</b> menang.</li><li>\(x&gt;0.5\) (jantan terlalu banyak): \(1-2x&lt;0\), jadi perlu \(x'&lt;x\): mutan dengan <b>lebih sedikit jantan</b> menang.</li><li>\(x=0.5\): \(1-2x=0\), jadi tak ada mutan yang bisa menginvasi.</li></ul></div>
+    <div class="b verb" data-p="121" data-s="evo">Perhitungan langsung nilai eigen utama menunjukkan bahwa mutan dengan \(x'&gt;x\) bisa menginvasi jika \(x&lt;0.5\), dan mutan dengan \(x'&lt;x\) bisa menginvasi jika \(x'&gt;0.5\) [sic], sehingga menghasilkan ekuilibrium evolusi di \(x=0.5\).</div>
+    <div class="b salah" data-s="pip">Buku menulis "jika \(x'&gt;0.5\)". Aljabar di atas memberi "jika <b>\(x&gt;0.5\)</b>" (residen, bukan mutan). Contoh pembuktian: \(x=0.7\), \(x'=0.4\): \((x'-x)(1-2x)=(-0.3)(-0.4)=0.12&gt;0\), jadi mutan menginvasi padahal \(x'&lt;0.5\). Di peta kanan, sel merah adalah kasus yang terlewat oleh kalimat buku.</div>
+    <div class="b me" data-s="evo">Satu detail halus: tepat di \(x=0.5\), \(V(x',0.5)=(1-x')+x'=1\) untuk <b>semua</b> \(x'\). Mutan bersifat <b>netral</b> (\(\lambda=1\)), bukan kalah. Mengapa 0.5 tetap disebut ekuilibrium? Karena begitu populasi bergeser sedikit dari 0.5, mutan yang mendorong kembali ke 0.5 yang menang (tombol "evolusi" di kanan). Titik seperti ini disebut <b>stabil konvergen</b>.</div>
+    <div class="b coba" data-s="inv">Residen \(x=0.45\). Mutan mana yang menginvasi: \(x'=0.40\) atau \(x'=0.50\)?<details class="jaw"><summary>lihat jawaban</summary>\(1-2x=0.1&gt;0\), jadi perlu \(x'&gt;0.45\): hanya \(x'=0.50\).</details></div>
+    <div class="b ints">Mutan selalu menang jika mendorong rasio kelamin ke arah 0.5. Jadi evolusi berhenti di 0.5: argumen Düsing, sekarang dengan matriks.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 11 ======================= -->
+<section class="scr" id="e11" data-part="② Nilai reproduktif" data-t="Nilai reproduktif v">
+  <span class="ref"><b>② paragraf 3</b> · hlm. 121</span>
+  <h2>Nilai reproduktif: berapa "berharga" satu individu tiap kelas</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="121" data-s="v">Nilai reproduktif keadaan \(i\) didefinisikan sebagai komponen ke-\(i\) dari <b>vektor eigen kiri</b> utama \(v\) dari matriks stasioner \(A=B(x,x)\); artinya \(v\) adalah vektor eigen utama dari <b>transpose</b> \(A\). Mudahnya, \(v\) dinormalkan sehingga hasil kali skalar \(v\cdot w=1\). Untuk soal rasio kelamin: \(v=\frac12\bigl(\frac1{1-x},\ \frac1x\bigr)\).</div>
+    <div class="b kon" data-s="v"><b>Vektor eigen kiri</b>: \(v\) di sebelah <b>kiri</b> matriks, \(v\,A=\lambda v\). Sama saja dengan vektor eigen biasa dari \(A^\top\) (baris ↔ kolom ditukar). Nilai eigennya sama; vektornya berbeda.</div>
+    <div class="b log" data-s="v">Bedanya arti: \(w\) (kanan) menjawab "<b>berapa banyak</b> tiap kelas dalam jangka panjang?". \(v\) (kiri) menjawab "<b>seberapa berharga</b> satu individu tiap kelas untuk masa depan?". \(w\) melihat ke depan dari kolom ("dari"), \(v\) menjumlah sepanjang baris ("ke") ke belakang.</div>
+    <div class="b m" data-s="chk">\[(vB)_1=v_f\cdot\tfrac12+v_m\cdot\tfrac12\tfrac{x}{1-x}=\tfrac{1}{4(1-x)}+\tfrac{1}{4(1-x)}=\tfrac{1}{2(1-x)}=v_f\ ✓\]<div class="r">Vektor baris × kolom 1 dari \(B(x,x)\). \(v_m\cdot\frac{x}{2(1-x)}=\frac1{2x}\cdot\frac{x}{2(1-x)}\).</div></div>
+    <div class="b m" data-s="chk">\[(vB)_2=v_f\cdot\tfrac12\tfrac{1-x}{x}+v_m\cdot\tfrac12=\tfrac1{4x}+\tfrac1{4x}=\tfrac1{2x}=v_m\ ✓\]<div class="r">× kolom 2. Jadi \(vB=v\) dengan \(\lambda=1\).</div></div>
+    <div class="b m" data-s="chk">\[v\cdot w=\tfrac12\tfrac{1}{1-x}(1-x)+\tfrac12\tfrac1x\,x=\tfrac12+\tfrac12=1\ ✓\]<div class="r">Normalisasi yang diminta artikel.</div></div>
+    <div class="b verb" data-p="121" data-s="v">Nilai reproduktif keadaan \(i\) bisa ditafsirkan sebanding dengan <b>sumbangan genetik harapan ke generasi mendatang</b> dari seekor individu dalam keadaan \(i\).</div>
+    <div class="b cth" data-n="x = 0.3" data-s="v">\(v_f=\frac{0.5}{0.7}=0.714\), \(v_m=\frac{0.5}{0.3}=1.667\). Jantan langka, jadi seekor jantan bernilai 2.33× seekor betina, sama dengan \(q\). Geser \(x\) di kanan.</div>
+    <div class="b log" data-s="v">Ini versi presisi dari argumen Düsing: jenis kelamin yang langka punya nilai reproduktif lebih tinggi. Di \(x=0.5\): \(v_f=v_m=1\), keduanya sama berharga.</div>
+    <div class="b coba" data-s="v">Untuk \(x=0.8\), hitung \(v_f\), \(v_m\). Mana yang lebih berharga?<details class="jaw"><summary>lihat jawaban</summary>\(v_f=0.5/0.2=2.5\), \(v_m=0.5/0.8=0.625\). Betina (yang langka) 4× lebih berharga.</details></div>
+    <div class="b ints">\(v\) = nilai masa depan satu individu per kelas. Kelas yang langka bernilai lebih tinggi.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 12 ======================= -->
+<section class="scr" id="e12" data-part="② Nilai reproduktif" data-t="V(x′, x): seolah induk memaksimalkan">
+  <span class="ref"><b>② paragraf 3 (lanjutan)</b> · hlm. 121</span>
+  <h2>Dari \(\lambda\) ke "fungsi payoff" \(V(x',x)\)</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="121" data-s="d">Vektor \(v\) dan \(w\) bisa dipakai untuk menyelidiki bagaimana nilai eigen utama bergantung pada \(x'\) di dekat \(x'=x\). Mudah ditunjukkan bahwa \[\frac{\partial\lambda(x',x)}{\partial x'}=\frac{\partial\bigl(v\,B(x',x)\,w\bigr)}{\partial x'}\quad\text{di } x'=x\] (misalnya Caswell, 2001), dan hasil ini bisa dipakai untuk menemukan ekuilibrium evolusi.</div>
+    <div class="b kon" data-s="d">Ini rumus kepekaan nilai eigen (<a class="pr" href="../Math/index.html#16">primer §16</a>): \(\partial\lambda=\frac{v\,(\partial B)\,w}{v\cdot w}\). Karena \(v\cdot w=1\), penyebutnya hilang. Artinya: <b>untuk mutasi kecil, cukup lihat \(v\,B\,w\)</b>, tidak perlu menghitung nilai eigen.</div>
+    <div class="b verb" data-p="121" data-s="d">Jika mutasi hanya berpengaruh pada satu keadaan, seperti betina di contoh kita, ada penyederhanaan lebih lanjut: hanya satu kolom \(B(x',x)\) yang bergantung pada \(x'\).</div>
+    <div class="b m" data-s="d">\[v\,B\,w=\underbrace{(v\cdot\text{kolom}_1)}_{\text{bergantung } x'}\,w_f+\underbrace{(v\cdot\text{kolom}_2)}_{\text{tetap}}\,w_m\]<div class="r">\(Bw=\text{kolom}_1 w_f+\text{kolom}_2 w_m\) (matriks × vektor = kombinasi kolom), lalu kalikan dengan \(v\).</div></div>
+    <div class="b m" data-s="d">\[v\cdot\text{kolom}_1=\tfrac{1}{2(1-x)}\cdot\tfrac{1-x'}{2(1-x)}+\tfrac1{2x}\cdot\tfrac{x'}{2(1-x)}=\frac{V(x',x)}{2(1-x)}\]<div class="r">Keluarkan \(\frac1{2(1-x)}\): sisanya \(\frac12\frac{1-x'}{1-x}+\frac12\frac{x'}{x}=V\).</div></div>
+    <div class="b m" data-s="d">\[v\,B\,w=\frac{V}{2(1-x)}\cdot(1-x)+\tfrac1{2x}\cdot x=\tfrac12V(x',x)+\tfrac12\]<div class="r">\(w_f=1-x\); kolom 2 memberi \(v\cdot\text{kolom}_2=\frac1{2x}\) dan \(w_m=x\). Cek: di \(x'=x\), \(V=1\), jadi \(vBw=1=\lambda\) ✓.</div></div>
+    <div class="b m" data-s="d">\[\frac{\partial\lambda}{\partial x'}\Big|_{x'=x}=\frac12\,\frac{\partial V}{\partial x'}\]<div class="r">Konstanta \(\frac12\) hilang saat diturunkan. Jadi arah seleksi = arah naiknya \(V\).</div></div>
+    <div class="b verb" data-p="121" data-s="V">Maka perubahan evolusi lewat langkah mutasi kecil bisa digambarkan <b>seolah-olah betina diseleksi untuk memaksimalkan nilai reproduktif harapan per anak</b>, yaitu \[V(x',x)=\tfrac12\,\frac{1-x'}{1-x}+\tfrac12\,\frac{x'}{x}.\]</div>
+    <div class="b log" data-s="V">Baca \(V\) sebagai nilai harapan (<a class="pr" href="../Math/index.html#10">primer §10</a>): dengan peluang \(1-x'\) anaknya betina, bernilai \(v_f=\frac{1}{2(1-x)}\); dengan peluang \(x'\) anaknya jantan, bernilai \(v_m=\frac1{2x}\). \(V=(1-x')v_f+x'v_m\). Jadi <b>nilai reproduktif = "utilitas" tiap jenis anak</b>, dan induk memaksimalkan utilitas harapan.</div>
+    <div class="b m" data-s="V">\[\frac{\partial V}{\partial x'}=\tfrac12\Bigl(\frac1x-\frac1{1-x}\Bigr)=\frac{1-2x}{2x(1-x)}\]<div class="r">\(V\) linear dalam \(x'\): turunannya konstanta. Positif jika \(x&lt;0.5\) (lebih banyak jantan lebih baik), negatif jika \(x&gt;0.5\), nol tepat di \(x=0.5\).</div></div>
+    <div class="b verb" data-p="121" data-s="V">Fungsi payoff berbentuk ini diperkenalkan Shaw dan Mohler (1953), mungkin argumen teori permainan pertama yang dikerjakan lengkap di biologi. Analisis fungsi payoff seperti ini <b>sama dengan</b> analisis invasi mutan dalam populasi stasioner.</div>
+    <div class="b kait" data-s="V"><ul><li>\(V\) linear dalam \(x'\), persis seperti payoff strategi campuran. Di ekuilibrium \(x=0.5\), induk <b>indiferen</b> antara anak jantan dan betina: aturan indiferen Nash campuran (Tadelis §6.2).</li><li>Nilai harapan dari strategi campuran: Tadelis §6.1.4.</li><li>Turunan matriks dan \(\partial\lambda\): <a class="pr" href="../Math/index.html#16">primer §16</a>.</li></ul></div>
+    <div class="b coba" data-s="V">Untuk \(x=0.25\): berapa nilai \(V\) jika semua anak betina (\(x'=0\)) dan jika semua anak jantan (\(x'=1\))?<details class="jaw"><summary>lihat jawaban</summary>\(V(0,0.25)=\frac12\cdot\frac1{0.75}=0.667\); \(V(1,0.25)=\frac12\cdot\frac1{0.25}=2\). Semua jantan jauh lebih baik.</details></div>
+    <div class="b ints">Untuk mutasi kecil, evolusi bertindak seolah induk memaksimalkan \(V\) = nilai reproduktif harapan anaknya. Nilai reproduktif berperan seperti utilitas.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 13 ======================= -->
+<section class="scr" id="e13" data-part="② Nilai reproduktif" data-t="Makna, batas, dan dinamika eksplisit">
+  <span class="ref"><b>② paragraf 4</b> · hlm. 121</span>
+  <h2>Nilai reproduktif ≈ utilitas, tapi hanya di dunia yang stabil</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="121" data-s="stab">Konsep nilai reproduktif diperkenalkan Fisher (1930) dan berperan penting dalam teori rasio kelamin (Charnov, 1982; Pen dan Weissing, 2002) serta teori evolusi umumnya. Konsep ini berguna untuk menyatakan payoff dalam permainan di populasi dengan <b>lingkungan stasioner</b>. Nilai reproduktif bisa dipandang sebagai <b>representasi Darwinian dari konsep utilitas dalam ekonomi</b>.</div>
+    <div class="b kait" data-s="stab"><ul><li>Utilitas sebagai payoff: Tadelis Bab 1 (§1.1.2, fungsi payoff).</li></ul></div>
+    <div class="b verb" data-p="121" data-s="cyc">Untuk populasi yang terkena <b>fluktuasi lingkungan besar</b>, atau yang dinamikanya punya <b>siklus batas atau atraktor kacau</b>, konsep serupa nilai reproduktif terbukti kurang berguna. Dalam situasi itu dibutuhkan pendekatan lebih umum: memodelkan langsung dinamika evolusi populasi pemain strategi.</div>
+    <div class="b log" data-s="cyc">Mengapa gagal? \(v\) dan \(w\) dihitung dari <b>satu</b> matriks \(B(x,x)\) milik populasi yang <b>diam</b>. Jika populasi naik-turun (siklus) atau tak pernah berulang (kacau), tidak ada satu matriks yang tetap, jadi tidak ada satu \(v\) yang bisa dipakai sebagai "harga" tiap kelas. Klik tiga tombol di kanan.</div>
+    <div class="b me" data-s="cyc">Model mainan di kanan: \(N_{t+1}=rN_t(1-N_t)\) (peta logistik). \(r=2.8\): menetap di satu titik. \(r=3.2\): melompat di antara dua nilai (siklus). \(r=3.9\): kacau. Bentuk ini tidak dibahas di artikel; saya pakai hanya untuk menunjukkan arti tiga kata itu.</div>
+    <div class="b verb" data-p="121" data-s="ad">Ada beberapa pendekatan berpengaruh untuk dinamika evolusi di biologi (Nowak dan Sigmund, 2004), mulai dari <b>replicator dynamics</b> dan <b>adaptive dynamics</b> (Metz dkk.; Hofbauer dan Sigmund, 1998) sampai gaya tradisional <b>genetika populasi</b> dan <b>genetika kuantitatif</b> (Rice, 2004). Pendekatan-pendekatan ini berbeda asumsi tentang genetika dan laju serta sebaran mutasi. Belakangan, penekanan pada perlakuan dinamis yang eksplisit makin besar.</div>
+    <div class="b me" data-s="ad"><b>Replicator dynamics</b>: porsi strategi tumbuh sebanding dengan selisih payoff-nya dari rata-rata, \(\dot p_i=p_i\,(u_i-\bar u)\). <b>Adaptive dynamics</b>: sifat \(x\) bergeser sedikit demi sedikit ke arah kemiringan fitness mutan, \(\dot x=k\,\frac{\partial\lambda}{\partial x'}\big|_{x'=x}\). Itu persis turunan dari layar sebelumnya!</div>
+    <div class="b m" data-s="ad">\[\dot x=k\cdot\tfrac12\cdot\frac{1-2x}{2x(1-x)}\]<div class="r">Adaptive dynamics untuk rasio kelamin. Positif di bawah 0.5, negatif di atas: \(x\) selalu bergerak ke 0.5 (kurva di kanan).</div></div>
+    <div class="b kait" data-s="ad"><ul><li>Replicator dynamics: entri <i>deterministic evolutionary dynamics</i> (Durlauf hlm. 78).</li></ul></div>
+    <div class="b ints">Nilai reproduktif = utilitas Darwinian yang rapi, asalkan populasinya stasioner. Jika tidak, dinamikanya harus dimodelkan langsung.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 14 ======================= -->
+<section class="scr" id="e14" data-part="③ Strategi campuran" data-t="Adakah strategi campuran di alam?">
+  <span class="ref"><b>③ Adakah strategi campuran di alam?</b> · hlm. 122</span>
+  <h2>Populasi campuran: dadu, gen, atau informasi?</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="122" data-s="mix">Ahli biologi bertanya bagaimana individu, sebagai pemain, akhirnya memainkan satu strategi atau yang lain. Untuk strategi riwayat hidup (pilihan antara fenotipe-fenotipe alternatif), populasi berisi campuran fenotipe bisa berasal dari <b>pengacakan pada tingkat individu</b> (strategi campuran), atau dari <b>polimorfisme genetik strategi murni</b> (Maynard Smith, 1982).</div>
+    <div class="b verb" data-p="122" data-s="cond">Kedua kemungkinan ini bisa dibandingkan dengan yang ketiga: individu (atau induknya) memakai <b>informasi tentang dirinya atau lingkungan lokalnya</b> untuk mengambil keputusan riwayat hidup, yang bisa sesuai dengan <b>strategi bersyarat dalam permainan Bayesian</b>. Pertanyaan umumnya berkaitan dengan <b>purifikasi</b> ekuilibrium strategi campuran.</div>
+    <div class="b kon" data-s="mix">Tiga cara menghasilkan populasi dengan, misalnya, 30% jantan kecil:<ul><li><b>Strategi campuran</b>: setiap individu "melempar dadu", jadi jantan kecil dengan peluang 0.3.</li><li><b>Polimorfisme genetik</b>: 30% individu punya gen "kecil", 70% gen "besar"; masing-masing memainkan strategi murni.</li><li><b>Strategi bersyarat</b>: setiap individu melihat keadaannya (misalnya laju tumbuh) dan memilih berdasarkan itu.</li></ul></div>
+    <div class="b log" data-s="mix">Dari luar, ketiganya tampak <b>sama</b>: 30% jantan kecil. Bedanya ada di <i>penyebab</i>: apakah hasilnya acak, diwariskan, atau bergantung pada keadaan? Itu sebabnya ahli biologi harus menyelidiki, bukan cukup menghitung porsi.</div>
+    <div class="b me" data-s="pur"><b>Purifikasi</b> (Harsanyi): ekuilibrium campuran bisa dibaca sebagai populasi pemain yang masing-masing memakai strategi <b>murni</b> berdasarkan informasi pribadi yang sedikit berbeda. Contoh: laju tumbuh \(g\) tersebar rata di \([0,1]\). Aturan "jadi jack jika \(g&gt;0.7\)" menghasilkan tepat 30% jack, tanpa dadu.</div>
+    <div class="b m" data-s="pur">\[\Pr(\text{jack})=\Pr(g&gt;t)=1-t\ \Rightarrow\ t=1-0.3=0.7\]<div class="r">Untuk sebaran seragam, peluang di atas ambang \(t\) = panjang interval \([t,1]\) (<a class="pr" href="../Math/index.html#12">primer §12</a>, CDF).</div></div>
+    <div class="b verb" data-p="122" data-s="cond">Pertanyaan ini diajukan misalnya untuk <b>strategi reproduksi alternatif</b>: jantan <b>jack</b> dan <b>hooknose</b> pada salmon coho (Gross, 1985), atau jantan bersayap dan tak bersayap pada tawon ara (Hamilton, 1979). Karena banyak faktor yang memengaruhi keberhasilan tiap alternatif bisa diketahui individu yang sedang tumbuh (misalnya laju tumbuh juvenil, dan karena itu ukuran dewasanya), kita bisa menduga strategi bersyarat yang akan berevolusi. Dugaan ini cocok dengan pengamatan bahwa penentuan bersyarat itu <b>umum</b> (Gross, 1996).</div>
+    <div class="b sym" data-s="cond"><b>Jack</b>: jantan salmon kecil yang matang lebih cepat dan menyelinap untuk membuahi. <b>Hooknose</b>: jantan besar berrahang bengkok yang bertarung untuk betina.</div>
+    <div class="b verb" data-p="122" data-s="gen">Ada juga contoh penentuan genetik (Shuster dan Wade, 2003), tapi agak mengejutkan, <b>belum ada kasus strategi campuran semacam ini yang terkonfirmasi secara empiris</b>. Mungkin sulit bagi evolusi untuk membangun alat pengacak yang berfungsi baik, sehingga polimorfisme genetik menjadi hasil yang lebih mudah dicapai.</div>
+    <div class="b kait" data-s="gen"><ul><li>Strategi campuran: Tadelis §6.1 (hlm. 102). Permainan Bayesian: Tadelis Bab 12.</li><li>Entri Durlauf: <i>mixed strategy equilibrium</i> (hlm. 235), <i>purification</i> (hlm. 279).</li></ul></div>
+    <div class="b coba" data-s="pur">Laju tumbuh seragam di \([0,1]\). Ambang berapa yang menghasilkan 20% jack?<details class="jaw"><summary>lihat jawaban</summary>\(1-t=0.2\Rightarrow t=0.8\): jadi jack jika \(g&gt;0.8\).</details></div>
+    <div class="b ints">Campuran di populasi biasanya bukan hasil dadu. Strategi bersyarat paling umum; strategi campuran sejati belum pernah terbukti.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 15 ======================= -->
+<section class="scr" id="e15" data-part="④ Kerja sama" data-t="Kerja sama gen dan seleksi kerabat">
+  <span class="ref"><b>④ Evolusi kerja sama, paragraf 1</b> · hlm. 122–123</span>
+  <h2>Mengapa ribuan gen dalam satu tubuh mau bekerja sama?</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="122" data-s="lev">Di antara berbagai penerapan teori permainan di biologi, evolusi kerja sama adalah <b>yang paling banyak dipelajari</b>. Minat ini didasari keyakinan bahwa kerja sama berperan penting dalam evolusi organisasi biologis, dari struktur kromosom, sel, dan organisme sampai masyarakat hewan.</div>
+    <div class="b verb" data-p="122" data-s="lev">Bentuk ekstrem kerja sama adalah gen-gen dalam satu organisme. Beberapa ribu gen mengoordinasikan aktivitas sel yang terutama melayani kesejahteraan organismenya.</div>
+    <div class="b verb" data-p="122" data-s="ham"><b>Seleksi kerabat</b> (Hamilton, 1964), yang memprediksi bahwa agen punya kepentingan evolusi untuk membantu kerabat genetiknya, <b>tidak bisa</b> menjadi penjelasan utama kerja sama ini, karena gen-gen yang berbeda dalam satu organisme biasanya tidak berkerabat dekat secara keturunan (kecuali satu gen di satu sel dengan salinannya di sel lain).</div>
+    <div class="b me" data-s="ham"><b>Aturan Hamilton</b> (tidak ditulis di artikel): bantu kerabat jika \[r\,B&gt;C\] \(r\) = kekerabatan (peluang kerabat membawa salinan gen yang sama: saudara kandung ½, sepupu ⅛), \(B\) = manfaat bagi penerima, \(C\) = biaya bagi penolong.</div>
+    <div class="b m" data-s="ham">\[\text{saudara kandung: } \tfrac12B&gt;C\iff B&gt;2C\]<div class="r">Bantu saudara jika manfaatnya lebih dari dua kali biayanya. Geser \(r\), \(B\), \(C\) di kanan.</div></div>
+    <div class="b log" data-s="ham">Mengapa tidak berlaku untuk gen dalam satu tubuh? Gen A (warna mata) dan gen B (enzim pencernaan) adalah gen <b>yang berbeda</b>: bukan salinan satu sama lain, jadi "kekerabatan"-nya bukan alasan mereka bekerja sama.</div>
+    <div class="b verb" data-p="122–123" data-s="lev">Yang menyatukan bagian-bagian organisme menjadi satu kepentingan bersama adalah <b>pembagian kerja</b>: cukup kuat sehingga secara evolusi tidak menguntungkan bagi satu gen pun untuk meninggalkan perannya demi keuntungannya sendiri. Tentu ada pengecualian, berupa <b>elemen genetik egois</b>, tapi itu minoritas (Burt dan Trivers, 2006).</div>
+    <div class="b log" data-s="lev">Semua gen dalam tubuh hanya bisa diwariskan lewat tubuh yang sama (sperma/sel telur yang sama). Jadi nasib mereka terikat: gen yang "curang" merusak tubuh dan merusak peluangnya sendiri. Kepentingan bersama ini membuat kerja sama stabil.</div>
+    <div class="b coba" data-s="ham">Membantu sepupu (\(r=\frac18\)) dengan biaya \(C=1\). Manfaat minimal berapa?<details class="jaw"><summary>lihat jawaban</summary>\(\frac18B&gt;1\Rightarrow B&gt;8\).</details></div>
+    <div class="b ints">Kerja sama gen dalam tubuh dijelaskan oleh pembagian kerja dan nasib bersama, bukan oleh kekerabatan.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 16 ======================= -->
+<section class="scr" id="e16" data-part="④ Kerja sama" data-t="Prisoner's Dilemma dan tit for tat">
+  <span class="ref"><b>④ paragraf 2</b> · hlm. 123</span>
+  <h2>Timbal balik langsung: tit for tat</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="123" data-s="pd">Trivers (1971) dan Axelrod dan Hamilton (1981) mempromosikan ide bahwa banyak ciri interaksi antarorganisme bisa dijelaskan oleh <b>memberi dan menerima secara timbal balik langsung</b>. Khususnya, strategi <b>tit for tat</b> (Axelrod dan Hamilton, 1981) untuk <b>Prisoner's Dilemma berulang</b> dianggap mewakili mekanisme umum timbal balik dan mendapat banyak perhatian ahli biologi.</div>
+    <div class="b kon" data-s="pd"><b>Prisoner's Dilemma</b> (PD): dua pemain, masing-masing Kerja sama (C) atau Khianati (D). Payoff \(T&gt;R&gt;P&gt;S\): <b>T</b>emptation (aku D, kamu C), <b>R</b>eward (CC), <b>P</b>unishment (DD), <b>S</b>ucker (aku C, kamu D). Angka standar: \(T=5,R=3,P=1,S=0\).</div>
+    <div class="b log" data-s="pd">Sekali main: apa pun yang dilakukan lawan, D lebih baik (5 &gt; 3 dan 1 &gt; 0). D <b>dominan ketat</b>, jadi hasilnya (D, D) = 1 masing-masing, padahal (C, C) = 3 lebih baik untuk keduanya. Itulah dilemanya.</div>
+    <div class="b kon" data-s="d"><b>Tit for tat (TFT)</b>: kerja sama di ronde pertama, lalu <b>tiru langkah lawan di ronde sebelumnya</b>. Baik (tak pernah memulai khianat), membalas, dan pemaaf.</div>
+    <div class="b me" data-s="d">Apakah TFT tahan terhadap mutan ALLD (selalu D)? Misalkan setelah tiap ronde ada ronde lagi dengan peluang \(\delta\).</div>
+    <div class="b m" data-s="d">\[1+\delta+\delta^2+\dots=\frac1{1-\delta}\]<div class="r">Deret geometri: jumlah harapan ronde. (Misalkan \(S=1+\delta+\delta^2+\dots\); maka \(S-\delta S=1\).)</div></div>
+    <div class="b m" data-s="d">\[u(\text{TFT},\text{TFT})=\frac{R}{1-\delta},\qquad u(\text{ALLD},\text{TFT})=T+\frac{\delta P}{1-\delta}\]<div class="r">TFT vs TFT: R di setiap ronde. ALLD vs TFT: T di ronde 1, lalu TFT membalas, jadi P selamanya: \(\delta P+\delta^2P+\dots=\frac{\delta P}{1-\delta}\).</div></div>
+    <div class="b m" data-s="d">\[\frac{R}{1-\delta}\ge T+\frac{\delta P}{1-\delta}\iff R\ge T(1-\delta)+\delta P\iff \delta\ge\frac{T-R}{T-P}\]<div class="r">Kalikan dengan \(1-\delta&gt;0\), pindahkan suku \(\delta\) ke satu sisi. Angka standar: \(\delta\ge\frac{5-3}{5-1}=0.5\).</div></div>
+    <div class="b log" data-s="d">Jika interaksi cukup sering berulang (\(\delta\ge0.5\)), pengkhianat tidak bisa menyusup ke populasi TFT. Itulah daya tarik teorinya.</div>
+    <div class="b kait" data-s="d"><ul><li>PD dan dominasi ketat: Tadelis §3.1.1, §4.1.1–4.1.2. Permainan berulang: Tadelis Bab 10; Durlauf <i>repeated games</i> (hlm. 286).</li><li>Deret geometri belum ada di primer; langkah di atas sudah memuat buktinya.</li></ul></div>
+    <div class="b coba" data-s="d">Dengan \(T=4,R=3,P=1\), berapa \(\delta\) minimum agar TFT tahan terhadap ALLD?<details class="jaw"><summary>lihat jawaban</summary>\(\delta\ge\frac{4-3}{4-1}=\frac13\).</details></div>
+    <div class="b ints">Dalam teori, TFT membuat kerja sama stabil jika interaksi cukup sering berulang.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 17 ======================= -->
+<section class="scr" id="e17" data-part="④ Kerja sama" data-t="Apa kata bukti">
+  <span class="ref"><b>④ paragraf 2 (lanjutan)</b> · hlm. 123</span>
+  <h2>Teorinya indah, buktinya lemah</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="123" data-s="ev">Secara keseluruhan, bentuk timbal balik langsung ini <b>kemudian gagal didukung pengamatan empiris</b>. Ada dua alasan yang diajukan (Hammerstein, 2003).</div>
+    <div class="b verb" data-p="123" data-s="r1">Pertama, <b>struktur interaksi biologis nyata berbeda</b> dalam hal penting dari asumsi teoretis permainan berulang.</div>
+    <div class="b me" data-s="r1">Misalnya: hewan jarang bertemu pasangan yang sama berulang kali dengan pilihan yang persis sama setiap ronde; payoff berubah; pilihan bisa berganti pasangan.</div>
+    <div class="b verb" data-p="123" data-s="r2">Kedua, strategi yang diajukan, seperti tit for tat, <b>kecil kemungkinannya dicapai</b> oleh perubahan evolusi pada organisme nyata, karena sesuai dengan mekanisme perilaku yang tidak mungkin.</div>
+    <div class="b me" data-s="r2">TFT butuh mengenali individu, mengingat langkah terakhirnya, dan membalas dengan tepat. Mekanisme seperti itu mahal dan jarang ada pada hewan.</div>
+    <div class="b verb" data-p="123" data-s="ok">Sebaliknya, pengaruh kekerabatan genetik lewat <b>seleksi kerabat</b> dan adanya <b>manfaat fitness langsung</b> bagi individu yang bekerja sama punya dukungan empiris yang relatif kuat. <b>Pembagian kerja</b> dan keuntungan langsung dari <b>pertukaran manfaat</b> antaragen kemungkinan bahan penting untuk menjelaskan kerja sama antarorganisme independen. Ide <b>pasar</b>, tempat pertukaran terjadi, relevan di biologi maupun ekonomi (Noë dan Hammerstein, 1994).</div>
+    <div class="b log" data-s="ok">Pesannya: kerja sama di alam lebih sering dijelaskan oleh "aku dapat untung langsung" atau "kamu kerabatku" daripada "aku membalas kebaikanmu kemarin". Pasar biologis: pasangan bisa dipilih, jadi "harga" kerja sama ditentukan penawaran dan permintaan, sama seperti di ekonomi.</div>
+    <div class="b ints">Timbal balik langsung (TFT) tidak didukung bukti. Seleksi kerabat, manfaat langsung, pembagian kerja, dan pasar biologis yang didukung.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 18 ======================= -->
+<section class="scr" id="e18" data-part="⑤ Sinyal" data-t="Prinsip handicap">
+  <span class="ref"><b>⑤ Evolusi sinyal, paragraf 1</b> · hlm. 123</span>
+  <h2>Sinyal hanya bisa dipercaya jika mahal</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="123" data-s="h">Sinyal ditemukan dalam banyak konteks biologis, misalnya interaksi agresif, interaksi induk–anak, dan pemilihan pasangan. Kini ada kumpulan teori yang cukup matang (Maynard Smith dan Harper, 2003). Salah satu ide paling berpengaruh adalah <b>prinsip handicap</b> Zahavi (1975): sinyal bisa secara andal menunjukkan kualitas tinggi pemberi sinyal <b>hanya jika sinyal itu mahal</b>, sampai tingkat di mana individu berkualitas rendah tidak untung menampilkannya.</div>
+    <div class="b verb" data-p="123" data-s="h">Ide ini bisa dipandang sebagai versi non-matematis teori sinyal Spence (1973; 1974), tapi karena ahli biologi (termasuk Zahavi) tidak tahu karya Spence di ekonomi, prinsip Zahavi tetap kontroversial di biologi sampai <b>Grafen (1991)</b> memberinya justifikasi teori permainan. Peristiwa ini menunjukkan ahli biologi bisa diuntungkan jika lebih sadar akan perkembangan teori di ekonomi.</div>
+    <div class="b me" data-s="m">Model kecil ala Spence (tidak ada di artikel): jantan berkualitas tinggi (H) atau rendah (L). Betina memilih jantan dengan sinyal \(s\); manfaat dipilih \(B\). Biaya sinyal per unit \(c_H\) bagi jantan baik, \(c_L\) bagi jantan buruk, dengan \(c_L&gt;c_H\) (sinyal lebih berat bagi yang lemah).</div>
+    <div class="b m" data-s="m">\[\text{jantan baik untung: } B-c_Hs\ge0\iff s\le\frac B{c_H}\]<div class="r">Tambah \(c_Hs\) ke kedua sisi, bagi dengan \(c_H&gt;0\).</div></div>
+    <div class="b m" data-s="m">\[\text{jantan buruk rugi: } B-c_Ls&lt;0\iff s&gt;\frac B{c_L}\]<div class="r">Langkah yang sama dengan \(c_L\).</div></div>
+    <div class="b m" data-s="m">\[\frac B{c_L}&lt;s\le\frac B{c_H}\]<div class="r">Keduanya sekaligus: sinyal "jujur". Interval ini tidak kosong hanya jika \(c_L&gt;c_H\). Contoh \(B=6,c_H=0.8,c_L=2\): \(3&lt;s\le7.5\).</div></div>
+    <div class="b log" data-s="m">Biaya adalah <b>inti</b> sinyal, bukan efek samping. Jika sinyal murah bagi semua (\(c_L\le c_H\)), jantan buruk juga akan memakainya, dan betina tidak bisa membedakan. Geser \(c_L\) turun sampai \(c_H\) di kanan: pita jujur hilang.</div>
+    <div class="b kait" data-s="m"><ul><li>Spence, pasar kerja: pendidikan sebagai sinyal (Tadelis Bab 16). Durlauf <i>cheap talk</i> (hlm. 38) adalah kebalikannya: sinyal tanpa biaya.</li><li>Pertidaksamaan: <a class="pr" href="../Math/index.html#1">primer §1</a>.</li></ul></div>
+    <div class="b coba" data-s="m">\(B=10\), \(c_H=1\), \(c_L=4\). Rentang sinyal jujur?<details class="jaw"><summary>lihat jawaban</summary>\(10/4=2.5&lt;s\le10\).</details></div>
+    <div class="b ints">Sinyal mahal itu jujur karena hanya yang berkualitas tinggi mampu menanggungnya.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 19 ======================= -->
+<section class="scr" id="e19" data-part="⑤ Sinyal" data-t="Lalat bermata tangkai">
+  <span class="ref"><b>⑤ paragraf 2</b> · hlm. 123–124</span>
+  <h2>Contoh: lalat bermata tangkai</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="123" data-s="fly">Contoh di mana prinsip handicap bisa berlaku adalah pemilihan pasangan oleh betina pada <b>lalat bermata tangkai</b> (David dkk., 2000). Jantan punya tangkai mata panjang yang menambah jarak antarmata, dan kemungkinan menjadi beban dalam kehidupan sehari-hari. Nutrisi yang baik, tetapi juga gen untuk kualitas fenotipe tinggi, membuat jantan menumbuhkan tangkai mata lebih panjang.</div>
+    <div class="b verb" data-p="123" data-s="fly">Betina lebih suka kawin dengan jantan yang matanya berjauhan, dan dengan begitu anak jantannya punya peluang lebih besar menerima gen tangkai mata panjang.</div>
+    <div class="b log" data-s="fly">Rantainya: gen baik + nutrisi baik → tangkai panjang (mahal, jadi jujur) → betina memilih tangkai panjang → anak-anaknya mendapat gen baik. Betina "membaca" kualitas gen lewat sinyal yang tidak bisa dipalsukan.</div>
+    <div class="b verb" data-p="123–124" data-s="var">Pilihan betina akan <b>mengurangi variasi genetik</b> pada jantan. Tetapi jika cukup banyak lokus genetik bisa memengaruhi panjang tangkai mata (karena berpengaruh umum pada kualitas fenotipe jantan), proses seperti <b>mutasi merugikan</b> bisa mempertahankan banyak variasi genetik.</div>
+    <div class="b log" data-s="var">Teka-tekinya: jika betina selalu memilih yang terbaik, semua jantan segera membawa gen terbaik, perbedaan hilang, dan memilih jadi tak ada gunanya. Jawabannya: ribuan gen memengaruhi "kualitas", dan di setiap gen mutasi merugikan terus muncul. Pilihan membuang variasi, mutasi menambahkannya kembali. Keduanya seimbang.</div>
+    <div class="b me" data-s="var">Model mainan saya: variasi \(\sigma^2\) setiap generasi dikurangi sebagian \(k\) oleh pilihan betina dan ditambah \(\mu\) oleh mutasi: \(\sigma^2_{t+1}=(1-k)\sigma^2_t+\mu\).</div>
+    <div class="b m" data-s="var">\[\sigma^{2*}=(1-k)\sigma^{2*}+\mu\ \Rightarrow\ k\,\sigma^{2*}=\mu\ \Rightarrow\ \sigma^{2*}=\frac{\mu}{k}\]<div class="r">Titik tetap (<a class="pr" href="../Math/index.html#14">primer §14</a>): nilai yang tidak berubah lagi. Selama \(\mu&gt;0\), variasi tidak pernah habis.</div></div>
+    <div class="b verb" data-p="124" data-s="var">Dengan cara ini, teori sinyal bisa menjelaskan evolusi <b>ornamen jantan yang rumit</b> bersama dengan preferensi kawin betina terhadap ornamen itu, menunjukkan kekuatan argumen teori permainan untuk meningkatkan pemahaman kita tentang fenomena biologis.</div>
+    <div class="b ints">Tangkai mata panjang = sinyal mahal yang jujur. Mutasi terus-menerus membuat pilihan betina tetap berguna.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 20 ======================= -->
+<section class="scr" id="e20" data-part="⑥ Belajar" data-t="Permainan produser–pemulung">
+  <span class="ref"><b>⑥ Belajar</b> · hlm. 124</span>
+  <h2>Bukan hanya gen: hewan juga belajar</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="124" data-s="ps">Memandang strategi sebagai entitas yang dikodekan gen, dengan ESS sebagai titik akhir perubahan evolusi, bukan satu-satunya perspektif teori permainan yang relevan di biologi. Untuk banyak kategori perilaku, <b>belajar</b> atau proses penyesuaian serupa penting dalam membentuk sebaran strategi di populasi. Misalnya saat mencari makan atau tempat tinggal, hewan bisa menilai keberhasilan relatif berbagai pilihan dan menyesuaikan perilakunya.</div>
+    <div class="b verb" data-p="124" data-s="ps">Contoh yang banyak dipelajari: <b>permainan produser–pemulung</b>, dengan eksperimen pada burung yang mencari makan berkelompok di tanah (Barnard dan Sibley, 1981; Giraldeau dan Caraco, 2000). Permainan dimainkan sekelompok pencari makan dalam beberapa ronde. Tiap ronde seekor individu memilih: <b>produser</b> mencari dan memanfaatkan sumber makanan baru; <b>pemulung</b> memanfaatkan makanan yang ditemukan produser.</div>
+    <div class="b verb" data-p="124" data-s="ps">Permainan ini mengandaikan kedua aktivitas <b>tidak bisa dilakukan bersamaan</b>, yang didukung eksperimen (Coolen, Giraldeau dan Lavoie, 2001). Payoff kedua pilihan, diukur sebagai <b>asupan makanan harapan per ronde</b>, bergantung pada frekuensi pilihan di kelompok. Misalnya memulung paling menguntungkan jika tidak ada yang lain memulung, dan payoff-nya turun jika makin banyak yang memulung.</div>
+    <div class="b sym" data-s="m">Model standar yang tidak dicetak di artikel: \(G\) burung, porsi \(p\) memulung. Setiap produser menemukan satu tempat makan per ronde; penemu makan bagian \(a\) dulu, sisanya \(1-a\) dibagi rata antara penemu dan \(pG\) pemulung.</div>
+    <div class="b m" data-s="m">\[u_P=a+\frac{1-a}{1+pG},\qquad u_S=(1-p)G\cdot\frac{1-a}{1+pG}\]<div class="r">Produser: bagian penemu + satu jatah dari sisa. Pemulung: ikut ke semua \((1-p)G\) penemuan produser, mendapat satu jatah di masing-masing.</div></div>
+    <div class="b m" data-s="m">\[a(1+pG)+(1-a)=(1-p)G(1-a)\]<div class="r">Ekuilibrium: \(u_P=u_S\). Kalikan kedua sisi dengan \(1+pG\).</div></div>
+    <div class="b m" data-s="m">\[1+apG=G-aG-pG+apG\]<div class="r">Jabarkan: kiri \(a+apG+1-a\); kanan \((G-pG)(1-a)\).</div></div>
+    <div class="b m" data-s="m">\[1=G(1-a)-pG\ \Rightarrow\ p^*=1-a-\frac1G\]<div class="r">\(apG\) hilang dari kedua sisi; selesaikan untuk \(p\). Contoh \(a=0.3,G=10\): \(p^*=0.6\).</div></div>
+    <div class="b verb" data-p="124" data-s="m">Dengan merinci model, kita bisa menghitung peluang memulung ekuilibrium di mana payoff memproduksi dan memulung <b>sama</b>. Ekuilibrium ini dipengaruhi parameter seperti waktu cari harapan dan banyaknya makanan di tempat baru.</div>
+    <div class="b log" data-s="m">Kiri \(p^*\): memulung lebih untung, jadi porsi pemulung naik. Kanan \(p^*\): memproduksi lebih untung, jadi porsinya turun. Kelompok tertarik ke \(p^*\) dari kedua arah. Geser \(a\) (bagian penemu): makin besar \(a\), makin sedikit yang memulung.</div>
+    <div class="b kait" data-s="m"><ul><li>Payoff sama di campuran = syarat indiferen ekuilibrium campuran (Tadelis §6.2), dan juga ESS campuran Elang–Merpati di layar 2.</li><li>Menyelesaikan persamaan: <a class="pr" href="../Math/index.html#1">primer §1</a>.</li></ul></div>
+    <div class="b coba" data-s="m">\(a=0.2\), \(G=5\). Berapa \(p^*\)?<details class="jaw"><summary>lihat jawaban</summary>\(1-0.2-0.2=0.6\).</details></div>
+    <div class="b ints">Payoff memulung turun jika makin banyak yang memulung, sehingga ada titik keseimbangan \(p^*\) di mana kedua pilihan sama untungnya.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 21 ======================= -->
+<section class="scr" id="e21" data-part="⑥ Belajar" data-t="Burung pipit menemukannya dalam beberapa hari">
+  <span class="ref"><b>⑥ Belajar (lanjutan)</b> · hlm. 124</span>
+  <h2>Belajar, bukan evolusi, yang membawa ke ekuilibrium</h2>
+  <div class="wrap"><div class="read">
+    <div class="b verb" data-p="124" data-s="sim">Telah diverifikasi secara eksperimen bahwa kelompok <b>burung pipit rempah</b> (spice finch) <b>konvergen ke ekuilibrium seperti itu dalam beberapa hari</b> mencari makan (Mottley dan Giraldeau, 2000; Giraldeau dan Caraco, 2000).</div>
+    <div class="b log" data-s="sim">Beberapa hari terlalu cepat untuk evolusi genetik (butuh banyak generasi). Jadi yang menyesuaikan diri adalah <b>perilaku</b> tiap burung lewat pengalaman: coba, lihat hasilnya, ulangi yang lebih untung.</div>
+    <div class="b me" data-s="sim">Simulasi di kanan: setiap hari tiap burung membandingkan asupan dua pilihan kemarin dan sedikit bergeser ke pilihan yang lebih untung. Aturan sederhana ini sudah cukup untuk membawa kelompok ke \(p^*\). Tekan ▶.</div>
+    <div class="b verb" data-p="124" data-s="sim">Tidak diketahui persis aturan apa yang dipakai individu dalam eksperimen ini untuk mengubah perilakunya, tapi aturan seperti itu kemungkinan berperan penting dalam membentuk perilaku banyak hewan, <b>termasuk manusia</b>. Studi penyesuaian perilaku semacam ini bisa menjadi area tumpang tindih penting antara biologi dan ekonomi.</div>
+    <div class="b kait" data-s="sim"><ul><li>Durlauf: <i>learning and evolution in games: adaptive heuristics</i> (hlm. 178).</li><li>Daftar "See also" di akhir artikel: deterministic evolutionary dynamics; adaptive heuristics; ESS; mixed strategy equilibrium; purification.</li></ul></div>
+    <div class="b ints">Ekuilibrium bisa dicapai lewat belajar dalam hitungan hari, bukan hanya lewat seleksi alam selama banyak generasi.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 22 ======================= -->
+<section class="scr" id="e22" data-part="Penutup" data-t="Seluruh artikel dalam satu halaman">
+  <span class="ref"><b>Ringkasan</b> · hlm. 119–124</span>
+  <h2>Alur logika seluruh artikel</h2>
+  <div class="wrap"><div class="read">
+    <div class="b ints">① <b>Mengapa permainan?</b> Payoff (fitness) bergantung pada populasi, dan populasi bergantung pada strategi. Contoh pertama: rasio kelamin. Jenis kelamin yang langka lebih untung, jadi seimbang di 50 : 50.</div>
+    <div class="b ints">② <b>Matematikanya.</b> \(n(t+1)=An(t)\) → populasi residen diam \(B(x,x)\) → mutan \(B(x',x)\) → menginvasi ⇔ \(\lambda&gt;1\) ⇔ \(V&gt;1\) ⇔ \((x'-x)(1-2x)&gt;0\) → \(x=0.5\). Nilai reproduktif \(v\) mengubah ini menjadi "induk memaksimalkan \(V\)": nilai reproduktif = utilitas Darwinian (hanya di lingkungan stasioner).</div>
+    <div class="b ints">③ <b>Strategi campuran?</b> Campuran di alam biasanya bersyarat (pakai informasi), kadang genetik, belum pernah terbukti acak.</div>
+    <div class="b ints">④ <b>Kerja sama.</b> Gen dalam tubuh: pembagian kerja. Antarorganisme: TFT (timbal balik) tidak didukung bukti; seleksi kerabat, manfaat langsung, dan pasar didukung.</div>
+    <div class="b ints">⑤ <b>Sinyal.</b> Sinyal jujur harus mahal (Zahavi ≈ Spence, dibuktikan Grafen). Lalat bermata tangkai; mutasi menjaga variasi.</div>
+    <div class="b ints">⑥ <b>Belajar.</b> Produser–pemulung: payoff sama di \(p^*\); burung pipit mencapainya dalam beberapa hari lewat belajar.</div>
+    <div class="b log">Benang merahnya: <b>ekuilibrium = tidak ada yang bisa untung dengan berubah</b>, baik "yang berubah" itu mutan (②, ⑤), gen dalam tubuh (④), atau burung yang belajar (⑥). Itu ide Nash yang sama dengan di Tadelis, dengan fitness menggantikan utilitas.</div>
+  </div><div class="stage"></div></div>
+</section>
+
+<!-- ======================= 23 ======================= -->
+<section class="scr" id="e23" data-part="Penutup" data-t="Uji diri">
+  <span class="ref"><b>Uji diri</b> · klik soal untuk melihat jawaban</span>
+  <h2>Sudah benar-benar paham? Coba jawab tanpa melihat</h2>
+  <div class="cols quiz">
+    <div>
+      <details><summary><b>1.</b> Apa beda "pasangan acak" dan "melawan seluruh populasi"?</summary><div class="ans">Pasangan acak: payoff ditentukan oleh satu lawan acak (harapannya = rata-rata berbobot). Melawan populasi: payoff ditentukan oleh angka agregat populasi, misalnya porsi jantan.</div></details>
+      <details><summary><b>2.</b> Mengapa jenis kelamin yang langka lebih untung?</summary><div class="ans">Setiap anak punya satu ayah dan satu ibu, jadi \(N_m\cdot\)(anak per jantan) \(=N_f\cdot\)(anak per betina). Jika jantan lebih sedikit, tiap jantan punya lebih banyak anak.</div></details>
+      <details><summary><b>3.</b> Dalam \(n(t+1)=An(t)\), apa arti \(a_{mf}\)?</summary><div class="ans">Baris \(m\), kolom \(f\): sumbangan satu betina ke kelas jantan dalam satu langkah waktu.</div></details>
+      <details><summary><b>4.</b> Apa arti nilai eigen utama \(\lambda\) bagi mutan?</summary><div class="ans">Laju pertumbuhan jangka panjang subpopulasi mutan. \(\lambda&gt;1\): mutan menyebar; \(\lambda&lt;1\): punah.</div></details>
+      <details><summary><b>5.</b> Mengapa \(q=(1-x)/x\)?</summary><div class="ans">Total anak dari jantan = total anak dari betina, jadi \(q=n_f/n_m\); generasi tidak tumpang tindih, jadi \(n_m/n_f=x/(1-x)\).</div></details>
+      <details><summary><b>6.</b> Mengapa hanya kolom pertama \(B(x',x)\) yang mengandung \(x'\)?</summary><div class="ans">Gen mutan hanya bekerja pada betina. Jantan pembawa gen kawin dengan betina residen, yang memakai \(x\).</div></details>
+    </div>
+    <div>
+      <details><summary><b>7.</b> Tunjukkan bahwa \(\lambda&gt;1\iff V&gt;1\).</summary><div class="ans">\(p(1)=\frac12(1-a-2cd)=\frac12(1-V)\). Parabola terbuka ke atas, jadi \(p(1)&lt;0\) ⇔ 1 di antara akar ⇔ akar terbesar \(&gt;1\).</div></details>
+      <details><summary><b>8.</b> Residen \(x=0.7\). Mutan mana yang menginvasi, \(x'=0.6\) atau \(0.8\)?</summary><div class="ans">\((x'-x)(1-2x)&gt;0\) dengan \(1-2x=-0.4\): perlu \(x'&lt;0.7\), jadi \(x'=0.6\).</div></details>
+      <details><summary><b>9.</b> Apa salah cetak di hlm. 121?</summary><div class="ans">"\(x'&lt;x\) menginvasi jika \(x'&gt;0.5\)" seharusnya "jika \(x&gt;0.5\)".</div></details>
+      <details><summary><b>10.</b> Apa arti \(V(x',x)\) dalam kata-kata?</summary><div class="ans">Nilai reproduktif harapan per anak: \((1-x')v_f+x'v_m\). Untuk mutasi kecil, evolusi bertindak seolah induk memaksimalkan \(V\).</div></details>
+      <details><summary><b>11.</b> Kapan nilai reproduktif tidak berguna?</summary><div class="ans">Saat populasi tidak stasioner: fluktuasi lingkungan besar, siklus batas, atau dinamika kacau.</div></details>
+      <details><summary><b>12.</b> Mengapa sinyal jujur harus mahal?</summary><div class="ans">Agar tidak menguntungkan bagi kualitas rendah: \(B/c_L&lt;s\le B/c_H\), hanya mungkin jika \(c_L&gt;c_H\).</div></details>
+      <details><summary><b>13.</b> Mengapa kelompok produser–pemulung berhenti di \(p^*\)?</summary><div class="ans">Di bawah \(p^*\) memulung lebih untung, di atas \(p^*\) memproduksi lebih untung; di \(p^*\) keduanya sama, jadi tak ada yang ingin pindah.</div></details>
+    </div>
+  </div>
+</section>
+
+<div class="nav">
+  <button id="prev">◀ mundur</button>
+  <button id="next">lanjut ▶</button>
+  <button id="play">▶ putar otomatis</button>
+  <button id="allb" title="buka semua langkah di layar ini">tampilkan semua</button>
+  <select id="jump"></select>
+  <span class="grow"></span>
+  <a class="mp" href="../Math/index.html">Primer</a><a class="mp" href="talk/index_id.html">Presentasi</a>
+  <span id="cnt"></span>
+  <button id="lng" title="English / Bahasa Indonesia (tombol L)">ID · EN</button>
+  <button id="theme" title="terang / gelap">☀ / ☾</button>
+</div>
+<script src="../Tadelis/lib/deck.js"></script>
+<script src="../Tadelis/lib/kit.js"></script>
+<script src="explainer.js"></script>
+</body>
+</html>
